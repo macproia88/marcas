@@ -325,7 +325,7 @@ def main():
                 fields="id,updated_time,participants,messages.limit(12){id,from,message,created_time,story}").get("data", [])
     # Charlas que Juan atiende a mano: el agente no les contesta nada (silenciados.json, lista de usuarios)
     _sil = set(leer("silenciados.json", []))
-    convs = [c for c in convs if not any(pp.get("username") in _sil for pp in (c.get("participants") or {}).get("data", []))]
+    convs = [c for c in convs if not any(hashlib.sha256((pp.get("username") or "").encode()).hexdigest()[:16] in _sil for pp in (c.get("participants") or {}).get("data", []))]
     mf = os.path.join(AQUI, "mandar_fotos.json")
     if os.path.exists(mf):
         # pedido manual de Juan: mandar texto + fotos a un cliente por usuario. Se anota en el log para no repetir nunca.

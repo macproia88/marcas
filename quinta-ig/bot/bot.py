@@ -64,7 +64,7 @@ if modo == "leer":
                     fields="id,updated_time,participants,messages.limit(12){id,from,message,created_time}")["data"]
         _sil = set(leer_json("silenciados.json", []))   # charlas que Juan atiende a mano
         for c in convs:
-            if any(pp.get("username") in _sil for pp in (c.get("participants") or {}).get("data", [])): continue
+            if any(hashlib.sha256((pp.get("username") or "").encode()).hexdigest()[:16] in _sil for pp in (c.get("participants") or {}).get("data", [])): continue
             if (ahora - fecha(c["updated_time"])).days > 7: continue
             msgs = (c.get("messages") or {}).get("data", [])
             if not msgs: continue

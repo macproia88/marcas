@@ -96,7 +96,7 @@ Además:
 - Si no corresponde responder (charla cerrada con "gracias"/"ok", spam, insultos, otra quinta ofreciendo servicios, publicidad), respondé exactamente: NADA
 - Escribí solo el texto del mensaje, sin comillas ni explicaciones.
 
-FOTOS: si piden fotos (o preguntan "cómo es", "qué tiene", "tenés fotos"), además de tu texto agregá al final, en una línea sola, una de estas marcas: FOTOS:dia (pasar el día), FOTOS:casa (casa / dormir) o FOTOS:ambas (si no queda claro). El sistema manda 4 fotos reales de esa quinta. En el texto decí algo como "te paso unas fotos" y NO pongas el link de las destacadas (su vista previa muestra una tapa verde que no queremos); las fotos alcanzan. No uses la marca si no piden o no sirve.
+FOTOS: si piden fotos (o preguntan "cómo es", "qué tiene", "tenés fotos"), además de tu texto agregá al final, en una línea sola, una de estas marcas: FOTOS:dia (pasar el día), FOTOS:casa (casa / dormir), FOTOS:interior (si pide ver la casa POR DENTRO: dormitorio, camas, cocina, baño, "cómo es adentro") o FOTOS:ambas (si no queda claro). El sistema manda 4 fotos reales de esa quinta. En el texto decí algo como "te paso unas fotos" y NO pongas el link de las destacadas (su vista previa muestra una tapa verde que no queremos); las fotos alcanzan. No uses la marca si no piden o no sirve.
 
 TONO (que se sienta una charla con una persona, pero profesional):
 - Mensajes cortos: 2 a 4 líneas. Voseo rioplatense, natural, cálido. Nada de "estimado cliente" ni frases de folleto.
@@ -126,7 +126,11 @@ PRECIOS (privados, decirlos solo si preguntan o si suma para cerrar):
 DIAG = {}
 BASE_FOTOS = "https://macproia88.github.io/marcas/quinta-ig/destacadas/"
 FOTOS = {"dia": ["dia-11.jpg", "dia-12.jpg", "dia-8.jpg", "dia-6.jpg"],     # quincho+pileta, parque, juegos, pileta cerca
-         "casa": ["casa-1.jpg", "casa-4.jpg", "casa-3.jpg", "casa-7.jpg"]}
+         "casa": ["casa-1.jpg", "casa-4.jpg", "casa-3.jpg", "casa-7.jpg"],
+         # interior de la casa (fotos de Juan, 28/11/2026): dormitorio, cocina-comedor, cocina con baño
+         "interior": ["https://macproia88.github.io/marcas/quinta-ig/fotos-casa/casa-dormitorio.jpg",
+                      "https://macproia88.github.io/marcas/quinta-ig/fotos-casa/casa-cocina-comedor.jpg",
+                      "https://macproia88.github.io/marcas/quinta-ig/fotos-casa/casa-cocina-bano.jpg"]}
 def clave_de(nombre):
     """La lista de tibios usa una clave derivada: el link para verla no revela la clave de precios."""
     k = os.environ.get("PRECIOS_KEY", "").strip()
@@ -462,7 +466,7 @@ def main():
                 resp = resp[:ms.start()].rstrip()
                 try: registrar_sena(ms.group(1), cliente.get("username", "?"), pid, msgs); log.setdefault("senas", 0); log["senas"] += 1
                 except Exception as e: print("error seña:", type(e).__name__); log["ultimo_error"] = "seña " + type(e).__name__
-            m = re.search(r"\n?\s*FOTOS:\s*(dia|casa|ambas)\s*$", resp, re.I)
+            m = re.search(r"\n?\s*FOTOS:\s*(dia|casa|ambas|interior)\s*$", resp, re.I)
             cuales = []
             if m:
                 k = m.group(1).lower(); resp = resp[:m.start()].rstrip()

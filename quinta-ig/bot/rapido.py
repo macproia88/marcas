@@ -358,7 +358,8 @@ def main():
             for c in pag.get("data", []):
                 if (ahora - fecha(c["updated_time"])).total_seconds() > (7 if buscar else 2) * 86400: break
                 cl = next((p for p in (c.get("participants") or {}).get("data", []) if p.get("username") != YO), {})
-                if cl.get("username") in buscar:
+                _txt = " ".join((m.get("message") or "") for m in (c.get("messages") or {}).get("data", [])).lower()
+                if cl.get("username") in buscar or any(b.lower().startswith("txt:") and b[4:].lower() in (_txt + " " + (cl.get("username") or "").lower()) for b in buscar):
                     foto.append({"usuario": cl.get("username"), "buscado": True, "charla": [
                         {"de": "nos" if (m.get("from") or {}).get("username") == YO else "cli", "t": m.get("message") or "[adj]",
                          "h": fecha(m["created_time"]).strftime("%d/%m %H:%M")} for m in reversed((c.get("messages") or {}).get("data", []))]})

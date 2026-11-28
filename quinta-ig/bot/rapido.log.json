@@ -36,7 +36,7 @@
    "errores": 0
   },
   "2026-11-28": {
-   "enviados": 66,
+   "enviados": 68,
    "nada": 23,
    "errores": 0
   }
@@ -378,7 +378,7 @@
   "8ca16e111732": "a38a2ce41a0b93de",
   "b75f7c69bd38": "f46547f8ea935028",
   "dbe2ce52b76a": "280b917375bbde01",
-  "675c2936f549": "f48bf9d1e7bd6af7",
+  "675c2936f549": "637a92166263abc2",
   "70ef67aebb32": "4bb019c1e1b15821",
   "bd2b2f4f5917": "2f947f6e0a5e0e05",
   "b5f3343b421c": "de3dcb1d75eb6eaf",
@@ -396,17 +396,18 @@
   "b00782cb4e2c": "8e10ca2f79843adf",
   "e46e7ec6d02d": "06a00bd6e87558bb",
   "dd85cde7a65b": "2ffe1aca2c640d03",
-  "d347e9210529": "21c1aa0dc5092b32"
+  "d347e9210529": "21c1aa0dc5092b32",
+  "732edf079e21": "6a8baa8d2e5a1cd0"
  },
- "actualizado": "2026-11-28 14:55",
+ "actualizado": "2026-11-28 14:58",
  "ultimo_error": "instagram 403",
  "motivos": {
-  "espera": 2,
-  "ya_respondida": 31,
+  "espera": 1,
+  "ya_respondida": 30,
   "ya_procesada": 16,
   "prospeccion": 1
  },
- "revisado": "2026-11-28 14:57",
+ "revisado": "2026-11-28 14:58",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -617,21 +618,21 @@
    }
   },
   "2026-11-28": {
-   "in": 42172,
-   "out": 59766,
-   "llamadas": 89,
+   "in": 43305,
+   "out": 62665,
+   "llamadas": 91,
    "cache_w": 251616,
-   "cache_r": 722313,
-   "usd": 0.0728,
+   "cache_r": 744623,
+   "usd": 0.0746,
    "por_tipo": {
     "dm": {
-     "llamadas": 89,
-     "usd": 0.0728
+     "llamadas": 91,
+     "usd": 0.0746
     }
    }
   }
  },
  "costo_mes": {
-  "2026-11": 0.262
+  "2026-11": 0.263
  }
 }

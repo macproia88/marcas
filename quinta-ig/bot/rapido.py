@@ -323,6 +323,26 @@ def main():
     pendientes_bot = {x.get("para_id") for x in leer("responder.json", []) if x.get("estado") == "pendiente"}
     convs = get(f"{IG}/conversations", platform="instagram", limit=50,
                 fields="id,updated_time,participants,messages.limit(12){id,from,message,created_time,story}").get("data", [])
+    mf = os.path.join(AQUI, "mandar_fotos.json")
+    if os.path.exists(mf):
+        # pedido manual de Juan: mandar texto + fotos a un cliente por usuario. Se anota en el log para no repetir nunca.
+        hechos = log.setdefault("fotos_manual_hechos", [])
+        for ped in json.load(open(mf)):
+            clave_p = hashlib.sha256(json.dumps(ped, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+            if clave_p in hechos: continue
+            c = next((c for c in convs for pp in (c.get("participants") or {}).get("data", []) if pp.get("username") == ped.get("usuario")), None)
+            if not c: continue
+            pid = next(pp["id"] for pp in c["participants"]["data"] if pp.get("username") == ped["usuario"])
+            hechos.append(clave_p)   # se marca antes de mandar: ante un error no se reintenta en loop
+            try:
+                if ped.get("texto"): post(f"{IG}/messages", recipient=json.dumps({"id": pid}), message=json.dumps({"text": ped["texto"][:950]}))
+                urls = ped.get("urls") or FOTOS.get(ped.get("cual", "casa"), [])
+                for f in urls:
+                    post(f"{IG}/messages", recipient=json.dumps({"id": pid}),
+                         message=json.dumps({"attachment": {"type": "image", "payload": {"url": f if f.startswith("http") else BASE_FOTOS + f}}}))
+                log.setdefault("fotos_manual", []).append({"n": len(urls), "hora": ahora.strftime("%d/%m %H:%M")})
+            except urllib.error.HTTPError as e:
+                log["ultimo_error"] = f"fotos manual {e.code}"
     if os.path.exists(os.path.join(AQUI, "diag.trigger")):
         # Foto cifrada de las últimas charlas para revisar a mano (repo público: va cifrado con la clave de precios).
         foto = []

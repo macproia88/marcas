@@ -62,7 +62,9 @@ if modo == "leer":
     try:
         convs = get(f"{IG}/conversations", platform="instagram", limit=40,
                     fields="id,updated_time,participants,messages.limit(12){id,from,message,created_time}")["data"]
+        _sil = set(leer_json("silenciados.json", []))   # charlas que Juan atiende a mano
         for c in convs:
+            if any(pp.get("username") in _sil for pp in (c.get("participants") or {}).get("data", [])): continue
             if (ahora - fecha(c["updated_time"])).days > 7: continue
             msgs = (c.get("messages") or {}).get("data", [])
             if not msgs: continue

@@ -3,7 +3,7 @@ leer:   junta DMs y comentarios sin responder -> pendientes.enc.json (cifrado, e
 enviar: manda las respuestas de responder.enc.json que estén "pendiente" -> las marca enviado/error
 pendientes se cifra con publica.pem; solo la tarea programada de Claude tiene la privada (BOT_PRIV).
 responder.json va en claro: solo ids opacos y el texto de respuesta (sin nombres). IG_TOKEN nunca se imprime."""
-import os, sys, json, base64, datetime, urllib.request, urllib.parse, urllib.error
+import os, sys, json, hashlib, base64, datetime, urllib.request, urllib.parse, urllib.error
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives import hashes, serialization

@@ -1,2 +1,0 @@
-txt:lorena
-txt:valdez

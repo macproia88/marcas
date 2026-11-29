@@ -41,7 +41,7 @@
    "errores": 0
   },
   "2026-11-29": {
-   "enviados": 103,
+   "enviados": 104,
    "nada": 28,
    "errores": 0
   }
@@ -494,7 +494,7 @@
   "2bde5ec90e7d": "50d42bef9f93b106",
   "ccf9cdb58867": "e02d58b37e62ff28",
   "060aefb7ffd2": "71cf6b31730b474d",
-  "510546dd8018": "9c7286d5bec59ed2",
+  "510546dd8018": "5932fcc96f6a0451",
   "95021eaf776d": "58617cdbfa8811e4",
   "1cfd0124bd91": "059f4c6264593e8f",
   "d40c55660ff8": "2b856d1a63dadfda",
@@ -503,14 +503,14 @@
   "48df3d4fb071": "885237c119928214",
   "58f77579b0f2": "746013a6279752e6"
  },
- "actualizado": "2026-11-29 15:06",
+ "actualizado": "2026-11-29 15:12",
  "ultimo_error": "instagram 403",
  "motivos": {
-  "espera": 1,
   "ya_respondida": 32,
-  "ya_procesada": 17
+  "ya_procesada": 17,
+  "comentario": 3
  },
- "revisado": "2026-11-29 15:11",
+ "revisado": "2026-11-29 15:12",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1042,7 +1042,10 @@
   "18118763336116881": "2026-11-29",
   "18111079100193606": "2026-11-29",
   "18156080143555710": "2026-11-29",
-  "18111362446953084": "2026-11-29"
+  "18111362446953084": "2026-11-29",
+  "18118885091331851": "2026-11-29",
+  "18118273754603146": "2026-11-29",
+  "18139232197672174": "2026-11-29"
  },
  "crash": "29/11 09:36 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -1091,20 +1094,20 @@
    }
   },
   "2026-11-29": {
-   "in": 232032,
-   "out": 205159,
-   "llamadas": 441,
-   "cache_w": 857076,
-   "cache_r": 4446792,
-   "usd": 0.2774,
+   "in": 234731,
+   "out": 206951,
+   "llamadas": 445,
+   "cache_w": 883125,
+   "cache_r": 4472842,
+   "usd": 0.2821,
    "por_tipo": {
     "comentario": {
-     "llamadas": 309,
-     "usd": 0.1654
+     "llamadas": 312,
+     "usd": 0.168
     },
     "dm": {
-     "llamadas": 131,
-     "usd": 0.1107
+     "llamadas": 132,
+     "usd": 0.1128
     },
     "recordatorio": {
      "llamadas": 1,
@@ -1114,7 +1117,7 @@
   }
  },
  "costo_mes": {
-  "2026-11": 0.658
+  "2026-11": 0.663
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"

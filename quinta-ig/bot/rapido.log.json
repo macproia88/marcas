@@ -471,9 +471,10 @@
  "motivos": {
   "ya_respondida": 39,
   "ya_procesada": 10,
-  "espera": 1
+  "espera": 1,
+  "comentario": 1
  },
- "revisado": "2026-11-29 11:22",
+ "revisado": "2026-11-29 11:23",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -864,7 +865,8 @@
   "18101934725447049": "2026-11-29",
   "18105332183379435": "2026-11-29",
   "18146534986611119": "2026-11-29",
-  "18453594109131519": "2026-11-29"
+  "18453594109131519": "2026-11-29",
+  "18079423829767257": "2026-11-29"
  },
  "crash": "29/11 09:36 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -913,16 +915,16 @@
    }
   },
   "2026-11-29": {
-   "in": 108648,
-   "out": 80556,
-   "llamadas": 204,
-   "cache_w": 512670,
+   "in": 109225,
+   "out": 80895,
+   "llamadas": 205,
+   "cache_w": 524593,
    "cache_r": 1919589,
-   "usd": 0.1344,
+   "usd": 0.1361,
    "por_tipo": {
     "comentario": {
-     "llamadas": 170,
-     "usd": 0.0925
+     "llamadas": 171,
+     "usd": 0.0942
     },
     "dm": {
      "llamadas": 33,
@@ -936,7 +938,7 @@
   }
  },
  "costo_mes": {
-  "2026-11": 0.515
+  "2026-11": 0.517
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"

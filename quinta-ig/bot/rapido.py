@@ -241,7 +241,10 @@ def precio_de(f):
                 dia = dd["sábado o domingo"] if f.weekday() >= 5 else dd["viernes y feriados"] if (es_fer or f.weekday() == 4) else dd["lunes a jueves"]
             else:
                 dia = dd["lunes a jueves"] if wd <= 3 else dd["viernes, sábado, domingo y feriado"]
-            casa = (t["casa"]["viernes y feriados"] if (es_fer and f.weekday() <= 4) or wd == 4 else t["casa"]["lunes a jueves"] if wd <= 3
+            tc = t["casa"]
+            fer_c = tc.get("feriados") or tc.get("viernes y feriados")
+            vie_c = tc.get("viernes") or tc.get("viernes y feriados")
+            casa = (fer_c if (es_fer and f.weekday() <= 4) else vie_c if wd == 4 else tc["lunes a jueves"] if wd <= 3
                     else t["casa"]["sábado o domingo (un solo día)"] + " (sáb+dom juntos con noche: " + t["casa"]["sábado + domingo juntos con noche"] + ")")
         else:
             dia = _PPD["dia"]["lunes a jueves"] if wd <= 3 else _PPD["dia"]["viernes, sábado, domingo y feriado"]

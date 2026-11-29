@@ -4,6 +4,7 @@ Estilos:
   emotiva  -> piano lento con eco. Para agradecimientos y cierres.
   acustica -> guitarra pulsada suave y alegre. Para recorridos y trabajos de los alumnos.
   marimba  -> marimba liviana con shaker. Para trabajos y talleres, tono simpático.
+  ukelele  -> ukelele rasgueado, palmas y silbido. Alegre y familiar (reunión de familias).
   pop      -> ritmo bailable (bombo en negras, palmas, bajo sintetizado). Para chicos bailando.
 Uso: python3 musica_estilos.py estilo salida.wav segundos
 """
@@ -103,6 +104,28 @@ elif ESTILO == "pop":
         for k in (0.5, 1.5, 2.5, 3.5):
             st = sum(np.sign(np.sin(2 * np.pi * hz(n) * tt)) for n in ac) * np.exp(-tt * 12) * 0.12
             poner(st, t0 + k * B, -0.3, 1)
+elif ESTILO == "ukelele":
+    BPM = 112; B = 60 / BPM
+    ACS = [[67, 72, 76, 79], [62, 67, 71, 74], [64, 69, 72, 76], [65, 69, 72, 77]]   # Do Sol Lam Fa (voicing ukelele)
+    MEL = [79, 81, 79, 76, 74, 76, 79, None, 77, 76, 74, 72, 74, 76, 72, None]
+    for c in range(int(DUR / (4 * B)) + 1):
+        t0 = c * 4 * B; ac = ACS[c % 4]
+        # rasgueo: abajo, abajo-arriba, arriba-abajo-arriba
+        for k, (dt, g) in enumerate([(0, 1), (1, .7), (1.5, .55), (2.5, .55), (3, .8), (3.5, .55)]):
+            for j, n in enumerate(ac if k % 2 == 0 else ac[::-1]):
+                poner(pulsada(hz(n), 0.9, 0.9985) * 0.18 * g, t0 + dt * B + j * 0.012, (j - 1.5) * 0.15)
+        for k in (1, 3): poner(ruido(0.09, 30) * 0.5, t0 + k * B, 0.2)          # palmas
+        for k in range(8): poner(ruido(0.03, 120) * 0.15, t0 + k * B / 2, -0.3)  # shaker
+        t = np.arange(int(B * 0.9 * SR)) / SR
+        poner(np.sin(2 * np.pi * hz(ac[0] - 24) * t) * np.exp(-t * 3) * 0.45, t0)
+        poner(np.sin(2 * np.pi * hz(ac[0] - 17) * t) * np.exp(-t * 3) * 0.35, t0 + 2 * B)
+        if c % 2 == 1:   # silbido
+            for k, n in enumerate(MEL[(c // 2 % 2) * 8:(c // 2 % 2) * 8 + 8]):
+                if n is None: continue
+                tt = np.arange(int(B / 2 * 0.95 * SR)) / SR
+                vib = np.sin(2 * np.pi * 5.5 * tt) * 0.004
+                w = np.sin(2 * np.pi * hz(n + 12) * tt * (1 + vib)) * np.minimum(1, tt * 40) * np.exp(-tt * 1.5) * 0.12
+                poner(w, t0 + k * B / 2, 0.25)
 else:  # acustica
     BPM = 112; B = 60 / BPM
     ACS = [[50, 62, 66, 69], [45, 61, 64, 69], [47, 62, 66, 71], [43, 59, 62, 67]]   # Re La Sim Sol

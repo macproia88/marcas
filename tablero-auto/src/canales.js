@@ -294,7 +294,7 @@ function paginaMostrador() {
         const r0 = sel(Mo.resumen)[0]; if (r0) c.appendChild(el('p', { class: 'note', text: `Mismos días del calendario: del ${+r0.desde.slice(8)} al ${+r0.hasta.slice(8)} de cada año (este año, venta detallada de Maxi Rest y, después, cierres de turno). Clientes por día = tickets de esos días dividido los días con venta. El tablero principal compara contra el mismo día de la semana del año pasado, por eso los porcentajes pueden diferir un poco.` }));
       }
       if (CL) {
-        c = card('c-club', 'Socio contra no socio', 'Mes completo. Compras con DNI del reporte de ALAX contra los tickets de mostrador.'); S.appendChild(c);
+        c = card('c-club', 'Socio contra no socio', (CL[0] && CL[0].hasta ? 'Del 1 al ' + CL[0].hasta.slice(8) + '/' + CL[0].hasta.slice(5, 7) + '. ' : 'Mes completo. ') + 'Compras con DNI del reporte de ALAX contra los tickets de mostrador.'); S.appendChild(c);
         const fs = sel(CL).map((r) => [r.local, nf(r.tickets), nf(r.tickets_club), pf(r.venta_club / r.venta_mostrador), '$' + nf(r.ticket_socio), '$' + nf(r.ticket_no_socio), { t: '+' + pf(r.ticket_socio / r.ticket_no_socio - 1), cls: 'good' }]);
         if (window.innerWidth < 640) table(c, ['Local', '% venta', 'Socio', 'No socio', 'Dif.'], fs.map((f) => [f[0], f[3], f[4], f[5], f[6]]));
         else table(c, ['Local', 'Tickets', 'Tickets del club', '% de la venta', 'Ticket socio', 'Ticket no socio', 'Diferencia'], fs);
@@ -323,7 +323,7 @@ function paginaMostrador() {
     }
     anio(S, 'tickets', 'venta_mostrador', 'Clientes');
     if (D.clubm && D.clubm.length) {
-      const cc = card('c-clubm', 'El club mes a mes', 'Desde julio, cuando arrancó el club. Clientes = de cada 100 tickets de mostrador, cuántos compraron con DNI. Venta = de cada $100 de mostrador, cuántos son de socios. Reporte de ventas de ALAX contra la venta de mostrador de Maxi Rest.'); S.appendChild(cc);
+      const cc = card('c-clubm', 'El club mes a mes', 'Desde julio, cuando arrancó el club.' + ((() => { const h = D.clubm.map((r) => r.hasta).filter(Boolean).sort().pop(); return h ? ' El último mes va del 1 al ' + h.slice(8) + '/' + h.slice(5, 7) + '.' : ''; })()) + ' Clientes = de cada 100 tickets de mostrador, cuántos compraron con DNI. Venta = de cada $100 de mostrador, cuántos son de socios. Reporte de ventas de ALAX contra la venta de mostrador de Maxi Rest.'); S.appendChild(cc);
       const ms = [...new Set(D.clubm.map((r) => r.mes))].sort(), LL = LOCAL === 'Todos' ? LOCS : [LOCAL];
       const g = (m, L, k) => { const rs = D.clubm.filter((r) => r.mes === m && (L === 'Todos' ? true : r.local === L)); const a = sum(rs, k === 'c' ? 'compras_dni' : 'venta_club'), b = sum(rs, k === 'c' ? 'tickets' : 'venta_mostrador'); return b ? a / b : null; };
       const cols = LL.length > 1 ? LL.concat(['Todos']) : LL, hd = ['Mes'].concat(cols.map((L) => (L === 'Todos' ? 'Los 3' : L)));

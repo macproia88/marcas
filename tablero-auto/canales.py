@@ -257,14 +257,14 @@ def main():
     defecto = mes_max if min(dias_mes.values() or [0]) >= 7 else meses[-2]
     DA = cargar('apps_det.json'); DM = completar_con_cierres(cargar('mostrador_det.json'), V)
     import articulos
-    ART = articulos.armar(); CL = cargar('club_local.json')
+    ART = articulos.armar(); CLM = cargar('club_local_mes.json')  # socio contra no socio por mes
     dias = [dict(fecha=x['fecha'], local=x['local'], tickets=x['tickets_mostrador'], tickets_2025=x.get('tickets_mostrador_2025'),
                  venta=x['venta_mostrador'], pedidos=x.get('pedidos_app'), venta_app=x['venta_app'], pedidos_2025=x.get('pedidos_app_2025'), venta_app_2025=x.get('venta_app_2025')) for x in V if x['fecha'] >= '2026-01-01']
     ta, tm = {}, {}
     for m in meses:
         ba, bm = textos_base(MEN, m, 'apps'), textos_base(MEN, m, 'mostrador')
         da = textos_apps(DA[m], MEN, m) if m in DA else {}
-        dm = textos_mostrador(DM[m], MEN, ART.get(m, {}).get('filas', []), CL, m) if m in DM else {}
+        dm = textos_mostrador(DM[m], MEN, ART.get(m, {}).get('filas', []), CLM.get(m, []), m) if m in DM else {}
         ta[m] = {L: ba.get(L, []) + da.get(L, []) for L in ['Todos'] + LOC}
         tm[m] = {L: bm.get(L, []) + dm.get(L, []) for L in ['Todos'] + LOC}
     top = {m: d['filas'] for m, d in ART.items()}
@@ -272,7 +272,7 @@ def main():
     armar('apps.html', 'Tablero de apps', 'PedidosYa y Rappi · los 3 locales',
           dict(meses=meses, mes=defecto, men=MEN, dias=dias, det=DA, textos=ta, liq=cierres_apps(DA)), 'paginaApps();')
     armar('mostrador.html', 'Tablero de mostrador', 'Clientes que compran en el local · los 3 locales',
-          dict(meses=meses, mes=defecto, men=MEN, dias=dias, det=DM, top=top, top_rango=top_rango, clubm=cargar('club_mensual.json'), kgb=cargar('kg_bienvenida.json'), club={'2026-10': CL}, textos=tm), 'paginaMostrador();')
+          dict(meses=meses, mes=defecto, men=MEN, dias=dias, det=DM, top=top, top_rango=top_rango, clubm=cargar('club_mensual.json'), kgb=cargar('kg_bienvenida.json'), club=CLM, textos=tm), 'paginaMostrador();')
 
 
 if __name__ == '__main__':

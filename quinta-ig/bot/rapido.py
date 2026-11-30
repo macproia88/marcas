@@ -5,7 +5,7 @@ Corre en GitHub Actions cada ~1 minuto (workflow ig-rapido.yml).
 - La manda por la API de Instagram.
 El repo y los logs de Actions son públicos: acá nunca se imprimen mensajes, nombres ni precios.
 Los comentarios de publicaciones los sigue contestando el bot de cada 3 horas."""
-import re, os, json, base64, datetime, hashlib, urllib.request, urllib.parse, urllib.error
+import random, re, os, json, base64, datetime, hashlib, urllib.request, urllib.parse, urllib.error
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -292,6 +292,7 @@ def fechas_mencionadas(textos):
                 if txt not in out: out.append(txt)
     return out[:40]
 
+ETIQUETAS_RESP = ["Gracias por sumarte! 🍀 Suerte en el sorteo", "Anotados! 🙌 Mucha suerte", "Vamos que llegamos a los 20 mil! 💪 Suerte", "Sumado! 🔥 Que te toque", "Gracias por etiquetar! 🍀 Mucha suerte"]
 COMENTARIO = """
 
 AHORA NO ES UN DM: es un COMENTARIO público en una publicación nuestra. Respondé UNA línea corta (máximo 15 palabras), con humor y buena onda, en rioplatense, sin signos de apertura. Si el comentario es un chiste o etiqueta a alguien, seguile el juego. Si pregunta precio, fecha, info o promo: respondé algo atractivo que lo lleve a leer el privado, variando la frase, ej: "Te mandamos por privado precios y fechas libres 👀 fijate en tus mensajes 📩", "Te escribimos al privado con las promos de esta semana 🔥", "Ya te llega por privado, mirá que hay fechas lindas libres 😉". Nunca nombres el WhatsApp en público. Nunca precios ni alias en comentarios. Si es spam, ofensivo, de otra quinta o solo un emoji suelto que no amerita, respondé NADA."""
@@ -303,7 +304,7 @@ PRECIO_IN, PRECIO_OUT, PRECIO_CW, PRECIO_CR = 0.10, 0.50, 0.125, 0.01   # US$ po
 def claude(sistema, charla, tipo="dm", extra=""):
     texto = f"Hora actual: {datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime('%H:%M')}\nCharla con el cliente (de más vieja a más nueva):\n" + "\n".join(
         f"[{m['hora']}] {'NOSOTROS' if m['de'] == 'nosotros' else ('DATO DEL SISTEMA' if m['de'] == 'sistema' else 'CLIENTE')}: {m['texto']}" for m in charla)
-    body = json.dumps({"model": MODELO, "max_tokens": 3000,
+    body = json.dumps({"model": MODELO, "max_tokens": 800,
                        "system": [{"type": "text", "text": sistema, "cache_control": {"type": "ephemeral"}}]
                                  + ([{"type": "text", "text": extra}] if extra else []),
                        "messages": [{"role": "user", "content": texto}]}).encode()
@@ -536,7 +537,7 @@ def main():
         if usados + enviados >= TOPE_DIA: break
     # Comentarios en publicaciones de las últimas 48 h: respuesta corta y con onda al toque (ayuda a viralizar).
     try:
-        cr = log.setdefault("comentarios_resp", {}); hechos_c = 0
+        cr = log.setdefault("comentarios_resp", {}); hechos_c = 0; vistos_c = 0
         for md in get(f"{IG}/media", fields="id,timestamp,caption", limit=4).get("data", []):
             if (ahora - fecha(md["timestamp"])).total_seconds() > 48 * 3600: continue
             for cm in get(f"{md['id']}/comments", fields="id,text,username,timestamp,replies{username}", limit=50).get("data", []):
@@ -544,14 +545,20 @@ def main():
                 if cm.get("username") == YO or cm["id"] in cr: continue
                 if any(r.get("username") == YO for r in (cm.get("replies") or {}).get("data", [])): cr[cm["id"]] = hoy; continue
                 if (ahora - fecha(cm["timestamp"])).total_seconds() < 60: continue
+                txt_c = (cm.get("text") or "").strip()
+                if re.fullmatch(r"(?:@[\w.]+[\s,]*)+[^\w]*", txt_c):   # solo etiquetas (sorteo): respuesta fija, sin gastar IA
+                    cr[cm["id"]] = hoy; vistos_c += 1
+                    post(f"{cm['id']}/replies", message=random.choice(ETIQUETAS_RESP)); hechos_c += 1; salto("comentario")
+                    continue
                 sistema = sistema or instrucciones()
                 nota = (COMENTARIO + "\nPUBLICACIÓN: " + (md.get("caption") or "")[:300])
                 resp = claude(sistema, [{"de": "cliente", "texto": cm.get("text") or "", "hora": ""}], "comentario", nota)
-                cr[cm["id"]] = hoy
+                cr[cm["id"]] = hoy; vistos_c += 1
                 if resp and not resp.strip().upper().startswith("NADA"):
                     post(f"{cm['id']}/replies", message=resp.strip()[:300]); hechos_c += 1; salto("comentario")
         corte_c = (ahora - datetime.timedelta(days=7)).strftime("%Y-%m-%d")
         log["comentarios_resp"] = {k: v for k, v in cr.items() if v >= corte_c}
+        if vistos_c: json.dump(log, open(LOG, "w"), ensure_ascii=False, indent=1)   # guardar siempre: si no, re-analiza los mismos comentarios cada minuto
     except Exception as e:
         print("error comentarios:", type(e).__name__)
     d = log["dias"].setdefault(hoy, {"enviados": 0, "nada": 0, "errores": 0})

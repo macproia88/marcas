@@ -578,9 +578,10 @@
  "ultimo_error": "instagram 403",
  "motivos": {
   "ya_procesada": 14,
-  "ya_respondida": 36
+  "ya_respondida": 36,
+  "comentario": 1
  },
- "revisado": "2026-11-29 23:22",
+ "revisado": "2026-11-29 23:26",
  "diag_nada": {
   "stop": "max_tokens",
   "tipos": [
@@ -1284,7 +1285,8 @@
   "18028867337867835": "2026-11-29",
   "17974684575192641": "2026-11-29",
   "18122510648052582": "2026-11-29",
-  "17970870693198673": "2026-11-29"
+  "17970870693198673": "2026-11-29",
+  "18022039196745830": "2026-11-29"
  },
  "crash": "29/11 09:36 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {

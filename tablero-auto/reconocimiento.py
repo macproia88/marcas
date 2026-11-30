@@ -34,7 +34,7 @@ def main():
     page = (SRC / 'reconocimiento_page.html').read_text(encoding='utf-8').replace('<meta name="dash-one-writer">', '')
     out = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reconocimiento Octubre</title>
+<title>Reconocimiento Noviembre</title>
 <style>{css}</style>
 <script>{d3}</script>
 <script>window.__REC__={json.dumps(D, ensure_ascii=False, separators=(',', ':'))};</script>

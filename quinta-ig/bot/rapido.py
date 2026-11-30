@@ -41,7 +41,19 @@ def leer(nombre, defecto):
 def get(path, **p):
     p["access_token"] = T
     return json.load(urllib.request.urlopen(f"{API}/{path}?{urllib.parse.urlencode(p)}", timeout=30))
+def _sin_escapes(t):
+    """Si el modelo devolvió texto con escapes tipo \\u00f3, los convierte a letras normales (ó)."""
+    if isinstance(t, str) and "\\u" in t:
+        t = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), t)
+    return t
+
 def post(path, **p):
+    if "message" in p:
+        try:
+            mm = json.loads(p["message"])
+            if isinstance(mm, dict) and "text" in mm: mm["text"] = _sin_escapes(mm["text"]); p["message"] = json.dumps(mm)
+        except Exception:
+            p["message"] = _sin_escapes(p["message"])
     p["access_token"] = T
     r = urllib.request.Request(f"{API}/{path}", data=urllib.parse.urlencode(p).encode(), method="POST")
     return json.load(urllib.request.urlopen(r, timeout=30))

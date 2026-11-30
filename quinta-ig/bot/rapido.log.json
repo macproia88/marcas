@@ -46,8 +46,8 @@
    "errores": 0
   },
   "2026-11-30": {
-   "enviados": 107,
-   "nada": 31,
+   "enviados": 108,
+   "nada": 32,
    "errores": 0
   }
  },
@@ -624,27 +624,26 @@
   "c6228b47d9a0": "1657a3cf8601cd58",
   "f0c657d2b860": "3586df9c7f83f600",
   "c39ce0243c79": "f78f0f490ff80702",
-  "b8853d7a011a": "7caaf5a811007b08",
+  "b8853d7a011a": "2782cc4cd28a9976",
   "717331ab6be1": "c1e8925e87581bad",
   "1aeb822c0d51": "b984ae6bb0420c83",
   "e4c15ba0f4ea": "d6ba003959fad53a",
   "c7347fe9d744": "2d75d1d203c75e1f",
   "7295d0f74ac0": "e36e3d28703f2b26",
   "f53788c78159": "e58f528090280817",
-  "dc5eb5569e15": "fe38bd3af013fc79",
+  "dc5eb5569e15": "5c4ac0d253cf4603",
   "3282bb60f68e": "53db0ed474ce5fdf",
   "ed437ed68ce4": "69704673a673b74c",
   "90a2c9edfff6": "0052f17a076573d7"
  },
- "actualizado": "2026-11-30 17:04",
+ "actualizado": "2026-11-30 17:06",
  "ultimo_error": "instagram 403",
  "motivos": {
-  "espera": 1,
-  "ya_respondida": 27,
-  "ya_procesada": 21,
-  "comentario": 4
+  "ya_respondida": 26,
+  "ya_procesada": 22,
+  "comentario": 3
  },
- "revisado": "2026-11-30 17:04",
+ "revisado": "2026-11-30 17:06",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1558,7 +1557,10 @@
   "18116827727612045": "2026-11-30",
   "18197813482396475": "2026-11-30",
   "18120486929026947": "2026-11-30",
-  "18088744877324462": "2026-11-30"
+  "18088744877324462": "2026-11-30",
+  "18129676516908187": "2026-11-30",
+  "18427110490153553": "2026-11-30",
+  "18651011686004020": "2026-11-30"
  },
  "crash": "29/11 09:36 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -1633,16 +1635,16 @@
    }
   },
   "2026-11-30": {
-   "in": 53936,
-   "out": 114213,
-   "llamadas": 149,
+   "in": 55251,
+   "out": 115661,
+   "llamadas": 151,
    "cache_w": 612870,
-   "cache_r": 1416461,
-   "usd": 0.1533,
+   "cache_r": 1443743,
+   "usd": 0.1544,
    "por_tipo": {
     "dm": {
-     "llamadas": 137,
-     "usd": 0.1396
+     "llamadas": 139,
+     "usd": 0.1407
     },
     "retomada": {
      "llamadas": 5,
@@ -1656,7 +1658,7 @@
   }
  },
  "costo_mes": {
-  "2026-11": 1.067
+  "2026-11": 1.068
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"

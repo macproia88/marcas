@@ -349,7 +349,8 @@ def main():
                     if c["id"] not in _ids: convs.append(c); _ids.add(c["id"]); log.setdefault("solicitudes_vistas", {})[hoy] = log.get("solicitudes_vistas", {}).get(hoy, 0) + 1
             except Exception as e:
                 log["solicitudes_error"] = f"{_f}: {type(e).__name__} {getattr(e, 'code', '')}"; print("solicitudes", log["solicitudes_error"])
-        print("charlas", len(convs), "solicitudes", log.get("solicitudes_vistas", {}).get(hoy, 0))
+        _ut = sorted([c.get("updated_time", "") for c in convs])
+        print("charlas", len(convs), "solicitudes", log.get("solicitudes_vistas", {}).get(hoy, 0), "mas_nueva", _ut[-1] if _ut else "", "mas_vieja", _ut[0] if _ut else "")
     except Exception:
         pass
     # Charlas que Juan atiende a mano: el agente no les contesta nada (silenciados.json, lista de usuarios)

@@ -304,7 +304,7 @@ PRECIO_IN, PRECIO_OUT, PRECIO_CW, PRECIO_CR = 0.10, 0.50, 0.125, 0.01   # US$ po
 def claude(sistema, charla, tipo="dm", extra=""):
     texto = f"Hora actual: {datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime('%H:%M')}\nCharla con el cliente (de más vieja a más nueva):\n" + "\n".join(
         f"[{m['hora']}] {'NOSOTROS' if m['de'] == 'nosotros' else ('DATO DEL SISTEMA' if m['de'] == 'sistema' else 'CLIENTE')}: {m['texto']}" for m in charla)
-    body = json.dumps({"model": MODELO, "max_tokens": 800,
+    body = json.dumps({"model": MODELO, "max_tokens": 3000,
                        "system": [{"type": "text", "text": sistema, "cache_control": {"type": "ephemeral"}}]
                                  + ([{"type": "text", "text": extra}] if extra else []),
                        "messages": [{"role": "user", "content": texto}]}).encode()
@@ -336,6 +336,10 @@ def main():
         # pedido manual: volver a procesar estas charlas (quedaron marcadas sin respuesta)
         for k in json.load(open(lib)): log["ultimo"].pop(k, None)
         os.remove(lib)
+    # 30/11: charlas que quedaron sin respuesta por el tope de tokens bajo; se reprocesan una sola vez
+    for _c in ['4f941eba994e', 'b6b2fc8eee53', '242f18288eec', '440ea30a5cb8', 'e2f5836a5777']:
+        if _c not in log.setdefault("reprocesados", []):
+            log["ultimo"].pop(_c, None); log["reprocesados"].append(_c)
     pendientes_bot = {x.get("para_id") for x in leer("responder.json", []) if x.get("estado") == "pendiente"}
     convs = get(f"{IG}/conversations", platform="instagram", limit=50,
                 fields="id,updated_time,participants,messages.limit(12){id,from,message,created_time,story}").get("data", [])

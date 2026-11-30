@@ -47,7 +47,7 @@
   },
   "2026-11-30": {
    "enviados": 6,
-   "nada": 2,
+   "nada": 3,
    "errores": 0
   }
  },
@@ -581,22 +581,22 @@
   "b6b2fc8eee53": "5056692b927d1c3c",
   "242f18288eec": "8acb8d7c252e002d",
   "440ea30a5cb8": "e46d2f289486d6bd",
-  "e2f5836a5777": "c90cf7782e56c732"
+  "e2f5836a5777": "df54eb6946b90a6e"
  },
- "actualizado": "2026-11-30 00:17",
+ "actualizado": "2026-11-30 00:20",
  "ultimo_error": "instagram 403",
  "motivos": {
-  "retomada_nada": 1,
   "ya_respondida": 36,
   "ya_procesada": 13
  },
- "revisado": "2026-11-30 00:18",
+ "revisado": "2026-11-30 00:20",
  "diag_nada": {
-  "stop": "max_tokens",
+  "stop": "end_turn",
   "tipos": [
-   "thinking"
+   "thinking",
+   "text"
   ],
-  "largo": 0
+  "largo": 4
  },
  "fotos": {
   "2026-11-21": 8,
@@ -1382,16 +1382,16 @@
    }
   },
   "2026-11-30": {
-   "in": 1930,
-   "out": 9339,
-   "llamadas": 9,
+   "in": 2333,
+   "out": 9497,
+   "llamadas": 10,
    "cache_w": 27212,
-   "cache_r": 95242,
-   "usd": 0.0092,
+   "cache_r": 108848,
+   "usd": 0.0095,
    "por_tipo": {
     "dm": {
-     "llamadas": 8,
-     "usd": 0.0086
+     "llamadas": 9,
+     "usd": 0.0089
     },
     "retomada": {
      "llamadas": 1,

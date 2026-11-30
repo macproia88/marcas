@@ -46,8 +46,8 @@
    "errores": 0
   },
   "2026-11-30": {
-   "enviados": 151,
-   "nada": 40,
+   "enviados": 152,
+   "nada": 41,
    "errores": 0
   }
  },
@@ -647,7 +647,7 @@
   "c2e1253f7251": "fb022f51dbfe968e",
   "661f9ed4a20c": "51c4b5a2a091e1a9",
   "a54ff7cd81de": "ca0af5fcd9a18bac",
-  "e6005bf0236d": "55281c2d374fbf8e",
+  "e6005bf0236d": "7a3982641b1df6b9",
   "cfece357d4cf": "2e60b6fe6de9127d",
   "2d448e60fffb": "56711cfc7eda53b7",
   "1972e51d1b1f": "94f09cc3b35f0e97",
@@ -660,17 +660,17 @@
   "cba690f4b3b0": "298811ff16e54131",
   "45769f23f8e0": "74d3b9b880ad3fbd",
   "e31bcfac8a1c": "cbf33f25a8f3b04d",
-  "a57110ff2b51": "f3f5d02c89c81e18"
+  "a57110ff2b51": "f3f5d02c89c81e18",
+  "d11b05408820": "769d0c654004ce6f"
  },
- "actualizado": "2026-11-30 19:37",
+ "actualizado": "2026-11-30 19:39",
  "ultimo_error": "instagram 403",
  "motivos": {
-  "espera": 1,
   "ya_respondida": 35,
   "ya_procesada": 13,
-  "comentario": 1
+  "comentario": 3
  },
- "revisado": "2026-11-30 19:37",
+ "revisado": "2026-11-30 19:39",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1699,7 +1699,10 @@
   "18125844074519446": "2026-11-30",
   "18490339189114197": "2026-11-30",
   "18122609636321091": "2026-11-30",
-  "17966194869216007": "2026-11-30"
+  "17966194869216007": "2026-11-30",
+  "18662097871050195": "2026-11-30",
+  "18157062988539560": "2026-11-30",
+  "18115595879172913": "2026-11-30"
  },
  "crash": "29/11 09:36 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -1774,16 +1777,16 @@
    }
   },
   "2026-11-30": {
-   "in": 72874,
-   "out": 156779,
-   "llamadas": 208,
+   "in": 73624,
+   "out": 157730,
+   "llamadas": 210,
    "cache_w": 762925,
-   "cache_r": 2071230,
-   "usd": 0.2018,
+   "cache_r": 2098512,
+   "usd": 0.2026,
    "por_tipo": {
     "dm": {
-     "llamadas": 190,
-     "usd": 0.1796
+     "llamadas": 192,
+     "usd": 0.1804
     },
     "retomada": {
      "llamadas": 6,
@@ -1797,7 +1800,7 @@
   }
  },
  "costo_mes": {
-  "2026-11": 1.115
+  "2026-11": 1.116
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"

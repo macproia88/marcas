@@ -339,6 +339,18 @@ def main():
     pendientes_bot = {x.get("para_id") for x in leer("responder.json", []) if x.get("estado") == "pendiente"}
     convs = get(f"{IG}/conversations", platform="instagram", limit=50,
                 fields="id,updated_time,participants,messages.limit(12){id,from,message,created_time,story}").get("data", [])
+    # Solicitudes de mensaje (gente que no nos sigue): probar la carpeta "other"; si la API no la acepta, se ignora.
+    try:
+        _ids = {c["id"] for c in convs}
+        for _f in ("other", "pending"):
+            try:
+                for c in get(f"{IG}/conversations", platform="instagram", folder=_f, limit=25,
+                             fields="id,updated_time,participants,messages.limit(12){id,from,message,created_time,story}").get("data", []):
+                    if c["id"] not in _ids: convs.append(c); _ids.add(c["id"]); log.setdefault("solicitudes_vistas", {})[hoy] = log.get("solicitudes_vistas", {}).get(hoy, 0) + 1
+            except Exception as e:
+                log["solicitudes_error"] = f"{_f}: {type(e).__name__} {getattr(e, 'code', '')}"
+    except Exception:
+        pass
     # Charlas que Juan atiende a mano: el agente no les contesta nada (silenciados.json, lista de usuarios)
     _sil = set(leer("silenciados.json", []))
     convs = [c for c in convs if not any(hashlib.sha256((pp.get("username") or "").encode()).hexdigest()[:16] in _sil for pp in (c.get("participants") or {}).get("data", []))]

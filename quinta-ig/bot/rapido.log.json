@@ -46,7 +46,7 @@
    "errores": 0
   },
   "2026-11-30": {
-   "enviados": 168,
+   "enviados": 170,
    "nada": 48,
    "errores": 0
   }
@@ -659,7 +659,7 @@
   "71b6bd0f624b": "76380b36b54eb1c2",
   "cba690f4b3b0": "298811ff16e54131",
   "45769f23f8e0": "74d3b9b880ad3fbd",
-  "e31bcfac8a1c": "cbf33f25a8f3b04d",
+  "e31bcfac8a1c": "903b83baeacf2430",
   "a57110ff2b51": "b4ff186dadc14ebf",
   "d11b05408820": "769d0c654004ce6f",
   "e0b7a4f174e0": "ca43d08a93795313",
@@ -670,18 +670,19 @@
   "665dcf2ad364": "04eaf00302537eef",
   "caaa7b740976": "c81953c526df792d",
   "34ae584a3793": "b528a29e7fada49c",
-  "bf637c02f0fa": "1984bd12aae1ec15",
+  "bf637c02f0fa": "6f1f12dbfa0d7d52",
   "99e14f8ddfbb": "1c072e67476f2caa"
  },
- "actualizado": "2026-11-30 20:51",
+ "actualizado": "2026-11-30 20:56",
  "ultimo_error": "instagram 403",
  "motivos": {
   "espera": 1,
   "ya_procesada": 17,
   "prospeccion": 1,
-  "ya_respondida": 31
+  "ya_respondida": 29,
+  "comentario": 4
  },
- "revisado": "2026-11-30 20:54",
+ "revisado": "2026-11-30 20:56",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1758,7 +1759,11 @@
   "18122907337987395": "2026-11-30",
   "18121962353276323": "2026-11-30",
   "18137170420806932": "2026-11-30",
-  "18148692832579495": "2026-11-30"
+  "18148692832579495": "2026-11-30",
+  "18347167996262508": "2026-11-30",
+  "18086000138401714": "2026-11-30",
+  "17889734364625025": "2026-11-30",
+  "18065202650796518": "2026-11-30"
  },
  "crash": "29/11 09:36 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -1833,16 +1838,16 @@
    }
   },
   "2026-11-30": {
-   "in": 83338,
-   "out": 174628,
-   "llamadas": 237,
+   "in": 84997,
+   "out": 177519,
+   "llamadas": 239,
    "cache_w": 858415,
-   "cache_r": 2371332,
-   "usd": 0.2267,
+   "cache_r": 2398614,
+   "usd": 0.2285,
    "por_tipo": {
     "dm": {
-     "llamadas": 215,
-     "usd": 0.1981
+     "llamadas": 217,
+     "usd": 0.2
     },
     "retomada": {
      "llamadas": 7,
@@ -1856,7 +1861,7 @@
   }
  },
  "costo_mes": {
-  "2026-11": 1.14
+  "2026-11": 1.142
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"

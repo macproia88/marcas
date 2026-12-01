@@ -14,8 +14,8 @@ jobs:
         run: |
           mkdir -p tablero-auto/data
           FIN=$(date -u -d '2 days ago' +%F)
-          curl -sSf "https://archive-api.open-meteo.com/v1/archive?latitude=-34.52&longitude=-58.49&start_date=2025-09-01&end_date=${FIN}&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=America%2FArgentina%2FBuenos_Aires" -o tablero-auto/data/clima_archivo.json
-          curl -sSf "https://api.open-meteo.com/v1/forecast?latitude=-34.52&longitude=-58.49&past_days=14&forecast_days=1&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=America%2FArgentina%2FBuenos_Aires" -o tablero-auto/data/clima_reciente.json
+          curl -sSf --retry 6 --retry-delay 15 --retry-all-errors "https://archive-api.open-meteo.com/v1/archive?latitude=-34.52&longitude=-58.49&start_date=2025-09-01&end_date=${FIN}&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=America%2FArgentina%2FBuenos_Aires" -o tablero-auto/data/clima_archivo.json
+          curl -sSf --retry 6 --retry-delay 15 --retry-all-errors "https://api.open-meteo.com/v1/forecast?latitude=-34.52&longitude=-58.49&past_days=14&forecast_days=1&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=America%2FArgentina%2FBuenos_Aires" -o tablero-auto/data/clima_reciente.json
       - name: Guardar
         run: |
           git config user.name "github-actions"

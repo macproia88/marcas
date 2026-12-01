@@ -1,0 +1,25 @@
+name: Clima - bajar temperatura y lluvia diaria
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/clima-bajar.yml']
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar Open-Meteo (Vicente López / Olivos)
+        run: |
+          mkdir -p tablero-auto/data
+          FIN=$(date -u -d '2 days ago' +%F)
+          curl -sSf "https://archive-api.open-meteo.com/v1/archive?latitude=-34.52&longitude=-58.49&start_date=2025-09-01&end_date=${FIN}&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=America%2FArgentina%2FBuenos_Aires" -o tablero-auto/data/clima_archivo.json
+          curl -sSf "https://api.open-meteo.com/v1/forecast?latitude=-34.52&longitude=-58.49&past_days=14&forecast_days=1&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=America%2FArgentina%2FBuenos_Aires" -o tablero-auto/data/clima_reciente.json
+      - name: Guardar
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add tablero-auto/data/clima_archivo.json tablero-auto/data/clima_reciente.json
+          git commit -m "Clima: temperatura y lluvia diaria (Open-Meteo)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

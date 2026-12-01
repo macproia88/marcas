@@ -10,16 +10,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Bajar Open-Meteo (Vicente López / Olivos)
+      - name: Bajar clima (varias fuentes, ninguna corta el proceso)
         run: |
           mkdir -p tablero-auto/data
           FIN=$(date -u -d '2 days ago' +%F)
-          curl -sSf --retry 6 --retry-delay 15 --retry-all-errors "https://archive-api.open-meteo.com/v1/archive?latitude=-34.52&longitude=-58.49&start_date=2025-09-01&end_date=${FIN}&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=America%2FArgentina%2FBuenos_Aires" -o tablero-auto/data/clima_archivo.json
-          curl -sSf --retry 6 --retry-delay 15 --retry-all-errors "https://api.open-meteo.com/v1/forecast?latitude=-34.52&longitude=-58.49&past_days=14&forecast_days=1&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=America%2FArgentina%2FBuenos_Aires" -o tablero-auto/data/clima_reciente.json
+          C="curl -sSL --retry 3 --retry-delay 10 --retry-all-errors -A Mozilla/5.0"
+          $C "https://archive-api.open-meteo.com/v1/archive?latitude=-34.52&longitude=-58.49&start_date=2025-09-01&end_date=${FIN}&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=America%2FArgentina%2FBuenos_Aires" -o tablero-auto/data/clima_archivo.json || echo "open-meteo fallo"
+          $C "https://bulk.meteostat.net/v2/daily/87582.csv.gz" -o /tmp/ms.csv.gz && gunzip -c /tmp/ms.csv.gz | awk -F, '$1>="2025-09-01"' > tablero-auto/data/clima_meteostat_87582.csv || echo "meteostat fallo"
+          $C "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=AR000087582&startDate=2025-09-01&endDate=${FIN}&dataTypes=TAVG,TMAX,TMIN,PRCP&units=metric&format=json" -o tablero-auto/data/clima_noaa_aeroparque.json || echo "noaa fallo"
+          ls -la tablero-auto/data/clima_* ; head -c 300 tablero-auto/data/clima_archivo.json || true; echo; head -3 tablero-auto/data/clima_meteostat_87582.csv || true; tail -3 tablero-auto/data/clima_meteostat_87582.csv || true; head -c 300 tablero-auto/data/clima_noaa_aeroparque.json || true
       - name: Guardar
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add tablero-auto/data/clima_archivo.json tablero-auto/data/clima_reciente.json
+          git add tablero-auto/data/clima_* || true
           git commit -m "Clima: temperatura y lluvia diaria (Open-Meteo)" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

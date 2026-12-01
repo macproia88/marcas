@@ -1,3 +1,11 @@
-charlas 50 solicitudes 8 mas_nueva 2026-12-01T22:08:16+0000 mas_vieja 2026-12-01T02:26:59+0000
-enviados 0 nada 0 errores 0 {'ya_respondida': 28, 'ya_procesada': 20, 'tibio': 1}
-rc=0 22:26
+ror(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+rc=1 22:27

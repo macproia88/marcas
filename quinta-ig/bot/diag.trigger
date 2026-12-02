@@ -1,2 +1,0 @@
-txt:Cerrota
-txt:cerrota

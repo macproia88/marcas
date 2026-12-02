@@ -134,7 +134,7 @@
     <div class="card" id="c-alertas"><h2>Para mirar esta semana</h2><ul class="alertas" id="r-alertas"></ul></div>
     <div class="card" id="c-avance"><h2>Noviembre contra 2025 más inflación</h2><p class="note">No hay plan cargado para noviembre: la meta es la venta de noviembre 2025 más 33,1% de inflación, o sea empatar 2025 en términos reales. Muestra siempre los 3 locales.</p>
       <div class="tw"><table id="tb-avance"><thead><tr><th>Local</th><th>Meta del mes</th><th>Plan del mes</th><th>Real del mes</th><th>Avance</th><th>Cierre</th><th>vs meta</th></tr></thead><tbody></tbody></table></div></div>
-    <p class="note" style="font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0">Datos al día: venta con los cierres de caja (se actualiza sola) · top de mostrador y márgenes por grupo: noviembre completo · vendedoras, clientes por hora y club por local: 1 al 29/11 · PedidosYa: Finanzas de noviembre · compras y precios: noviembre cargado al 01/12 · todavía en octubre (falta el archivo de noviembre): fichadas, cómo paga y frecuencia del socio · resultado del negocio (estado de resultados) enero a octubre (octubre borrador).</p>
+    <p class="note" style="font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0">Datos al día: venta con los cierres de caja (se actualiza sola) · top de mostrador y márgenes por grupo: noviembre completo · vendedoras, clientes por hora y club por local: 1 al 29/11 · PedidosYa: Finanzas de noviembre · compras y precios: noviembre cargado al 02/12 · todavía en octubre (falta el archivo de noviembre): fichadas, cómo paga y frecuencia del socio · resultado del negocio (estado de resultados) enero a octubre (octubre borrador).</p>
   </section>
 
   <!-- VENTAS -->
@@ -228,21 +228,21 @@
   <section class="page" id="compras" hidden>
     <div class="tiles">
       <div class="tile"><div class="k">Compras octubre</div><div class="v" id="k-c-sep">—</div><div class="d" id="k-c-sep-d">—</div></div>
-      <div class="tile"><div class="k">Compras noviembre (cargado al 01/12)</div><div class="v" id="k-c-oct">—</div><div class="d" id="k-c-oct-d">—</div></div>
+      <div class="tile"><div class="k">Compras noviembre (cargado al 02/12)</div><div class="v" id="k-c-oct">—</div><div class="d" id="k-c-oct-d">—</div></div>
       <div class="tile"><div class="k">Compras sobre la venta, noviembre</div><div class="v" id="k-c-pct">—</div><div class="d" id="k-c-pct-d">—</div></div>
       <div class="tile"><div class="k">Insumos que subieron en noviembre</div><div class="v" id="k-c-suba">—</div><div class="d" id="k-c-suba-d">—</div></div>
     </div>
     <div>
-      <div class="card" id="c-cv"><h2>Compras sobre la venta</h2><p class="note">Todas las facturas cargadas en el sistema de compras (con IVA, incluye descartables y packaging) ÷ toda la venta del mes. Noviembre: comprobantes del 1 al 30/11 cargados en la maestra al 01/12 (faltan 3 PDF de Florida y Paz escaneados el 01/12, todavía sin procesar) ÷ venta del mes. Avícola Melina: se toman los remitos (en octubre, Florida y Beccar por factura porque no hay remitos).</p>
+      <div class="card" id="c-cv"><h2>Compras sobre la venta</h2><p class="note">Todas las facturas cargadas en el sistema de compras (con IVA, incluye descartables y packaging) ÷ toda la venta del mes. Noviembre: comprobantes del 1 al 30/11 cargados en la maestra al 02/12 (faltan 3 PDF de Florida y Paz escaneados el 01/12, todavía sin procesar) ÷ venta del mes. Avícola Melina: se toman los remitos (en octubre, Florida y Beccar por factura porque no hay remitos).</p>
         <div class="tw"><table id="tb-cv" data-source="compras_venta" data-row-key="mes,local">
           <thead><tr><th data-field="mes">Mes</th><th data-field="local">Local</th><th data-field="compras">Compras</th><th data-field="venta">Venta</th><th data-field="pct">Compras / venta</th></tr></thead><tbody></tbody></table></div></div>
-      <div class="card" id="c-rubro"><h2>Compras por rubro</h2><p class="note">Comprobantes cargados en el sistema de compras, con IVA. Para comparar meses de distinto largo se muestra el promedio por día: octubre 31 días, noviembre 30 días (maestra al 01/12, noviembre todavía incompleto).</p>
+      <div class="card" id="c-rubro"><h2>Compras por rubro</h2><p class="note">Comprobantes cargados en el sistema de compras, con IVA. Para comparar meses de distinto largo se muestra el promedio por día: octubre 31 días, noviembre 30 días (maestra al 02/12, noviembre todavía incompleto).</p>
         <div class="tw"><table id="tb-rubro"><thead><tr><th>Rubro</th><th>Octubre</th><th>Noviembre</th><th>Por día oct.</th><th>Por día nov.</th><th>Variación por día</th><th>% de las compras de nov.</th></tr></thead><tbody></tbody></table></div></div>
     </div>
     <div class="card" id="c-precios"><h2>Precios que cambiaron en noviembre</h2><p class="note">Última compra de noviembre contra la compra anterior del mismo insumo, proveedor y local, sin IVA por unidad. Solo cambios de 3% o más. Rojo = subió, verde = bajó. Sigue el filtro de local.</p>
       <div class="tw"><table id="tb-precios"><thead><tr><th>Insumo</th><th>Proveedor</th><th>Local</th><th>Fecha</th><th>Antes</th><th>Ahora</th><th>Variación</th></tr></thead><tbody></tbody></table></div></div>
     <div>
-      <div class="card" id="c-prov"><h2>Gasto por proveedor</h2><p class="note">Top 20 de noviembre, los tres locales, con IVA (maestra al 01/12).</p>
+      <div class="card" id="c-prov"><h2>Gasto por proveedor</h2><p class="note">Top 20 de noviembre, los tres locales, con IVA (maestra al 02/12).</p>
         <div class="tw"><table id="tb-prov" data-source="compras_proveedor" data-row-key="proveedor">
           <thead><tr><th data-field="proveedor">Proveedor</th><th data-field="octubre">Octubre</th><th data-field="noviembre">Noviembre</th></tr></thead><tbody></tbody></table></div></div>
     </div>

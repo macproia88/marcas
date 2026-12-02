@@ -189,7 +189,7 @@ def armar_html(V):
 <script>{shim}</script>
 </head><body><div class="wrap">
 {h}
-<p class="pie">Datos: {pie_venta}, compras de noviembre cargadas al 01/12/2026. Fichadas del 05/10 al 18/10. Estado de resultados hasta octubre (borrador). Fuentes: Maxi Rest, PedidosYa, Rappi, ALAX, SmartPSS y sistema de compras.</p>
+<p class="pie">Datos: {pie_venta}, compras de noviembre cargadas al 02/12/2026. Fichadas del 05/10 al 18/10. Estado de resultados hasta octubre (borrador). Fuentes: Maxi Rest, PedidosYa, Rappi, ALAX, SmartPSS y sistema de compras.</p>
 </div></body></html>"""
     SALIDA.write_text(out, encoding='utf-8')
     print(f'Tablero armado: {SALIDA.name} · venta hasta {fmax}')

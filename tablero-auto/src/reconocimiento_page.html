@@ -37,8 +37,9 @@
 
 <div class="rc">
   <header>
-    <h1>Reconocimiento Noviembre</h1>
-    <p class="lead">Local del mes: <b data-draw="w-local" data-source="premios" data-where="premio=local" data-field="ganador">—</b>. Mejor vendedora de cada local: <b data-draw="w-ventas" data-source="premios" data-where="premio=ventas" data-field="ganador">—</b>. Noviembre del 1 al 29: venta, club, reclamos, reseñas, sugestiva y unidades por cliente; <a href="reconocimiento-octubre.html">ver octubre</a>; el ranking de vendedoras es parejo: todo en proporción a los clientes que atendió cada una, y gana una por local.</p>
+    <h1>Reconocimiento <span id="mes-nombre">Noviembre</span></h1>
+    <div class="filters" role="group" aria-label="Elegir mes" id="mes-sel"></div>
+    <p class="lead">Local del mes: <b data-draw="w-local" data-source="premios" data-where="premio=local" data-field="ganador">—</b>. Mejor vendedora de cada local: <b data-draw="w-ventas" data-source="premios" data-where="premio=ventas" data-field="ganador">—</b>. <span id="mes-lead"></span></p>
   </header>
 
   <section class="prizes" id="premios">
@@ -58,7 +59,7 @@
       <span class="tag">Ventas del mes · una por local</span>
       <span class="win" data-draw="p-ven" data-source="premios" data-where="premio=ventas" data-field="ganador">—</span>
       <span class="sub">puntaje <span data-draw="pt-ven" data-source="premios" data-where="premio=ventas" data-field="puntos">—</span> de 100</span>
-      <span class="kpis">Todo en proporción: sugestivas cada 100 clientes (30%), sugestivas cada 100 unidades (30%), unidades por ticket (15%), kilos por ticket (10%) y altas al club (15%). No cuenta cuántos clientes atendió.</span>
+      <span class="kpis"><span id="mes-pesos"></span></span>
     </div>
     <div class="prize">
       <span class="tag">Producción del mes</span>
@@ -81,7 +82,7 @@
 
   <section class="card" id="locales">
     <h2>Los 3 locales, indicador por indicador</h2>
-    <p class="note">En verde el mejor de cada columna, en rojo el último. Venta y tickets: del 1 al 29/11 contra los mismos días de 2025. Club: kilos de bienvenida cada 100 tickets de mostrador, 1 al 29/11. Sugestivas y unidades cada 100 clientes: mostrador, 1 al 29/11 (venta por artículo de Maxi Rest; sin productos por peso). Reclamos y calidad: PedidosYa, 1 al 29/11. Reseñas: Google, nuevas en noviembre (Google Maps al 30/11; las de “hace 4 semanas” pueden ser de fines de octubre). Tickets de mostrador y ticket promedio: cierres de caja y venta de Maxi Rest, 1 al 29/11, sin apps. Unidades vendidas: venta por artículo, sin productos por peso. Clientes con DNI: compras con DNI del reporte de ventas de ALAX, 1 al 29/11. Sugestiva % de la venta: venta por artículo por vendedora de Maxi Rest, 1 al 29/11. Unidades sugestivas = sugestivas cada 100 clientes × tickets de mostrador. Altas al club: kilos de bienvenida entregados del 1 al 29/11 (ALAX); por vendedora, cruzando cada alta con su ticket de Maxi Rest.</p>
+    <p class="note" id="mes-nota"></p>
     <div class="scroll">
       <table data-source="locales" data-row-key="local">
         <thead><tr>
@@ -126,7 +127,7 @@
 
   <section class="card" id="vendedoras">
     <h2>Ranking de vendedoras</h2>
-    <p class="note">Ranking parejo, una ganadora por local: todos los indicadores están en proporción a lo que atendió cada una, así no gana la que más clientes atiende. Índice principal: <b>unidades sugestivas que vendió ÷ clientes que atendió</b> (cuántas sugestivas le vende a cada cliente; se muestra cada 100 clientes). Puntaje de 0 a 100: en cada indicador se compara contra la mejor de SU local (la mejor saca 100) y se suman con estos pesos: sugestivas por cliente 30%, sugestivas cada 100 unidades que vende 30%, unidades por ticket 15%, kilos por ticket 10% y altas al club 15% (el club pesa menos porque el alta la puede haber impulsado la cajera). Unidades = productos por unidad; kilos = productos por peso; no se suman entre sí. Solo personas con 200 tickets o más. Las encargadas (Miriam en Florida, Pamela en Paz) figuran en la tabla pero no compiten: gana la primera que no es encargada.</p>
+    <p class="note">Ranking parejo, una ganadora por local: todo está en proporción a los clientes que atendió cada una, así no gana la que más clientes atiende. Índice principal: <b>unidades sugestivas que vendió ÷ tickets de los clientes que atendió</b> (cuántas salsas, quesos, postres, Freddo y bebidas le vende a cada cliente; se muestra cada 100 clientes). Puntaje de 0 a 100: en cada indicador se compara contra la mejor de SU local (la mejor saca 100) y se suman con estos pesos: <b>sugestivas por cliente 50%</b>, unidades por ticket 20%, kilos por ticket 15% y altas al club 15% (el club pesa menos porque el alta la puede haber impulsado la cajera). "Sugestivas cada 100 unidades vendidas" queda en la tabla como referencia pero ya no suma: castigaba a la que vende más unidades en total. Esta fórmula rige desde noviembre; octubre queda con la que se usó para premiar ese mes (30% sugestivas por cliente, 30% sugestivas cada 100 unidades, 15% unidades, 10% kilos, 15% club). Unidades = productos por unidad; kilos = productos por peso; no se suman entre sí. Solo personas con 200 tickets o más. Las encargadas (Miriam en Florida, Pamela en Paz) figuran en la tabla pero no compiten: gana la primera que no es encargada.</p>
     <div class="filters" role="group" aria-label="Filtrar por local">
       <button type="button" data-loc="" aria-pressed="true">Los 3 locales</button>
       <button type="button" data-loc="Florida" aria-pressed="false">Florida</button>
@@ -146,7 +147,7 @@
           <th data-field="kg_tk">Kilos por ticket</th>
           <th data-field="puntaje">Puntaje (en su local)</th>
           <th data-field="tickets">Tickets (no suma)</th>
-          <th data-field="unidades_mes">Unidades (1 al 29/11)</th>
+          <th data-field="unidades_mes">Unidades del mes</th>
           <th data-field="kilos_mes">Kilos</th>
         </tr></thead>
         <tbody data-draw="t-ven"></tbody>
@@ -160,13 +161,25 @@
     <div class="how">
       <div><h3>Local del mes</h3><ul><li>Crecimiento de la venta contra 2025</li><li>Crecimiento de tickets de mostrador contra 2025</li><li>Sugestivas cada 100 clientes (salsas, quesos, postres, Freddo, bebidas; son productos por unidad)</li><li>Sugestiva como % de la venta de mostrador</li><li>Cantidad de unidades sugestivas vendidas</li><li>Unidades por ticket (sin productos por peso: los kilos no se suman con las unidades)</li><li>Tickets de mostrador del mes (más clientes atendidos)</li><li>Ticket promedio de mostrador</li><li>Unidades vendidas en el mes (sin productos por peso)</li><li>Clientes con DNI en caja (cantidad del mes)</li><li>Altas al club cada 100 tickets</li><li>Altas al club (cantidad del mes)</li><li>Reclamos en PedidosYa cada 100 pedidos (menos es mejor)</li><li>Reseñas nuevas en Google</li><li>Reclamos de calidad cada 1.000 pedidos (menos es mejor)</li></ul></div>
       <div><h3>Encargado del mes</h3><ul><li>Sugestivas cada 100 clientes del equipo</li><li>Unidades cada 100 clientes</li><li>Altas al club del equipo</li><li>Reclamos en apps (armado y faltantes)</li><li>Reseñas nuevas en Google</li></ul></div>
-      <div><h3>Ventas del mes</h3><ul><li>Sugestivas cada 100 clientes que atendió</li><li>Sugestivas cada 100 unidades vendidas</li><li>Unidades y kilos por ticket</li><li>Altas al club cada 100 tickets (pesa menos)</li><li>Se compara con las de su mismo local y gana una por local</li></ul></div>
+      <div><h3>Ventas del mes</h3><ul><li>Sugestivas vendidas ÷ tickets que atendió (pesa la mitad del puntaje)</li><li>Unidades por ticket (20%) y kilos por ticket (15%)</li><li>Altas al club cada 100 tickets (15%)</li><li>Se compara con las de su mismo local y gana una por local</li></ul></div>
       <div><h3>Producción del mes (a completar)</h3><ul><li>Hoy: reclamos por calidad de la comida en PedidosYa</li><li>Para premiar a una persona hace falta la planilla de producción con kilos producidos, mermas y faltantes por pastero y cocinera</li><li>Sumar asistencia y puntualidad cuando Beccar tenga reloj</li></ul></div>
     </div>
   </section>
 </div>
 
 <script>
+(() => {
+  const A = window.__REC__, box = document.getElementById('mes-sel');
+  const pinta = () => { const m = A.meses[window.MES];
+    document.getElementById('mes-nombre').textContent = m.nombre;
+    document.getElementById('mes-lead').innerHTML = m.lead;
+    document.getElementById('mes-nota').innerHTML = m.nota;
+    document.getElementById('mes-pesos').textContent = m.texto_pesos;
+    box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mes === window.MES))); };
+  A.meses_orden.forEach((k) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.mes = k; b.textContent = A.meses[k].nombre;
+    b.addEventListener('click', () => { dash.setMes(k); pinta(); }); box.appendChild(b); });
+  pinta();
+})();
 dash.calc('puntos', {
   title: 'Puntos por local',
   description: 'En cada indicador: 3 puntos al mejor local, 2 al segundo, 1 al último.',
@@ -193,7 +206,7 @@ dash.calc('ranking', {
   description: 'Cada indicador dividido por el mejor valor de todas, por 100; el puntaje es el promedio de los tres.',
   inputs: ['vendedoras'],
   fn: (vendedoras) => {
-    const W = { sug_100: 0.30, sug_u100: 0.30, u_tk: 0.15, kg_tk: 0.10, altas_club_100: 0.15 };  // el club pesa menos: el alta la puede haber hecho la cajera
+    const W = window.__REC__.meses[window.MES].pesos;  // el club pesa menos: el alta la puede haber hecho la cajera
     const cols = Object.keys(W);
     const LOCS = ['Florida', 'Beccar', 'Paz'];
     return LOCS.flatMap((L) => {
@@ -294,10 +307,10 @@ dash.calc('premios', {
   });
 
   let filtro = '';
-  document.querySelectorAll('#dash-root .rc .filters button').forEach((b) => {
+  document.querySelectorAll('#vendedoras .filters button').forEach((b) => {
     b.addEventListener('click', () => {
       filtro = b.dataset.loc;
-      document.querySelectorAll('#dash-root .rc .filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll('#vendedoras .filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       dash.draw('t-ven');
     });
   });

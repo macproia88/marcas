@@ -9,8 +9,13 @@ SALIDA = AQUI.parent / 'reconocimiento.html'
 AR = dt.timezone(dt.timedelta(hours=-3))
 
 SHIM = """(function(){
-  const RAW = window.__REC__, CALC = {}, CACHE = {}, DRAW = {};
+  const ALL = window.__REC__, CALC = {}, DRAW = {};
+  let CACHE = {};
+  const pick = () => { let m = ''; try { m = new URLSearchParams(location.search).get('mes') || localStorage.getItem('recon_mes') || ''; } catch (e) {}
+    return ALL.datos[m] ? m : ALL.meses_orden[0]; };
+  window.MES = pick();
   const data = (id) => {
+    const RAW = ALL.datos[window.MES];
     if (RAW[id]) return {status: 'ok', data: RAW[id]};
     if (CALC[id]) { if (!CACHE[id]) CACHE[id] = CALC[id].fn(...CALC[id].inputs.map((i) => data(i).data)); return {status: 'ok', data: CACHE[id]}; }
     return {status: 'missing', data: []};
@@ -21,20 +26,28 @@ SHIM = """(function(){
     data,
     onData: (f) => { document.addEventListener('DOMContentLoaded', f); },
     draw: (id, f) => { if (f) DRAW[id] = f; if (document.readyState !== 'loading') run(id); },
+    setMes: (m) => { window.MES = m; CACHE = {}; try { localStorage.setItem('recon_mes', m); } catch (e) {} Object.keys(DRAW).forEach(run); },
     colors: ['#c2410c', '#94a3b8', '#0f766e', '#7c3aed']
   };
   document.addEventListener('DOMContentLoaded', () => Object.keys(DRAW).forEach(run));
 })();"""
 
 def main():
-    D = {'locales': json.loads((DATA / 'recon_locales.json').read_text(encoding='utf-8')),
-         'vendedoras': json.loads((DATA / 'recon_vendedoras.json').read_text(encoding='utf-8'))}
+    rd = lambda n: json.loads((DATA / n).read_text(encoding='utf-8'))
+    meta = rd('recon_meses.json')
+    # el mes en curso va en recon_locales.json / recon_vendedoras.json; los cerrados en *_AAAA-MM.json
+    actual = max(meta)
+    datos = {}
+    for m in sorted(meta, reverse=True):
+        suf = '' if m == actual else '_' + m
+        datos[m] = {'locales': rd(f'recon_locales{suf}.json'), 'vendedoras': rd(f'recon_vendedoras{suf}.json')}
+    D = {'meses': meta, 'meses_orden': sorted(meta, reverse=True), 'datos': datos}
     css = (SRC / 'standalone.css').read_text(encoding='utf-8')
     d3 = (SRC / 'd3.min.js').read_text(encoding='utf-8')
     page = (SRC / 'reconocimiento_page.html').read_text(encoding='utf-8').replace('<meta name="dash-one-writer">', '')
     out = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reconocimiento Noviembre</title>
+<title>Agenda de reconocimiento</title>
 <style>{css}</style>
 <script>{d3}</script>
 <script>window.__REC__={json.dumps(D, ensure_ascii=False, separators=(',', ':'))};</script>

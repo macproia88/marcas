@@ -16,3 +16,10 @@ El publicador los saltea solo (lista NO_USAR en publicador/publicar.py).
 - NUNCA precios ni el WhatsApp en historias, posteos ni reels. El precio y el número los pasa el bot por privado.
 - Cierre de las placas: "Escribinos por mensaje" / "Escribinos y es tuya".
 - No ofrecer días que ya están alquilados (revisar quinta-ig/bot/quinta.json antes de programar).
+
+## Reels con gente de stock (Juan, 02/12/2026)
+- NO hacer más reels con personas de fotos de stock (Adobe). Fueron los que peor rindieron.
+- Lo que funciona: videos reales en la quinta, con humor tipo "POV" y en colaboración con creadores (ej. "POV: sos el único amigo con pileta", 520 mil vistas).
+
+## Precios en publicaciones (actualización 30/11 y 01/12/2026)
+- Si Juan pide explícitamente una promo con precio (ej. "domingo 6 a 250", "día de locos 120"), se publica con ese precio. Sin pedido de Juan, sigue la regla de no poner precios.

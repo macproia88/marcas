@@ -56,7 +56,7 @@
    "errores": 0
   },
   "2026-12-02": {
-   "enviados": 24,
+   "enviados": 25,
    "nada": 8,
    "errores": 0
   }
@@ -590,7 +590,7 @@
   "4f941eba994e": "c2044c0fdb16ae58",
   "b6b2fc8eee53": "42b029142fbf04dd",
   "242f18288eec": "1f665124d858cc6d",
-  "440ea30a5cb8": "e46d2f289486d6bd",
+  "440ea30a5cb8": "6abed0504e2d8be1",
   "e2f5836a5777": "624c2b6ea091e2e2",
   "9d43c1868129": "c4343977ad74466d",
   "6746ddb790fe": "3792cfa24861a5a8",
@@ -761,15 +761,15 @@
   "c3b60a612faf": "1bc125fbee1ae6ff",
   "813b1becb836": "911914af72aa87f4"
  },
- "actualizado": "2026-12-02 13:06",
+ "actualizado": "2026-12-02 13:57",
  "ultimo_error": "instagram 403",
  "motivos": {
-  "espera": 1,
-  "ya_respondida": 28,
+  "ya_respondida": 27,
   "ya_procesada": 19,
+  "tibio": 1,
   "vieja": 1
  },
- "revisado": "2026-12-02 13:56",
+ "revisado": "2026-12-02 13:57",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -812,7 +812,8 @@
   "1bf001274279": "2026-12-02",
   "0d6e92cbaccb": "2026-12-02",
   "62cd571454f9": "2026-12-02",
-  "f7ad1368c84f": "2026-12-02"
+  "f7ad1368c84f": "2026-12-02",
+  "6c2f8ee26fa7": "2026-12-02"
  },
  "diag_cifrado": {
   "iv": "3CIh4OTInMaeYGQl",
@@ -2112,20 +2113,20 @@
    }
   },
   "2026-12-02": {
-   "in": 22543,
-   "out": 32715,
-   "llamadas": 46,
-   "cache_w": 449768,
+   "in": 23649,
+   "out": 34226,
+   "llamadas": 48,
+   "cache_w": 477027,
    "cache_r": 177179,
-   "usd": 0.0766,
+   "usd": 0.0809,
    "por_tipo": {
     "dm": {
-     "llamadas": 32,
-     "usd": 0.051
+     "llamadas": 33,
+     "usd": 0.0531
     },
     "recordatorio": {
-     "llamadas": 13,
-     "usd": 0.0237
+     "llamadas": 14,
+     "usd": 0.0259
     },
     "retomada": {
      "llamadas": 1,
@@ -2135,7 +2136,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 0.238
+  "2026-12": 0.242
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"
@@ -2161,6 +2162,6 @@
  "solicitudes_error": "other: TimeoutError ",
  "recordatorios": {
   "2026-12-01": 1,
-  "2026-12-02": 3
+  "2026-12-02": 4
  }
 }

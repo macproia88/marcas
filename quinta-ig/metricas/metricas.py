@@ -1,5 +1,5 @@
 """Junta las métricas de Instagram de @quintaelflorido con la API oficial y las guarda en datos.json.
-# (corrida a pedido: 2026-11-28T172155)
+# (corrida a pedido: 2026-12-02T202542)
 Corre en GitHub Actions (secret IG_TOKEN). Nunca imprime la llave.
 Guarda: cuenta, métricas por día, audiencia, horas en que los seguidores están conectados,
 publicaciones (con sus métricas) e historias (se guardan antes de que desaparezcan a las 24 h).

@@ -19,6 +19,7 @@ PAGINAS = [
     ('ranking-mostrador.html', 'Ranking de mostrador'),
     ('produccion.html', 'Producción por datos'),
     ('competencia.html', 'Competencia zona norte'),
+    ('pedidos.html', 'Pedidos de compras'),
     ('https://macproia88.github.io/sel-oct26-presumida/', 'Selección de personal (CVs)'),
     ('https://macproia88.github.io/marcas/arca.html', 'Tablero ARCA (con clave)'),
 ]

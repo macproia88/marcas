@@ -801,9 +801,10 @@
  "motivos": {
   "ya_respondida": 32,
   "ya_procesada": 12,
-  "vieja": 6
+  "vieja": 6,
+  "espera": 1
  },
- "revisado": "2026-12-03 13:57",
+ "revisado": "2026-12-03 13:59",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2212,7 +2213,7 @@
   "2026-11-30": 21,
   "2026-12-01": 36,
   "2026-12-02": 8,
-  "2026-12-03": 1
+  "2026-12-03": 2
  },
  "solicitudes_error": "other: HTTPError 500",
  "recordatorios": {

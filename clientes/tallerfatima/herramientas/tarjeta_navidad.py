@@ -25,16 +25,34 @@ def polaroid(c,foto,x,y,ang,k):
     sh=Image.new('RGBA',p.size,(0,0,0,0)); sh.putalpha(p.split()[3].point(lambda v:90 if v else 0))
     c.alpha_composite(sh.filter(ImageFilter.GaussianBlur(int(12*k))),(x+int(10*k),y+int(16*k)))
     c.alpha_composite(p,(x,y))
+def oro(c,texto,cy,size,W):
+    f=ImageFont.truetype('/tmp/fnt/great-vibes.ttf',size)
+    m=Image.new('L',(W,int(size*1.6)),0); dm=ImageDraw.Draw(m)
+    tw=dm.textlength(texto,font=f); dm.text(((W-tw)/2,int(size*0.15)),texto,font=f,fill=255)
+    hh=m.height; g=Image.new('RGB',(W,hh))
+    stops=[(0,(255,236,160)),(0.45,(232,186,74)),(0.7,(196,140,40)),(1,(240,205,110))]
+    for y in range(hh):
+        t=y/hh
+        for i in range(len(stops)-1):
+            if stops[i][0]<=t<=stops[i+1][0]:
+                a=(t-stops[i][0])/(stops[i+1][0]-stops[i][0]); col=tuple(int(stops[i][1][j]+(stops[i+1][1][j]-stops[i][1][j])*a) for j in range(3)); break
+        ImageDraw.Draw(g).line([(0,y),(W,y)],fill=col)
+    top=cy-hh//2
+    sh=Image.new('RGBA',(W,hh),(0,40,20,0)); sh.putalpha(m.filter(ImageFilter.GaussianBlur(max(2,size//28))).point(lambda v:int(v*0.65)))
+    c.alpha_composite(sh,(int(size*0.03),top+int(size*0.04)))
+    gg=g.convert('RGBA'); gg.putalpha(m); c.alpha_composite(gg,(0,top))
 def ctr(d,y,t,f,col,W): d.text(((W-d.textlength(t,font=f))/2,y),t,font=f,fill=col)
 def tarjeta(W,H,salida,k):
     c=Image.new('RGBA',(W,H),CREMA+(255,)); d=ImageDraw.Draw(c)
     # banda verde superior con estrellas
-    bh=int(470*k); d.rectangle([0,0,W,bh],fill=VERDE)
-    for (x,y,r) in [(90,80,10),(210,160,6),(980,90,9),(880,190,6),(130,330,5),(1010,320,7),(560,40,5),(330,60,4),(760,60,4)]:
-        estrella(d,x*k,y*k,r*k*1.6,(255,255,255,170) if r<7 else AMA)
-    estrella(d,W/2,int(95*k),int(46*k),AMA)
-    ctr(d,int(160*k),'Feliz',SP(int(120*k)),'white',W)
-    ctr(d,int(270*k),'Navidad',SP(int(150*k)),AMA,W)
+    bh=int(470*k)
+    for yy in range(bh):
+        t=yy/bh; col=tuple(int(VOSC[j]+(VERDE[j]-VOSC[j])*(1-abs(t-0.45)*1.6 if abs(t-0.45)<0.62 else 0)) for j in range(3))
+        d.line([(0,yy),(W,yy)],fill=col)
+    for (x,y,r) in [(90,80,10),(210,160,6),(980,90,9),(880,190,6),(45,430,5),(1040,425,7),(560,40,5),(330,60,4),(760,60,4)]:
+        estrella(d,x*k,y*k,r*k*1.6,(255,255,255,170) if r<7 else (232,186,74))
+    estrella(d,W/2,int(95*k),int(46*k),(240,200,95))
+    oro(c,'¡Feliz Navidad!',int(300*k),int(158*k),W); d=ImageDraw.Draw(c)
     # fotos polaroid
     f1=recorte('cocina.jpg',(0,0,1600,728),int(560*k),int(300*k))
     f2=recorte('carpi.jpg',(0,250,1600,1150),int(440*k),int(300*k),0.6)
@@ -55,8 +73,10 @@ def tarjeta(W,H,salida,k):
     # pie
     y+=int(26*k)
     lg=Image.open(LOGO_V).convert('RGBA'); lg.thumbnail((int(300*k),int(130*k))); c.alpha_composite(lg,((W-lg.width)//2,y))
-    ctr(d,y+lg.height+int(10*k),'Navidad 2026',LB(int(30*k)),TURQ,W)
-    d.rectangle([0,H-int(16*k),W//3,H],fill=AMA); d.rectangle([W//3,H-int(16*k),2*W//3,H],fill=TURQ); d.rectangle([2*W//3,H-int(16*k),W,H],fill=VCLARO)
+    ctr(d,y+lg.height+int(10*k),'Navidad 2026',LB(int(30*k)),(184,138,46),W)
+    for xx in range(W):
+        t=abs(xx/W-0.5)*2; col=tuple(int(a+(b-a)*t) for a,b in zip((240,205,110),(190,140,45)))
+        d.line([(xx,H-int(16*k)),(xx,H)],fill=col)
     c=c.convert('RGB'); c.save(salida,quality=94)
     return c
 tarjeta(1080,1800,'tarjeta-navidad.jpg',1.0)

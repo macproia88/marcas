@@ -2021,7 +2021,7 @@
   "18354597829252884": "2026-12-03",
   "18031729343697431": "2026-12-04"
  },
- "crash": "04/12 03:30 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
+ "crash": "04/12 10:38 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
   "2026-11-27": {
    "in": 86728,

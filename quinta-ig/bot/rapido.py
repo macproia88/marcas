@@ -266,6 +266,10 @@ def precio_de(f):
             vie_c = tc.get("viernes") or tc.get("viernes y feriados")
             casa = (fer_c if (es_fer and f.weekday() <= 4) else vie_c if wd == 4 else tc["lunes a jueves"] if wd <= 3
                     else t["casa"]["sábado o domingo (un solo día)"] + " (sáb+dom juntos con noche: " + t["casa"]["sábado + domingo juntos con noche"] + ")")
+            if f >= datetime.date(2027, 1, 1):   # precios de la casa desde enero 2027
+                lc = tc.get("lunes a jueves DESDE EL 1/1/2027"); fc = tc.get("feriados DESDE EL 1/1/2027")
+                if fc and es_fer and f.weekday() <= 4: casa = fc
+                elif lc and not es_fer and f.weekday() <= 3: casa = lc
         else:
             dia = _PPD["dia"]["lunes a jueves"] if wd <= 3 else _PPD["dia"]["viernes, sábado, domingo y feriado"]
             casa = _PPD["casa"]["lunes a viernes"] if wd <= 4 and not finde_largo else _PPD["casa"]["sábado, domingo, feriado y viernes de finde largo"]

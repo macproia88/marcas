@@ -88,6 +88,20 @@ def esperar(cid):
 
 
 ETIQUETAS = []  # usuarios a etiquetar en la foto (solo posts de una imagen)
+CUENTA = {}
+UBICACION = ""  # location_id (página de lugar de Facebook) para reels, posts y carruseles; no aplica a historias
+
+
+def crear(p):
+    """Crea el contenedor; si Instagram rechaza la ubicación, reintenta sin ella."""
+    try:
+        return llamar("POST", f"{IG_ID}/media", **p)["id"]
+    except Exception as e:
+        if "location_id" not in p:
+            raise
+        print(f"  Ubicación rechazada ({str(e)[:80]}): se publica sin ubicación")
+        p.pop("location_id")
+        return llamar("POST", f"{IG_ID}/media", **p)["id"]
 
 
 def contenedor(m, tipo, texto=None, en_carrusel=False):
@@ -107,28 +121,33 @@ def contenedor(m, tipo, texto=None, en_carrusel=False):
             p.pop("media_type", None)
     if texto and tipo != "STORY" and not en_carrusel:
         p["caption"] = texto
+    if UBICACION and tipo != "STORY" and not en_carrusel:
+        p["location_id"] = UBICACION
     if ETIQUETAS and tipo == "POST" and not en_carrusel and not es_video(m):
         p["user_tags"] = json.dumps([{"username": u, "x": round(0.2 + 0.6 * i / max(1, len(ETIQUETAS) - 1), 2), "y": 0.9}
                                      for i, u in enumerate(ETIQUETAS)])
     try:
-        cid = llamar("POST", f"{IG_ID}/media", **p)["id"]
+        cid = crear(p)
     except Exception:
         if "user_tags" not in p:
             raise
         p.pop("user_tags")  # si una etiqueta falla, se publica igual sin etiquetas
-        cid = llamar("POST", f"{IG_ID}/media", **p)["id"]
+        cid = crear(p)
     esperar(cid)  # siempre: si se publica antes de que esté listo da "Media ID is not available"
     return cid
 
 
 def publicar(item):
-    global ETIQUETAS
+    global ETIQUETAS, UBICACION
     ETIQUETAS = item.get("etiquetas") or []
+    UBICACION = str(item.get("ubicacion") or CUENTA.get("ubicacion") or "")
     tipo, media = item["tipo"].upper(), item["media"]
     if tipo == "CARRUSEL":
         hijos = [contenedor(m, "POST", en_carrusel=True) for m in media]
-        cid = llamar("POST", f"{IG_ID}/media", media_type="CAROUSEL",
-                     children=",".join(hijos), caption=item.get("texto", ""))["id"]
+        pc = {"media_type": "CAROUSEL", "children": ",".join(hijos), "caption": item.get("texto", "")}
+        if UBICACION:
+            pc["location_id"] = UBICACION
+        cid = crear(pc)
         esperar(cid)
     else:
         cid = contenedor(media[0], tipo, item.get("texto"))
@@ -137,8 +156,9 @@ def publicar(item):
 
 
 def main():
-    global IG_ID, TOKEN, COLA
+    global IG_ID, TOKEN, COLA, CUENTA
     for c in json.load(open(CUENTAS, encoding="utf-8")):
+        CUENTA = c
         if not c.get("activa", True):
             continue
         IG_ID, TOKEN = c.get("ig_id", ""), token_de(c)
@@ -205,8 +225,9 @@ def procesar_cuenta():
 
 def probar():
     """Crea los contenedores de los videos pendientes (sin publicar) para ver si Instagram los acepta."""
-    global IG_ID, TOKEN, COLA
+    global IG_ID, TOKEN, COLA, CUENTA
     for c in json.load(open(CUENTAS, encoding="utf-8")):
+        CUENTA = c
         IG_ID, TOKEN = c.get("ig_id", ""), token_de(c)
         elegir_api(TOKEN)
         COLA = os.path.join(REPO, c["cola"])

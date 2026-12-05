@@ -27,6 +27,16 @@ COMENTARIO = f"¡Gracias por escribir! 🙌 Te pasamos precio, medidas y colores
 DM = (f"¡Hola! Gracias por escribirnos 🙌 Para precios, medidas y colores escribinos al WhatsApp {WHATSAPP} 👉 {LINK} "
       f"y te respondemos enseguida.\n📍 Showroom: Román Gómez 1893, José Ingenieros (lun a vie 11 a 18:30, sáb 11 a 16).")
 FIRMA = "Para precios, medidas y colores escribinos al WhatsApp"
+# Respuesta por privado a cada comentario (pedido por Juan 05/12: "Comentá PRECIO y te lo mandamos por privado").
+COMENTARIO_PRIV = "¡Gracias por comentar! 🙌 Te mandamos la info por mensaje privado 📩 (si no lo ves, fijate en Solicitudes)."
+
+
+def privado(caption):
+    """Mensaje privado con los precios que figuran en la publicación + WhatsApp."""
+    precios = [l.strip(" -•") for l in (caption or "").splitlines() if "$" in l][:6]
+    cuerpo = ("Te pasamos la info de la publicación que comentaste:\n" + "\n".join(precios) + "\n\n") if precios else ""
+    return (f"¡Hola! 🙌 {cuerpo}Para medidas, colores y stock escribinos al WhatsApp {WHATSAPP} 👉 {LINK}\n"
+            f"📍 Showroom: Román Gómez 1893, José Ingenieros (lun a vie 11 a 18:30, sáb 11 a 16).")
 
 
 def fecha(s):
@@ -63,14 +73,22 @@ def main(forzar=False):
     res = {"comentarios": 0, "dms": 0, "errores": []}
     # 1) Comentarios
     try:
-        for m in llamar("GET", f"{ig}/media", fields="id,timestamp", limit=15).get("data", []):
+        for m in llamar("GET", f"{ig}/media", fields="id,timestamp,caption", limit=15).get("data", []):
             for cm in llamar("GET", f"{m['id']}/comments", fields="id,username,timestamp,replies{username}", limit=50).get("data", []):
                 if cm.get("username") == USUARIO or (ahora - fecha(cm["timestamp"])).days > 7:
                     continue
                 if any(r.get("username") == USUARIO for r in (cm.get("replies") or {}).get("data", [])):
                     continue
+                mandado = False
+                try:  # respuesta privada (Instagram permite 1 por comentario, dentro de 7 días)
+                    llamar("POST", f"{ig}/messages", recipient=json.dumps({"comment_id": cm["id"]}),
+                           message=json.dumps({"text": privado(m.get("caption"))}))
+                    mandado = True
+                    res["privados"] = res.get("privados", 0) + 1
+                except Exception as e:
+                    res["errores"].append("privado: " + str(e)[:120])
                 try:
-                    llamar("POST", f"{cm['id']}/replies", message=COMENTARIO)
+                    llamar("POST", f"{cm['id']}/replies", message=COMENTARIO_PRIV if mandado else COMENTARIO)
                     res["comentarios"] += 1
                 except Exception as e:
                     res["errores"].append("respuesta comentario: " + str(e)[:120])
@@ -124,7 +142,7 @@ def main(forzar=False):
 
     estado = {"ultima": ahora.isoformat(), "ultimo_resultado": res}
     json.dump(estado, open(MARCA, "w"), ensure_ascii=False)
-    print(f"Carpintero respuestas: {res['comentarios']} comentarios, {res['dms']} mensajes, errores: {res['errores']}")
+    print(f"Carpintero respuestas: {res['comentarios']} comentarios ({res.get('privados', 0)} por privado), {res['dms']} mensajes, errores: {res['errores']}")
 
 
 if __name__ == "__main__":

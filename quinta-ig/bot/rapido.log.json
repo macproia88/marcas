@@ -874,13 +874,12 @@
  "actualizado": "2026-12-05 20:35",
  "ultimo_error": "instagram 403",
  "motivos": {
-  "ya_respondida": 19,
-  "no_tibio": 3,
-  "retomada_nada": 2,
-  "ya_procesada": 8,
+  "ya_procesada": 14,
+  "ya_respondida": 23,
+  "tibio": 1,
   "vieja": 12
  },
- "revisado": "2026-12-05 20:35",
+ "revisado": "2026-12-05 20:37",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -997,7 +996,8 @@
   "cba45abc2ad8": "2026-12-05",
   "8c43fb282a3b": "2026-12-05",
   "62bdaeec1515": "2026-12-05",
-  "7330b2e90b36": "2026-12-05"
+  "7330b2e90b36": "2026-12-05",
+  "30737c5d3ad1": "2026-12-05"
  },
  "diag_cifrado": {
   "iv": "OMTdXpR8Fg72NMQZ",
@@ -2261,20 +2261,20 @@
    }
   },
   "2026-12-05": {
-   "in": 39642,
-   "out": 41284,
-   "llamadas": 61,
-   "cache_w": 464160,
+   "in": 40381,
+   "out": 42047,
+   "llamadas": 62,
+   "cache_w": 477978,
    "cache_r": 369382,
-   "usd": 0.0863,
+   "usd": 0.0885,
    "por_tipo": {
     "dm": {
      "llamadas": 38,
      "usd": 0.0475
     },
     "recordatorio": {
-     "llamadas": 18,
-     "usd": 0.032
+     "llamadas": 19,
+     "usd": 0.0342
     },
     "comentario": {
      "llamadas": 2,
@@ -2288,7 +2288,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 0.744
+  "2026-12": 0.747
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"

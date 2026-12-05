@@ -256,9 +256,6 @@ def precio_de(f):
                 dia = dd["sábado o domingo"] if f.weekday() >= 5 else dd["viernes y feriados"] if (es_fer or f.weekday() == 4) else dd["lunes a jueves"]
             else:
                 dia = dd["lunes a jueves"] if wd <= 3 else dd["viernes, sábado, domingo y feriado"]
-            d27 = dd.get("sábado, domingo y feriado DESDE EL 1/1/2027")
-            if d27 and f >= datetime.date(2027, 1, 1) and (es_fer or f.weekday() >= 5):
-                dia = d27
             tc = t["casa"]
             fer_c = tc.get("feriados") or tc.get("viernes y feriados")
             vie_c = tc.get("viernes") or tc.get("viernes y feriados")

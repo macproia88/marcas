@@ -1,10 +1,3 @@
-      'http', request, response, code, msg, hdrs)
-  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
-    return self._call_chain(*args)
-           ~~~~~~~~~~~~~~~~^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
-    result = func(*args)
-  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 502: Error with server connection
-rc=1 18:52
+charlas 50 solicitudes 4 mas_nueva 2026-12-05T18:03:11+0000 mas_vieja 2026-12-04T13:32:50+0000
+enviados 0 nada 0 errores 0 {'ya_respondida': 23, 'ya_procesada': 12, 'vieja': 15}
+rc=0 18:53

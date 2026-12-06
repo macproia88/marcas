@@ -1,3 +1,11 @@
-charlas 50 solicitudes 0 mas_nueva 2026-12-06T04:53:17+0000 mas_vieja 2026-12-04T21:07:03+0000
-enviados 0 nada 0 errores 0 {'espera': 1, 'ya_respondida': 24, 'ya_procesada': 17, 'vieja': 8}
-rc=0 04:53
+ _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 1369, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        context=self._context)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 1324, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 101] Network is unreachable>
+rc=1 04:55

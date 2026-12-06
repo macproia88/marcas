@@ -200,6 +200,10 @@ def main():
             res["errores"].append("respuesta mensaje: " + str(e)[:120])
 
     json.dump(estado, open(MARCA, "w"))
+    linea = (f"{ahora.strftime('%d/%m %H:%M')} {'IA' if usar_ia else 'textos fijos'} · hoy: {estado['usados']} respuestas con IA · "
+             f"esta vuelta: {res['comentarios']} comentarios, {res['privados']} privados, {res['dms']} mensajes · errores: {res['errores']}")
+    if res["comentarios"] or res["privados"] or res["dms"] or res["errores"] or not os.path.exists(os.path.join(BASE, "bot", "estado.txt")):
+        open(os.path.join(BASE, "bot", "estado.txt"), "w").write(linea + "\n")
     print(f"Carpintero agente ({'IA' if usar_ia else 'textos fijos'}): {res['comentarios']} comentarios, {res['privados']} privados, "
           f"{res['dms']} mensajes, IA {USO['llamadas']} llamadas hoy {estado['usados']}, errores: {res['errores']}")
 

@@ -1,61 +1,95 @@
-"""Respuestas automáticas de El carpintero3 (@elcarpintero3f): cada 2 horas contesta comentarios y mensajes nuevos
-pasando el WhatsApp del negocio. Pedido y aprobado por Juan el 16/11/2026.
+"""Agente de Instagram de El carpintero3 (@elcarpintero3f). Reemplaza las respuestas fijas (pedido de Juan 05/12/2026:
+"metámosle un robot que interactúe bien, saquemos las respuestas automáticas").
 
-- Comentarios: de las últimas 15 publicaciones, los de los últimos 7 días que todavía no tienen respuesta de la cuenta.
-- Mensajes directos: charlas donde lo último lo escribió el cliente, dentro de las 24 h que permite Instagram,
-  y a las que no les mandamos este mensaje en los últimos 3 días.
-- No guarda nombres ni textos en el repo (es público): el registro va fuera del repo, en /tmp, y la API es la fuente de verdad
-  para no responder dos veces (si la cuenta ya contestó, se saltea).
-Lo llama publicar.py en cada vuelta del reloj; acá adentro se controla que pasen 2 horas entre vueltas.
+En cada vuelta del reloj (~5 min):
+- Mensajes directos: charlas donde lo último lo escribió el cliente (dentro de las 23 h que permite Instagram) -> responde Claude Haiku
+  con bot/INSTRUCCIONES.md + lista de precios del catálogo + textos de las publicaciones recientes.
+  Si lo último lo escribimos nosotros (o Shuli a mano), no se toca.
+- Comentarios (últimos 7 días, sin respuesta de la cuenta): respuesta pública corta y personalizada + mensaje privado
+  (respuesta a comentario, Instagram permite 1 por comentario) cuando pregunta algo o pide precio.
+Sin ANTHROPIC_API_KEY usa los textos fijos de antes. Repo y logs son públicos: solo se imprimen cantidades.
 """
-import datetime, json, os, sys, urllib.error, urllib.parse, urllib.request
+import datetime, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(AQUI, "..", "..", ".."))
+BASE = os.path.abspath(os.path.join(AQUI, ".."))
+REPO = os.path.abspath(os.path.join(BASE, "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "quinta-ig", "publicador"))
 import conectar  # noqa: E402
 
 USUARIO = "elcarpintero3f"
-CADA = datetime.timedelta(hours=2)
-MARCA = "/tmp/carpintero-responder.json"
+KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+MODELO = "claude-haiku-5-5"
+TOPE_DIA = 300
+ESPERA_SEG = 60  # que el cliente termine de escribir
 AR = datetime.timezone(datetime.timedelta(hours=-3))
 ahora = datetime.datetime.now(AR)
+MARCA = "/tmp/carpintero-agente.json"
 
 WHATSAPP = "11 4194-3328"
 LINK = "https://wa.me/5491141943328"
-COMENTARIO = f"¡Gracias por escribir! 🙌 Te pasamos precio, medidas y colores por WhatsApp al {WHATSAPP} 📲 (link en el perfil)."
-DM = (f"¡Hola! Gracias por escribirnos 🙌 Para precios, medidas y colores escribinos al WhatsApp {WHATSAPP} 👉 {LINK} "
-      f"y te respondemos enseguida.\n📍 Showroom: Román Gómez 1893, José Ingenieros (lun a vie 11 a 18:30, sáb 11 a 16).")
-FIRMA = "Para precios, medidas y colores escribinos al WhatsApp"
-# Respuesta por privado a cada comentario (pedido por Juan 05/12: "Comentá PRECIO y te lo mandamos por privado").
-COMENTARIO_PRIV = "¡Gracias por comentar! 🙌 Te mandamos la info por mensaje privado 📩 (si no lo ves, fijate en Solicitudes)."
-
-
-def privado(caption):
-    """Mensaje privado con los precios que figuran en la publicación + WhatsApp."""
-    precios = [l.strip(" -•") for l in (caption or "").splitlines() if "$" in l][:6]
-    cuerpo = ("Te pasamos la info de la publicación que comentaste:\n" + "\n".join(precios) + "\n\n") if precios else ""
-    return (f"¡Hola! 🙌 {cuerpo}Para medidas, colores y stock escribinos al WhatsApp {WHATSAPP} 👉 {LINK}\n"
-            f"📍 Showroom: Román Gómez 1893, José Ingenieros (lun a vie 11 a 18:30, sáb 11 a 16).")
+DIR = "📍 Showroom: Román Gómez 1893, José Ingenieros (lun a vie 11 a 18:30, sáb 11 a 16)."
+FIJO_COM = f"¡Gracias por escribir! 🙌 Te pasamos precio, medidas y colores por WhatsApp al {WHATSAPP} 📲 (link en el perfil)."
+FIJO_DM = (f"¡Hola! Gracias por escribirnos 🙌 Para precios, medidas y colores escribinos al WhatsApp {WHATSAPP} 👉 {LINK} "
+           f"y te respondemos enseguida.\n{DIR}")
 
 
 def fecha(s):
     return datetime.datetime.strptime(s[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=datetime.timezone.utc).astimezone(AR)
 
 
-def main(forzar=False):
+def lista_precios():
+    s = open(os.path.join(BASE, "catalogo", "index.html"), encoding="utf-8").read()
+    a, _ = json.JSONDecoder().raw_decode(s[s.find('[{"n"'):])
+    filas = []
+    for x in a:
+        if x.get("pl"):
+            filas.append(f"- {x.get('lista') or x['n']} ({x.get('c', '')}): showroom ${x['pl']:,}".replace(",", ".")
+                         + (f" | ML ${x['p']:,}".replace(",", ".") if x.get("p") else ""))
+    return "\n".join(filas)
+
+
+def sistema(recientes):
+    ins = open(os.path.join(BASE, "bot", "INSTRUCCIONES.md"), encoding="utf-8").read()
+    dias = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+    return (ins + f"\n\n## Hoy\n{dias[ahora.weekday()]} {ahora.strftime('%d/%m/%Y %H:%M')}"
+            + "\n\n## LISTA DE PRECIOS (catálogo, precios de showroom)\n" + lista_precios()
+            + "\n\n## PUBLICACIONES RECIENTES (los precios que figuran acá son los más nuevos y valen más que la lista)\n" + recientes)
+
+
+USO = {"llamadas": 0, "in": 0, "out": 0}
+
+
+def claude(sis, usuario, max_tokens=600):
+    body = json.dumps({"model": MODELO, "max_tokens": max_tokens,
+                       "system": [{"type": "text", "text": sis, "cache_control": {"type": "ephemeral"}}],
+                       "messages": [{"role": "user", "content": usuario}]}).encode()
+    r = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, method="POST", headers={
+        "x-api-key": KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    d = json.load(urllib.request.urlopen(r, timeout=60))
+    u = d.get("usage") or {}
+    USO["llamadas"] += 1; USO["in"] += u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0); USO["out"] += u.get("output_tokens", 0)
+    return "".join(b.get("text", "") for b in d.get("content", []) if b.get("type") == "text").strip()
+
+
+def json_de(t):
+    m = re.search(r"\{.*\}", t, re.S)
+    return json.loads(m.group(0)) if m else {}
+
+
+def main():
     estado = json.load(open(MARCA)) if os.path.exists(MARCA) else {}
-    ult = estado.get("ultima")
-    if ult and not forzar and ahora - datetime.datetime.fromisoformat(ult) < CADA:
-        return
+    hoy = ahora.strftime("%Y-%m-%d")
+    if estado.get("dia") != hoy:
+        estado = {"dia": hoy, "usados": 0}
     cuentas = json.load(open(os.path.join(REPO, "quinta-ig", "publicador", "cuentas.json"), encoding="utf-8"))
     fila = next(c for c in cuentas if c["usuario"] == USUARIO)
     token = conectar.llave_de(fila)
     ig = fila["ig_id"]
     api = "https://graph.instagram.com/v23.0" if token.startswith("IG") else "https://graph.facebook.com/v23.0"
 
-    def llamar(metodo, ruta, tok=token, **p):
-        p["access_token"] = tok
+    def llamar(metodo, ruta, **p):
+        p["access_token"] = token
         datos = urllib.parse.urlencode(p).encode()
         req = urllib.request.Request(f"{api}/{ruta}" + ("?" + datos.decode() if metodo == "GET" else ""),
                                      data=None if metodo == "GET" else datos, method=metodo)
@@ -70,80 +104,105 @@ def main(forzar=False):
                 pass
             raise RuntimeError(cuerpo[:200])
 
-    res = {"comentarios": 0, "dms": 0, "errores": []}
+    res = {"comentarios": 0, "privados": 0, "dms": 0, "errores": []}
+    usar_ia = bool(KEY)
+    medias = llamar("GET", f"{ig}/media", fields="id,timestamp,caption", limit=15).get("data", [])
+    recientes = "\n\n".join(f"[{fecha(m['timestamp']).strftime('%d/%m')}] {(m.get('caption') or '')[:700]}" for m in medias[:10])
+    sis = sistema(recientes) if usar_ia else ""
+
+    def cupo():
+        return usar_ia and estado["usados"] < TOPE_DIA
+
     # 1) Comentarios
     try:
-        for m in llamar("GET", f"{ig}/media", fields="id,timestamp,caption", limit=15).get("data", []):
-            for cm in llamar("GET", f"{m['id']}/comments", fields="id,username,timestamp,replies{username}", limit=50).get("data", []):
+        for m in medias:
+            for cm in llamar("GET", f"{m['id']}/comments", fields="id,username,text,timestamp,replies{username}", limit=50).get("data", []):
                 if cm.get("username") == USUARIO or (ahora - fecha(cm["timestamp"])).days > 7:
                     continue
                 if any(r.get("username") == USUARIO for r in (cm.get("replies") or {}).get("data", [])):
                     continue
-                mandado = False
-                try:  # respuesta privada (Instagram permite 1 por comentario, dentro de 7 días)
-                    llamar("POST", f"{ig}/messages", recipient=json.dumps({"comment_id": cm["id"]}),
-                           message=json.dumps({"text": privado(m.get("caption"))}))
-                    mandado = True
-                    res["privados"] = res.get("privados", 0) + 1
-                except Exception as e:
-                    res["errores"].append("privado: " + str(e)[:120])
-                try:
-                    llamar("POST", f"{cm['id']}/replies", message=COMENTARIO_PRIV if mandado else COMENTARIO)
-                    res["comentarios"] += 1
-                except Exception as e:
-                    res["errores"].append("respuesta comentario: " + str(e)[:120])
+                publico, privado = FIJO_COM, ""
+                if cupo():
+                    try:
+                        estado["usados"] += 1
+                        j = json_de(claude(sis, (
+                            "Es un COMENTARIO público en esta publicación nuestra:\n---\n" + (m.get("caption") or "")[:900] + "\n---\n"
+                            f"Comentario: {cm.get('text', '')}\n\n"
+                            "Devolvé SOLO un JSON {\"publico\": ..., \"privado\": ...}.\n"
+                            "publico: una línea corta (máx. 15 palabras), cálida y con onda, sin precios ni WhatsApp. Si pregunta precio o info, "
+                            "decile que le escribimos por privado (variando la frase). Si etiqueta a alguien o hace un chiste, seguile el juego. "
+                            "Si es spam u ofensivo, \"\".\n"
+                            "privado: si pregunta algo, pide precio, comenta PRECIO o muestra interés, el mensaje privado que le mandamos "
+                            "(respondé su consulta con los datos que tenés y cerrá con el WhatsApp y el showroom). Si no amerita, \"\".")))
+                        publico, privado = j.get("publico", "").strip(), j.get("privado", "").strip()
+                    except Exception as e:
+                        res["errores"].append("ia comentario: " + str(e)[:100])
+                if privado:
+                    try:
+                        llamar("POST", f"{ig}/messages", recipient=json.dumps({"comment_id": cm["id"]}),
+                               message=json.dumps({"text": privado[:950]}))
+                        res["privados"] += 1
+                    except Exception as e:
+                        res["errores"].append("privado: " + str(e)[:120])
+                        if publico and "privado" in publico.lower():
+                            publico = FIJO_COM
+                if publico:
+                    try:
+                        llamar("POST", f"{cm['id']}/replies", message=publico[:300])
+                        res["comentarios"] += 1
+                    except Exception as e:
+                        res["errores"].append("respuesta comentario: " + str(e)[:120])
     except Exception as e:
         res["errores"].append("comentarios: " + str(e)[:150])
 
-    # 2) Mensajes directos (si la llave tiene permiso de mensajes)
-    def charlas(dueno, tok):
-        return llamar("GET", f"{dueno}/conversations", tok=tok, platform="instagram", limit=40,
-                      fields="id,updated_time,participants,messages.limit(6){from,message,created_time}").get("data", [])
-    fuentes = [(ig, token)]
+    # 2) Mensajes directos
     try:
-        for pg in llamar("GET", "me/accounts", fields="id,access_token,instagram_business_account", limit=50).get("data", []):
-            if (pg.get("instagram_business_account") or {}).get("id") == ig:
-                fuentes.append((pg["id"], pg["access_token"]))
-    except Exception:
-        pass
-    hecho = False
-    for dueno, tok in fuentes:
-        try:
-            convs = charlas(dueno, tok)
-        except Exception as e:
-            res["errores"].append(f"mensajes ({'cuenta' if dueno == ig else 'página'}): " + str(e)[:150])
+        convs = llamar("GET", f"{ig}/conversations", platform="instagram", limit=40,
+                       fields="id,updated_time,participants,messages.limit(12){from,message,created_time}").get("data", [])
+    except Exception as e:
+        convs = []
+        res["errores"].append("mensajes: " + str(e)[:150])
+    for c in convs:
+        msgs = (c.get("messages") or {}).get("data", [])
+        if not msgs:
             continue
-        hecho = True
-        for c in convs:
-            msgs = (c.get("messages") or {}).get("data", [])
-            if not msgs:
-                continue
-            ultimo = msgs[0]
-            de = (ultimo.get("from") or {}).get("username")
-            if de == USUARIO or (ahora - fecha(ultimo["created_time"])) > datetime.timedelta(hours=23):
-                continue
-            # ¿Le mandamos este mensaje hace menos de 3 días?
-            ya = any((m.get("from") or {}).get("username") == USUARIO and FIRMA in (m.get("message") or "")
-                     and (ahora - fecha(m["created_time"])).days < 3 for m in msgs)
-            if ya:
-                continue
-            cliente = next((p for p in (c.get("participants") or {}).get("data", []) if p.get("username") != USUARIO), {})
-            if not cliente.get("id"):
-                continue
+        ultimo = msgs[0]
+        if (ultimo.get("from") or {}).get("username") == USUARIO or not (ultimo.get("message") or "").strip():
+            continue
+        edad = ahora - fecha(ultimo["created_time"])
+        if edad > datetime.timedelta(hours=23) or edad < datetime.timedelta(seconds=ESPERA_SEG):
+            continue
+        cliente = next((p for p in (c.get("participants") or {}).get("data", []) if p.get("username") != USUARIO), {})
+        if not cliente.get("id"):
+            continue
+        texto = FIJO_DM
+        if cupo():
+            charla = "\n".join(f"[{fecha(x['created_time']).strftime('%d/%m %H:%M')}] "
+                               f"{'NOSOTROS' if (x.get('from') or {}).get('username') == USUARIO else 'CLIENTE'}: {x.get('message') or '[adjunto]'}"
+                               for x in reversed(msgs))
             try:
-                llamar("POST", f"{dueno}/messages", tok=tok, recipient=json.dumps({"id": cliente["id"]}),
-                       message=json.dumps({"text": DM}))
-                res["dms"] += 1
+                estado["usados"] += 1
+                texto = claude(sis, "Charla por mensaje directo (de más vieja a más nueva):\n" + charla
+                               + "\n\nEscribí SOLO el próximo mensaje nuestro para el cliente.")
             except Exception as e:
-                res["errores"].append("respuesta mensaje: " + str(e)[:120])
-        break
-    if not hecho and not any(e.startswith("mensajes") for e in res["errores"]):
-        res["errores"].append("mensajes: sin acceso")
+                res["errores"].append("ia mensaje: " + str(e)[:100])
+        else:
+            # sin IA: el texto fijo como máximo una vez cada 3 días por charla
+            if any((x.get("from") or {}).get("username") == USUARIO and "escribinos al WhatsApp" in (x.get("message") or "")
+                   and (ahora - fecha(x["created_time"])).days < 3 for x in msgs):
+                continue
+        if not texto:
+            continue
+        try:
+            llamar("POST", f"{ig}/messages", recipient=json.dumps({"id": cliente["id"]}), message=json.dumps({"text": texto[:950]}))
+            res["dms"] += 1
+        except Exception as e:
+            res["errores"].append("respuesta mensaje: " + str(e)[:120])
 
-    estado = {"ultima": ahora.isoformat(), "ultimo_resultado": res}
-    json.dump(estado, open(MARCA, "w"), ensure_ascii=False)
-    print(f"Carpintero respuestas: {res['comentarios']} comentarios ({res.get('privados', 0)} por privado), {res['dms']} mensajes, errores: {res['errores']}")
+    json.dump(estado, open(MARCA, "w"))
+    print(f"Carpintero agente ({'IA' if usar_ia else 'textos fijos'}): {res['comentarios']} comentarios, {res['privados']} privados, "
+          f"{res['dms']} mensajes, IA {USO['llamadas']} llamadas hoy {estado['usados']}, errores: {res['errores']}")
 
 
 if __name__ == "__main__":
-    main(forzar="--ya" in sys.argv)
+    main()

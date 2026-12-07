@@ -1,12 +1,3 @@
-        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/socket.py", line 725, in readinto
-    return self._sock.recv_into(b)
-           ~~~~~~~~~~~~~~~~~~~~^^^
-  File "/usr/lib/python3.14/ssl.py", line 1304, in recv_into
-    return self.read(nbytes, buffer)
-           ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/ssl.py", line 1138, in read
-    return self._sslobj.read(len, buffer)
-           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
-TimeoutError: The read operation timed out
-rc=1 00:13
+charlas 50 solicitudes 2 mas_nueva 2026-12-07T00:11:19+0000 mas_vieja 2026-12-05T20:11:49+0000
+enviados 1 nada 0 errores 0 {'ya_respondida': 21, 'ya_procesada': 15, 'vieja': 13}
+rc=0 00:15

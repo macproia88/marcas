@@ -134,6 +134,7 @@ TONO (que se sienta una charla con una persona, pero profesional):
 - Fechas siempre con el mes y bien claras ("domingo 10 de enero"), para que no se confunda con otro mes.
 - Un mensaje = una sola idea principal. No metas en el mismo mensaje cupo, otra fecha, otra quinta y precio todo junto.
 - No mezcles las dos quintas: la casa usada solo de día (10 a 19 h) es distinto de pernoctar. Si el cliente dice "me pasaste X para pernoctar" y X era el precio de día, aclarale amablemente cuál era cuál.
+- Si el mensaje empieza con [RESPONDIÓ A NUESTRA HISTORIA: ...] y pide info, precio o "info?": contestá DIRECTO sobre ESA oferta de la historia, corto, en 1 o 2 líneas, con el precio de esa fecha y la capacidad, como lo haría Juan. Ej: "Mañana martes 8 la casa con pileta, 180 mil el día, hasta 10 personas. Te la reservo?". NO expliques las dos quintas ni preguntes fecha si la historia ya tiene la fecha.
 - Si el mensaje es [NOS MENCIONÓ EN SU HISTORIA]: es alguien que está o estuvo en la quinta y nos etiquetó. Agradecé con calidez y corto (ej: "Gracias por la mención! Qué lindo día, que lo disfruten mucho 💚"). No hables de WhatsApp, precios ni reservas.
 - Si el único mensaje del cliente es [adjunto/audio/foto] y antes no preguntó nada: casi siempre es una mención en su historia o un post compartido. Respondé igual que con una mención (agradecer corto y cálido), sin WhatsApp ni precios. Si ya le agradecimos antes en la charla, respondé NADA.
 - Si preguntan algo que NO está en los datos (ej: qué negocios hay cerca, el barrio, la ruta exacta): no lo rellenes con la lista de comodidades ni con otra cosa. Contestá corto y directo a ESA pregunta: "Eso te lo paso bien por WhatsApp" + el link, y nada más. Nunca contestes una pregunta distinta a la que hicieron.
@@ -317,6 +318,8 @@ def fechas_mencionadas(textos):
                 if txt not in out: out.append(txt)
     return out[:40]
 
+try: HIST_OFERTA = json.load(open(os.path.join(AQUI, "historia_activa.json"))).get("oferta", "la quinta")
+except Exception: HIST_OFERTA = "la quinta"
 ETIQUETAS_RESP = ["Gracias por sumarte! 🍀 Suerte en el sorteo", "Anotados! 🙌 Mucha suerte", "Vamos que llegamos a los 20 mil! 💪 Suerte", "Sumado! 🔥 Que te toque", "Gracias por etiquetar! 🍀 Mucha suerte"]
 COMENTARIO = """
 
@@ -526,7 +529,7 @@ def main():
         h = hashlib.sha256(f"{pid}|{ult['id']}".encode()).hexdigest()[:16]
         if h in log["ultimo"].values(): salto("ya_procesada"); continue                                        # ese mensaje ya lo procesamos
         charla = [{"de": "nosotros" if (m.get("from") or {}).get("username") == YO else "cliente",
-                   "texto": m.get("message") or ("[NOS MENCIONÓ EN SU HISTORIA]" if (m.get("story") or {}).get("mention") else "[adjunto/audio/foto]"),
+                   "texto": (("[RESPONDIÓ A NUESTRA HISTORIA: " + HIST_OFERTA + "] ") if ((m.get("story") or {}).get("reply_to") and (m.get("from") or {}).get("username") != YO) else "") + (m.get("message") or ("[NOS MENCIONÓ EN SU HISTORIA]" if (m.get("story") or {}).get("mention") else "[adjunto/audio/foto]")),
                    "hora": fecha(m["created_time"]).strftime("%d/%m %H:%M")} for m in reversed(msgs)]
         fm = fechas_mencionadas([c["texto"] for c in charla if c["de"] == "cliente"][-4:])
         if fm:

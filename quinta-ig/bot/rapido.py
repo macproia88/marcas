@@ -273,6 +273,8 @@ def precio_de(f):
         else:
             dia = _PPD["dia"]["lunes a jueves"] if wd <= 3 else _PPD["dia"]["viernes, sábado, domingo y feriado"]
             casa = _PPD["casa"]["lunes a viernes"] if wd <= 4 and not finde_largo else _PPD["casa"]["sábado, domingo, feriado y viernes de finde largo"]
+        esp = (_PPD.get("especiales") or {}).get(f.isoformat(), {})
+        casa = esp.get("casa", casa); dia = esp.get("dia", dia)
         return f" [{'FERIADO, ' if es_fer else ''}de día {dia} / casa {casa}]"
     except Exception:
         return ""

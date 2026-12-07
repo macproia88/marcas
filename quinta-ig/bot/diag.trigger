@@ -1,2 +1,0 @@
-txt:Tati
-txt:tati

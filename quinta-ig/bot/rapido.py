@@ -320,7 +320,7 @@ def fechas_mencionadas(textos):
 ETIQUETAS_RESP = ["Gracias por sumarte! 🍀 Suerte en el sorteo", "Anotados! 🙌 Mucha suerte", "Vamos que llegamos a los 20 mil! 💪 Suerte", "Sumado! 🔥 Que te toque", "Gracias por etiquetar! 🍀 Mucha suerte"]
 COMENTARIO = """
 
-AHORA NO ES UN DM: es un COMENTARIO público en una publicación nuestra. Respondé UNA línea corta (máximo 15 palabras), con humor y buena onda, en rioplatense, sin signos de apertura. Si el comentario es un chiste o etiqueta a alguien, seguile el juego. Si pregunta precio, fecha, info o promo: respondé algo atractivo que lo lleve a leer el privado, variando la frase, ej: "Te mandamos por privado precios y fechas libres 👀 fijate en tus mensajes 📩", "Te escribimos al privado con las promos de esta semana 🔥", "Ya te llega por privado, mirá que hay fechas lindas libres 😉". Nunca nombres el WhatsApp en público. Nunca precios ni alias en comentarios. Si es spam, ofensivo, de otra quinta o solo un emoji suelto que no amerita, respondé NADA."""
+AHORA NO ES UN DM: es un COMENTARIO público en una publicación nuestra. Respondé UNA línea corta (máximo 15 palabras), con humor y buena onda, en rioplatense, sin signos de apertura. Si el comentario es un chiste o etiqueta a alguien, seguile el juego. Si pregunta precio, fecha, info o promo: respondé algo atractivo que lo lleve a leer el privado, variando la frase, ej: "Te mandamos por privado precios y fechas libres 👀 fijate en tus mensajes 📩", "Te escribimos al privado con las promos de esta semana 🔥", "Ya te llega por privado, mirá que hay fechas lindas libres 😉". Nunca nombres el WhatsApp en público. PROHIBIDO dar precios, montos o 'mil' en comentarios públicos (aunque los pidan): el precio va SOLO por privado. Nunca alias en comentarios. Si es spam, ofensivo, de otra quinta o solo un emoji suelto que no amerita, respondé NADA."""
 
 USO = {"in": 0, "out": 0, "cache_w": 0, "cache_r": 0, "llamadas": 0}
 USO_TIPO = {}   # gasto por tipo de tarea: dm, recordatorio, retomada, comentario
@@ -598,6 +598,8 @@ def main():
                 resp = claude(sistema, [{"de": "cliente", "texto": cm.get("text") or "", "hora": ""}], "comentario", nota)
                 cr[cm["id"]] = hoy; vistos_c += 1
                 if resp and not resp.strip().upper().startswith("NADA"):
+                    if re.search(r"\$|\d\s*mil\b|\d{2,3}\.\d{3}|\bk\b|\d+\s*lucas", resp, re.I):   # nunca precios en público
+                        resp = random.choice(["Te escribimos por privado con precios y fechas libres 👀 fijate en tus mensajes 📩", "Ya te llega por privado toda la info 😉", "Te mandamos al privado las fechas y promos de esta semana 🔥"])
                     post(f"{cm['id']}/replies", message=resp.strip()[:300]); hechos_c += 1; salto("comentario")
         corte_c = (ahora - datetime.timedelta(days=7)).strftime("%Y-%m-%d")
         log["comentarios_resp"] = {k: v for k, v in cr.items() if v >= corte_c}

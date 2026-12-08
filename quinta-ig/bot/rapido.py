@@ -421,7 +421,7 @@ def main():
         segs = []; pag = get(f"{IG}/conversations", platform="instagram", limit=50, fields="updated_time,participants,messages.limit(20){from,message,created_time}")
         for _ in range(6):
             for c in pag.get("data", []):
-                if (ahora - fecha(c["updated_time"])).total_seconds() > (7 if buscar else 2) * 86400: break
+                if (ahora - fecha(c["updated_time"])).total_seconds() > 7 * 86400 or len(segs) >= 40: break
                 cl = next((p for p in (c.get("participants") or {}).get("data", []) if p.get("username") != YO), {})
                 _txt = " ".join((m.get("message") or "") for m in (c.get("messages") or {}).get("data", [])).lower()
                 if cl.get("username") in buscar or any(b.lower().startswith("txt:") and b[4:].lower() in (_txt + " " + (cl.get("username") or "").lower()) for b in buscar):
@@ -430,6 +430,7 @@ def main():
                          "h": fecha(m["created_time"]).strftime("%d/%m %H:%M")} for m in reversed((c.get("messages") or {}).get("data", []))]})
                 if not buscar: pass
                 else: continue
+                if len(segs) >= 40: break
                 try:
                     pr = get(cl["id"], fields="username,name,follower_count,is_verified_user,is_user_follow_business")
                     segs.append({k: pr.get(k) for k in ("username", "name", "follower_count", "is_verified_user", "is_user_follow_business")})

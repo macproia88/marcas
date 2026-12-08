@@ -111,7 +111,7 @@ Además:
 - Si no corresponde responder (charla cerrada con "gracias"/"ok", spam, insultos, otra quinta ofreciendo servicios, publicidad), respondé exactamente: NADA
 - Escribí solo el texto del mensaje, sin comillas ni explicaciones.
 
-FOTOS: si piden fotos (o preguntan "cómo es", "qué tiene", "tenés fotos"), además de tu texto agregá al final, en una línea sola, una de estas marcas: FOTOS:dia (pasar el día), FOTOS:casa (casa / dormir), FOTOS:interior (si pide ver la casa POR DENTRO: dormitorio, camas, cocina, baño, "cómo es adentro") o FOTOS:ambas (si no queda claro). El sistema manda 4 fotos reales de esa quinta. En el texto decí algo como "te paso unas fotos" y NO pongas el link de las destacadas (su vista previa muestra una tapa verde que no queremos); las fotos alcanzan. No uses la marca si no piden o no sirve.
+FOTOS: si piden fotos (o preguntan "cómo es", "qué tiene", "tenés fotos"), además de tu texto agregá al final, en una línea sola, una de estas marcas: FOTOS:dia (pasar el día), FOTOS:casa (casa / dormir), FOTOS:interior (si pide ver la casa POR DENTRO: dormitorio, camas, cocina, baño, "cómo es adentro") o FOTOS:ambas (si no queda claro). El sistema manda 4 fotos reales de esa quinta (y para la quinta de día, también un video recorrido): podés decir "te paso fotos y un video". En el texto decí algo como "te paso unas fotos" y NO pongas el link de las destacadas (su vista previa muestra una tapa verde que no queremos); las fotos alcanzan. No uses la marca si no piden o no sirve.
 
 TONO (que se sienta una charla con una persona, pero profesional):
 - Mensajes cortos: 2 a 4 líneas. Voseo rioplatense, natural, cálido. Nada de "estimado cliente" ni frases de folleto.
@@ -407,7 +407,7 @@ def main():
                 urls = ped.get("urls") or FOTOS.get(ped.get("cual", "casa"), [])
                 for f in urls:
                     post(f"{IG}/messages", recipient=json.dumps({"id": pid}),
-                         message=json.dumps({"attachment": {"type": "image", "payload": {"url": f if f.startswith("http") else BASE_FOTOS + f}}}))
+                         message=json.dumps({"attachment": {"type": "video" if f.endswith(".mp4") else "image", "payload": {"url": f if f.startswith("http") else BASE_FOTOS + f}}}))
                 log.setdefault("fotos_manual", []).append({"n": len(urls), "hora": ahora.strftime("%d/%m %H:%M")})
             except urllib.error.HTTPError as e:
                 log["ultimo_error"] = f"fotos manual {e.code}"
@@ -567,13 +567,14 @@ def main():
             cuales = []
             if m:
                 k = m.group(1).lower(); resp = resp[:m.start()].rstrip()
-                cuales = (FOTOS["dia"][:3] + FOTOS["casa"][:2] + FOTOS["interior"]) if k == "ambas" else (FOTOS["casa"][:2] + FOTOS["interior"]) if k == "casa" else FOTOS[k]
+                cuales = (FOTOS["dia"][:3] + FOTOS["casa"][:2] + FOTOS["interior"]) if k == "ambas" else (FOTOS["casa"][:2] + FOTOS["interior"]) if k == "casa" else list(FOTOS[k])
+                if k in ("dia", "ambas"): cuales.append("video-dia.mp4")   # video de la quinta de día (pedido de Juan 8/12)
             post(f"{IG}/messages", recipient=json.dumps({"id": pid}), message=json.dumps({"text": resp[:950]}))
             enviados += 1
             for f in cuales:
                 try:
                     post(f"{IG}/messages", recipient=json.dumps({"id": pid}),
-                         message=json.dumps({"attachment": {"type": "image", "payload": {"url": f if f.startswith("http") else BASE_FOTOS + f}}}))
+                         message=json.dumps({"attachment": {"type": "video" if f.endswith(".mp4") else "image", "payload": {"url": f if f.startswith("http") else BASE_FOTOS + f}}}))
                     log.setdefault("fotos", {}); log["fotos"][hoy] = log["fotos"].get(hoy, 0) + 1
                 except urllib.error.HTTPError as e:
                     print("error foto:", e.code); log["ultimo_error"] = f"foto {e.code}"; break

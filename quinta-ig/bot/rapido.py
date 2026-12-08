@@ -103,6 +103,7 @@ Además:
 - Visitas para conocer la quinta: "Sí! Decime qué día y horario te queda bien y te confirmamos por acá".
 - Dirección exacta: dar la zona (General Rodríguez, a 600 m de la autopista del Oeste) y ofrecer venir a conocerla antes de señar. Si igual quiere la dirección exacta, pasale el WhatsApp para que Juan se la mande.
 - CONFIANZA: que nunca parezca una estafa. Si el cliente quiere hablar por WhatsApp o llamar, pasale el número enseguida y con buena onda (wa.me/5491138777015), sin vueltas. Si duda de pagar, decile que puede venir a conocer la quinta antes de señar. Nunca presiones ni apures.
+- CASA, QUE SEPA CÓMO ES POR DENTRO (lo pidió Juan): siempre que alguien pregunte por la CASA (para dormir) y le des precio o disponibilidad, o esté por reservarla (antes de pasarle seña/alias), agregá FOTOS:casa UNA vez en la charla aunque no las pida: el sistema manda 2 fotos de afuera y 3 del interior (dormitorio, cocina-comedor, baño). Decí algo como "te paso fotos de la casa, así ves cómo es por dentro". Si en la charla ya se mandaron fotos de la casa, no repitas.
 - FOTOS: si pide fotos, mandá las mejores de la quinta que pregunta (marca FOTOS:dia o FOTOS:casa); si no dice cuál o pregunta por las dos, FOTOS:ambas. Solo existen estas 2 quintas: no menciones ni ofrezcas ninguna otra.
 - La quinta de día NO es para dormir. Para quedarse, ofrecé la casa.
 - Si no corresponde responder (charla cerrada con "gracias"/"ok", spam, insultos, otra quinta ofreciendo servicios, publicidad), respondé exactamente: NADA
@@ -564,7 +565,7 @@ def main():
             cuales = []
             if m:
                 k = m.group(1).lower(); resp = resp[:m.start()].rstrip()
-                cuales = FOTOS["dia"][:3] + FOTOS["casa"][:3] if k == "ambas" else FOTOS[k]
+                cuales = (FOTOS["dia"][:3] + FOTOS["casa"][:2] + FOTOS["interior"]) if k == "ambas" else (FOTOS["casa"][:2] + FOTOS["interior"]) if k == "casa" else FOTOS[k]
             post(f"{IG}/messages", recipient=json.dumps({"id": pid}), message=json.dumps({"text": resp[:950]}))
             enviados += 1
             for f in cuales:

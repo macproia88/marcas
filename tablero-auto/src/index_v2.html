@@ -134,7 +134,7 @@
     <div class="card" id="c-alertas"><h2>Para mirar esta semana</h2><ul class="alertas" id="r-alertas"></ul></div>
     <div class="card" id="c-avance"><h2>Noviembre contra 2025 más inflación</h2><p class="note">No hay plan cargado para noviembre: la meta es la venta de noviembre 2025 más 33,1% de inflación, o sea empatar 2025 en términos reales. Muestra siempre los 3 locales.</p>
       <div class="tw"><table id="tb-avance"><thead><tr><th>Local</th><th>Meta del mes</th><th>Plan del mes</th><th>Real del mes</th><th>Avance</th><th>Cierre</th><th>vs meta</th></tr></thead><tbody></tbody></table></div></div>
-    <p class="note" style="font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0">Datos al día: venta con los cierres de caja (se actualiza sola) · top de mostrador y márgenes por grupo: noviembre completo · vendedoras, clientes por hora y club por local: 1 al 29/11 · PedidosYa: Finanzas de noviembre · compras y precios: noviembre cargado al 02/12 · todavía en octubre (falta el archivo de noviembre): fichadas, cómo paga y frecuencia del socio · resultado del negocio (estado de resultados) enero a octubre (octubre borrador).</p>
+    <p class="note" style="font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0">Datos al día: venta con los cierres de caja (se actualiza sola) · top de mostrador y márgenes por grupo: noviembre completo · vendedoras y clientes por hora: 1 al 29/11 · club por local: noviembre completo · PedidosYa: Finanzas de noviembre · compras y precios: noviembre cargado al 02/12 · todavía en octubre (falta el archivo de noviembre): fichadas, cómo paga y frecuencia del socio · resultado del negocio (estado de resultados) enero a octubre (octubre borrador).</p>
   </section>
 
   <!-- VENTAS -->
@@ -166,7 +166,7 @@
   <section class="page" id="clientes" hidden>
     <div class="card" id="c-hora"><h2>Clientes por hora y día de la semana</h2><p class="note">Clientes promedio en un día, 1 al 29 de noviembre, mostrador más apps. Tocá un cuadro para ver el detalle.</p>
       <div class="chart" id="ch-hora" data-source="clientes_hora" style="min-height:280px"></div></div>
-    <div class="card" id="c-club"><h2>Club de clientes en el mostrador</h2><p class="note">Noviembre, del 1 al 29. Compras con DNI del reporte de ventas de ALAX contra los tickets de mostrador de Maxi Rest. Ticket del socio = importe de ALAX ÷ compras; altas = kilos de bienvenida entregados.</p>
+    <div class="card" id="c-club"><h2>Club de clientes en el mostrador</h2><p class="note">Noviembre completo. Compras con DNI del reporte de ventas de ALAX contra los tickets de mostrador de Maxi Rest. Ticket del socio = importe de ALAX ÷ compras; altas = kilos de bienvenida entregados.</p>
       <div class="tw"><table id="tb-club" data-source="club_kpi" data-row-key="local">
         <thead><tr><th data-field="local">Local</th><th data-field="tickets_club">Tickets del club</th><th data-field="pct_tickets">% de tickets</th><th data-field="pct_venta">% de la venta</th><th data-field="ticket_socio">Ticket socio</th><th data-field="ticket_no_socio">Ticket no socio</th><th data-field="dif">Diferencia</th><th data-field="altas">Altas en mostrador</th></tr></thead><tbody></tbody></table></div>
     </div>

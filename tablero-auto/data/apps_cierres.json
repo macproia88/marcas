@@ -602,13 +602,13 @@
   "local": "Florida",
   "app": "Rappi",
   "pedidos": 460,
-  "facturado": 10882250.0,
-  "se_queda": 3821326.66,
-  "depositado": 7060923.34,
+  "facturado": 10207550.0,
+  "se_queda": 3393150.94,
+  "depositado": 6814399.06,
   "efectivo": 0.0,
-  "completo": false,
-  "fuente": "Historial de pedidos Rappi (OrderHistory, apps3031/rappi.xlsx, pedidos Terminada 01-31/10)",
-  "nota": "ESTIMADO: todavia no hay liquidacion de Rappi de octubre. facturado y pedidos = pedidos terminados del historial; se_queda y depositado estimados con el % de septiembre (35.1% se queda Rappi)."
+  "completo": true,
+  "fuente": "Rappi portal aliados, Finanzas > Resumen 01-31/10 (bajado 08/12/2026); pedidos: historial de pedidos",
+  "nota": "Liquidacion real de Rappi. Reemplaza el estimado con el % de septiembre."
  },
  {
   "mes": "2026-10",
@@ -628,13 +628,13 @@
   "local": "Beccar",
   "app": "Rappi",
   "pedidos": 163,
-  "facturado": 3217900.0,
-  "se_queda": 1490533.52,
-  "depositado": 1727366.48,
+  "facturado": 2929225.0,
+  "se_queda": 1225853.01,
+  "depositado": 1703371.99,
   "efectivo": 0.0,
-  "completo": false,
-  "fuente": "Historial de pedidos Rappi (OrderHistory, apps3031/rappi.xlsx, pedidos Terminada 01-31/10)",
-  "nota": "ESTIMADO: todavia no hay liquidacion de Rappi de octubre. facturado y pedidos = pedidos terminados del historial; se_queda y depositado estimados con el % de septiembre (46.3% se queda Rappi)."
+  "completo": true,
+  "fuente": "Rappi portal aliados, Finanzas > Resumen 01-31/10 (bajado 08/12/2026); pedidos: historial de pedidos",
+  "nota": "Liquidacion real de Rappi. Reemplaza el estimado con el % de septiembre."
  },
  {
   "mes": "2026-10",
@@ -648,5 +648,70 @@
   "completo": true,
   "fuente": "PedidosYa estado de cuenta semanal: PDF 20260928_20261004_estado-de-cuenta_370256.pdf, PDF 20261005_20261011_estado-de-cuenta_370256.pdf, PDF 20261012_20261018_estado-de-cuenta_370256.pdf, PDF 20261019_20261025_estado-de-cuenta_370256.pdf, PDF 20261026_20261101_estado-de-cuenta_370256.pdf, apps.xlsx hoja Liquidaciones (semana 20260928) | pedidos: Excel 20260928_20261004_estado-de-cuenta_370256.xls, Excel 20261005_20261011_estado-de-cuenta_370256.xls, Excel 20261012_20261018_estado-de-cuenta_370256.xls, Excel 20261019_20261025_estado-de-cuenta_370256.xls, Excel 20261026_20261101_estado-de-cuenta_370256.xls",
   "nota": "Semanas partidas entre meses: 26/10-01/11 (por fecha de pedido: 57% a este mes); 28/09-04/10 (por fecha de pedido: 56% a este mes). Costos, deposito y efectivo de esas semanas prorrateados en la misma proporcion."
+ },
+ {
+  "mes": "2026-11",
+  "local": "Florida",
+  "app": "PedidosYa",
+  "pedidos": 1771,
+  "facturado": 42363558.0,
+  "se_queda": 13405385,
+  "depositado": 28958173.0,
+  "efectivo": 0.0,
+  "completo": true,
+  "fuente": "PedidosYa portal, Pedidos > Descargar informe 01-30/11 (bajado 08/12/2026)",
+  "nota": "facturado = venta - descuentos que pone el local; depositado = ingreso estimado del informe por pedido (fecha de pedido, no de liquidacion)."
+ },
+ {
+  "mes": "2026-11",
+  "local": "Beccar",
+  "app": "PedidosYa",
+  "pedidos": 995,
+  "facturado": 21182644.0,
+  "se_queda": 6545298,
+  "depositado": 14637346.0,
+  "efectivo": 0.0,
+  "completo": true,
+  "fuente": "PedidosYa portal, Pedidos > Descargar informe 01-30/11 (bajado 08/12/2026)",
+  "nota": "facturado = venta - descuentos que pone el local; depositado = ingreso estimado del informe por pedido (fecha de pedido, no de liquidacion)."
+ },
+ {
+  "mes": "2026-11",
+  "local": "Paz",
+  "app": "PedidosYa",
+  "pedidos": 398,
+  "facturado": 9722660.0,
+  "se_queda": 2872727,
+  "depositado": 6849933.0,
+  "efectivo": 0.0,
+  "completo": true,
+  "fuente": "PedidosYa portal, Pedidos > Descargar informe 01-30/11 (bajado 08/12/2026)",
+  "nota": "facturado = venta - descuentos que pone el local; depositado = ingreso estimado del informe por pedido (fecha de pedido, no de liquidacion)."
+ },
+ {
+  "mes": "2026-11",
+  "local": "Florida",
+  "app": "Rappi",
+  "pedidos": 389,
+  "facturado": 8026190.0,
+  "se_queda": 3228277,
+  "depositado": 4797913.0,
+  "efectivo": 0.0,
+  "completo": true,
+  "fuente": "Rappi portal aliados, Finanzas > Resumen 01-30/11 (bajado 08/12/2026); pedidos: historial de pedidos",
+  "nota": "Liquidacion real de Rappi."
+ },
+ {
+  "mes": "2026-11",
+  "local": "Beccar",
+  "app": "Rappi",
+  "pedidos": 147,
+  "facturado": 2627860.0,
+  "se_queda": 1303106,
+  "depositado": 1324754.0,
+  "efectivo": 0.0,
+  "completo": true,
+  "fuente": "Rappi portal aliados, Finanzas > Resumen 01-30/11 (bajado 08/12/2026); pedidos: historial de pedidos",
+  "nota": "Liquidacion real de Rappi."
  }
 ]

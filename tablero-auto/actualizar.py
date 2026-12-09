@@ -93,6 +93,10 @@ def actualizar_ventas():
     def tk_app25(L, mes25):
         if L not in TK25_APP or (mes25, L) not in tkm or ('2025-10', L) not in tkm: return None
         return TK25_APP[L] * tkm[(mes25, L)] / tkm[('2025-10', L)]
+    try:
+        REAL25 = cargar('pedidos_reales_2025.json')
+    except FileNotFoundError:
+        REAL25 = {}
     for x in V:
         r = RD.get((x['fecha'], x['local']))
         if not r: continue
@@ -102,6 +106,10 @@ def actualizar_ventas():
             x.update(venta_2025=r['venta_2025'], tickets_mostrador_2025=r['tickets_mostrador_2025'],
                      venta_mostrador_2025=r['venta_mostrador_2025'], venta_app_2025=r['venta_app_2025'], ref_2025='venta detallada 2025')
             x['clientes_2025'] = r['tickets_mostrador_2025'] + (ped or 0) if ped is not None else None
+        real25 = REAL25.get(f"{r['fecha_2025']}|{x['local']}")  # pedidos reales de 2025 (reportes de PedidosYa y Rappi), si existen
+        if real25 is not None:
+            ped = real25
+            if x.get('tickets_mostrador_2025') is not None: x['clientes_2025'] = x['tickets_mostrador_2025'] + ped
         x['pedidos_app_2025'] = ped
     V.sort(key=lambda x: (x['fecha'], x['local']))
     (DATA / 'ventas_diarias.json').write_text(json.dumps(V, ensure_ascii=False), encoding='utf-8')

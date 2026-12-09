@@ -223,7 +223,7 @@ function draw(){
   $('tk-sub').innerHTML=esc(last.lab)+(last.parcial?' (en curso)':'')+'. Ticket del socio: compras con DNI en ALAX. Ticket sin DNI: venta de mostrador de Maxi Rest menos la venta con DNI, dividida por los tickets sin DNI.';
   $('tk-tbl').innerHTML='<table><thead><tr><th>Local</th><th>Ticket del socio</th><th>Ticket sin DNI</th><th>Diferencia</th><th>Ticket promedio del local</th></tr></thead><tbody>'+TL.map(l=>{const z=last.loc[l]||{},d=(DATA.meses||[]).find(r=>r.local===l&&r.mes===last.m)||{},a=z.compras?z.venta/z.compras:null,b=d.ticket_no_socio;
    return '<tr'+(l===L?' style="font-weight:700"':'')+'><td>'+(l==='Total'?'Los tres locales':l)+'</td><td>'+(a?mf(Math.round(a)):'—')+'</td><td>'+(b?mf(b):'—')+'</td><td class="'+(a&&b?(a>b?'up':'dn'):'')+'">'+(a&&b?sg(Math.round(a-b))+' ('+sg((a/b-1)*100)+'%)':'—')+'</td><td>'+(d.ticket_local?mf(d.ticket_local):'—')+'</td></tr>';}).join('')+'</tbody></table>';}
- $('kpis').innerHTML=k.map(a=>'<div class="kpi"><span>'+esc(a[0])+'</span><b>'+a[1]+'</b><i>'+esc(a[2])+'</i></div>').join('');
+ $('kpis').innerHTML=k.map(a=>'<div class="kpi"><span>'+esc(a[0])+'</span><b>'+a[1]+'</b></div>').join('');
  // Ciclo
  const n=x.activos;
  $('ciclo-sub').innerHTML='En '+esc(LN[L])+', <b class="r">'+pf(x.estados.Nuevos/n*100)+' de los socios activos</b> de '+esc(last.lab)+' fueron nuevos del mes y <b>'+pf(x.estados.Frecuentes/n*100)+' repitieron</b> (ya habían comprado en los 30 días anteriores), sobre '+nf(n)+' socios activos.';

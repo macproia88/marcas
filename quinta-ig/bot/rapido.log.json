@@ -1109,9 +1109,10 @@
  "ultimo_error": "instagram 403",
  "motivos": {
   "ya_respondida": 31,
-  "ya_procesada": 19
+  "ya_procesada": 19,
+  "espera": 1
  },
- "revisado": "2026-12-10 16:49",
+ "revisado": "2026-12-10 17:13",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1804,7 +1805,7 @@
   "2026-12-07": 6,
   "2026-12-08": 6,
   "2026-12-09": 2,
-  "2026-12-10": 2
+  "2026-12-10": 3
  },
  "solicitudes_error": "other: TimeoutError ",
  "recordatorios": {

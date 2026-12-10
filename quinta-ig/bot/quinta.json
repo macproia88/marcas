@@ -420,14 +420,17 @@
    "duerme": false,
    "incluye": "NO TIENE CASA (es solo para pasar el día, no hay habitaciones ni lugar para dormir). Tiene: pileta de 7x3 con escalones y duchita al lado; quincho frente a la pileta con mesa rústica de 3 metros y bancos para 10 personas; galería de 7x5 con parrilla y bañito; juegos rústicos para chicos; freezer de pozo grande; jarra eléctrica",
    "solo_por_dia": true,
-   "como_describirla": "Al describirla, dejá claro desde el principio que NO tiene casa (es para pasar el día de 10 a 19 h) y nombrá: pileta, quincho frente a la pileta con mesa rústica de 3 m y bancos para 10, galería con parrilla y baño, juegos para chicos. Si quieren dormir, ofrecé la casa. No digas \"mucho verde\" ni exageres el parque."
+   "como_describirla": "Al describirla, dejá claro desde el principio que NO tiene casa (es para pasar el día de 10 a 19 h) y nombrá: pileta, quincho frente a la pileta con mesa rústica de 3 m y bancos para 10, galería con parrilla y baño, juegos para chicos. Si quieren dormir, ofrecé la casa. No digas \"mucho verde\" ni exageres el parque.",
+   "mascotas": "Se aceptan perros (mascotas permitidas)."
   },
   "casa": {
    "nombre": "Quinta con casa",
    "capacidad": "duermen cómodas 5 personas; hasta 3 más (máximo 8 para dormir) con $10.000 por persona extra por día (más de 8: Juan confirma). De día (10 a 19 h) en la casa pueden estar hasta 10 personas en total. El 15/20 con adicional es SOLO de la quinta de día, no de la casa.",
    "duerme": true,
-   "camas": "2 camas de dos plazas y 1 de una plaza (duermen 5)",
-   "incluye": "2 camas de dos plazas y 1 de una plaza, cocina, heladera, pileta propia de 7x3, quincho con mesa rústica para 10, parrilla, WiFi"
+   "camas": "2 camas de dos plazas y 1 de una plaza, todas en UN SOLO ambiente/dormitorio (NO hay 2 habitaciones separadas). Duermen 5.",
+   "incluye": "2 camas de dos plazas y 1 de una plaza, cocina, heladera, pileta propia de 7x3, quincho con mesa rústica para 10, parrilla, WiFi",
+   "habitaciones": "Un solo dormitorio. NO hay dos habitaciones separadas: si piden privacidad entre parejas, decilo claro.",
+   "mascotas": "Se aceptan perros (mascotas permitidas)."
   }
  },
  "comodidades": [
@@ -547,6 +550,14 @@
   {
    "tema": "Contacto",
    "regla": "WhatsApp 11 3877-7015 · Instagram @quintaelflorido"
+  },
+  {
+   "tema": "Mascotas",
+   "regla": "Se aceptan perros en las dos quintas. Respondé que sí, con buena onda."
+  },
+  {
+   "tema": "Dormitorios casa",
+   "regla": "La casa tiene un solo dormitorio con 2 camas de dos plazas y 1 de una plaza. No hay 2 habitaciones separadas."
   }
  ],
  "fotos": [

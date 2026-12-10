@@ -70,9 +70,9 @@ footer{{text-align:center;font-size:13px;color:var(--mu);padding:30px 16px 50px}
 </style></head><body>
 <header><div class="card"><img src="../marca/logo-club.png" alt="La Presumida"><h1>Propuesta de la semana</h1>
 <p>@lapresumidapastas · viernes 11/12 al jueves 17/12 · 7 reels, uno por día</p><div class="upd">Última actualización: {ahora}</div></div></header>
-<div class="wrap"><div class="aviso"><b>Nada se publica hasta que Juan lo apruebe.</b> Los reels salen con música italiana original (el robot no puede poner música de Instagram). Horarios elegidos según cuándo está conectada la audiencia (tarde-noche) y almuerzo de fin de semana.</div>
+<div class="wrap"><div class="aviso"><b>Nada se publica hasta que Juan lo apruebe.</b> Cada reel sale con su propia música, original y distinta (el robot no puede poner música de Instagram). Horarios elegidos según cuándo está conectada la audiencia (tarde-noche) y almuerzo de fin de semana.</div>
 {dias}</div>
-<footer>Páginas del negocio:<br>{' · '.join(links)}<br><br>Última actualización: {ahora}</footer></body></html>"""
+<footer>Última actualización: {ahora}</footer></body></html>"""
     open(os.path.join(B, "propuesta", "index.html"), "w").write(pag)
     print("ok", len(cola), "items")
 

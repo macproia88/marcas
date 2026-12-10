@@ -11,8 +11,9 @@ from semana import (B, CREMA, BORDO, DORADO, TX, MU, serif, sans, medallon, degr
 from PIL import ImageEnhance, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
-SALIDA = os.path.join(B, "videos", "club-v1.mp4")
-TAPA = os.path.join(B, "videos", "club-v1-tapa.jpg")
+VER = os.environ.get("VER", "v2")
+SALIDA = os.path.join(B, "videos", f"club-{VER}.mp4")
+TAPA = os.path.join(B, "videos", f"club-{VER}-tapa.jpg")
 
 
 def cargar(ruta, w, h, fx=0.5, fy=0.5):
@@ -109,6 +110,104 @@ ESCENAS = [  # (función, segundos)
                          "en porciones y lasañas, siendo socio", 0.5, 0.55, etiqueta="PRECIO DE SOCIO"), 5.5),
     (e_cierre, 5.0),
 ]
+
+def icono(d, tipo, cx, cy, s=150):
+    c = BORDO
+    if tipo == "qr":
+        d.rounded_rectangle((cx - s, cy - s, cx + s, cy + s), 24, fill="white", outline=c, width=6)
+        u = s * 2 // 9
+        for (i, j) in [(0, 0), (6, 0), (0, 6)]:
+            x, y = cx - s + u // 2 + i * u, cy - s + u // 2 + j * u
+            d.rectangle((x, y, x + 2 * u, y + 2 * u), outline=c, width=8); d.rectangle((x + u * 2 // 3, y + u * 2 // 3, x + u * 4 // 3, y + u * 4 // 3), fill=c)
+        import random; random.seed(3)
+        for i in range(9):
+            for j in range(9):
+                if (i < 3 and j < 3) or (i > 5 and j < 3) or (i < 3 and j > 5): continue
+                if random.random() < 0.45:
+                    x, y = cx - s + u // 2 + i * u * 8 // 9, cy - s + u // 2 + j * u * 8 // 9
+                    d.rectangle((x, y, x + u * 2 // 3, y + u * 2 // 3), fill=c)
+    elif tipo == "datos":
+        d.rounded_rectangle((cx - 110, cy - s, cx + 110, cy + s), 30, fill="white", outline=c, width=6)
+        for k, w in enumerate([150, 120, 150, 90]):
+            y = cy - s + 60 + k * 58
+            d.rounded_rectangle((cx - 80, y, cx - 80 + w, y + 30), 10, fill=(236, 225, 208))
+        d.rounded_rectangle((cx - 80, cy + s - 70, cx + 80, cy + s - 30), 18, fill=c)
+    elif tipo == "dni":
+        d.rounded_rectangle((cx - s - 40, cy - 100, cx + s + 40, cy + 100), 24, fill="white", outline=c, width=6)
+        d.ellipse((cx - s, cy - 55, cx - s + 100, cy + 45), fill=(236, 225, 208))
+        d.text((cx + 50, cy - 40), "DNI", font=sans(56, "Bold"), fill=c, anchor="mm")
+        for k in range(2): d.rounded_rectangle((cx - 20, cy + 10 + k * 40, cx + 150 - k * 40, cy + 34 + k * 40), 8, fill=(236, 225, 208))
+
+
+def e_paso(n, tipo, titulo, sub):
+    L, d = fondo_club(); encabezado(L, d, 200)
+    centrado(d, 560, "CÓMO TE REGISTRÁS", sans(36, "Bold"), DORADO)
+    for k in range(3):  # indicador de pasos
+        x = W // 2 - 120 + k * 120
+        d.ellipse((x - 26, 640 - 26, x + 26, 640 + 26), fill=BORDO if k + 1 <= n else (230, 212, 170))
+        d.text((x, 640), str(k + 1), font=sans(30, "Bold"), fill=CREMA, anchor="mm")
+        if k < 2: d.line((x + 34, 640, x + 86, 640), fill=(230, 212, 170), width=5)
+    icono(d, tipo, W // 2, 940)
+    centrado(d, 1180, f"Paso {n}", sans(40, "SemiBold"), MU)
+    y = 1250
+    for linea in titulo.split("\n"):
+        centrado(d, y, linea, serif(92, 650), BORDO); y += 100
+    centrado(d, y + 40, sub, sans(40, "Regular"), TX)
+    return L, False
+
+
+def e_incluye():
+    L, d = fondo_club(); encabezado(L, d, 260)
+    centrado(d, 700, "¿A qué accedés", serif(96, 650), BORDO)
+    centrado(d, 810, "como socio?", serif(96, 650), BORDO)
+    for k, t in enumerate(["Regalo de bienvenida", "Premio cada 6 compras", "Precio de socio", "Descuentos exclusivos"]):
+        y = 1010 + k * 120
+        d.ellipse((200, y + 8, 250, y + 58), fill=BORDO); d.text((225, y + 33), "✓", font=sans(34, "Bold"), fill=CREMA, anchor="mm")
+        d.text((290, y + 33), t, font=sans(48, "Medium"), fill=TX, anchor="lm")
+    return L, False
+
+
+def e_gancho2():
+    L = cargar("fotos/club/pizzas-cajas.png", W, H, 0.42, 0.5)
+    degradado(L, 900, 1330, BORDO, 0, 240)
+    L.paste(Image.new("RGB", (W, H - 1330), BORDO), (0, 1330), Image.new("L", (W, H - 1330), 240))
+    d = ImageDraw.Draw(L); medallon(L, W // 2, 210, 92)
+    centrado(d, 1390, "Club La Presumida", serif(110, 650), CREMA)
+    centrado(d, 1530, "El programa de beneficios", sans(46, "Medium"), (245, 225, 190))
+    centrado(d, 1590, "para nuestros clientes", sans(46, "Medium"), (245, 225, 190))
+    return L, True
+
+
+# (función, texto de la voz para esta escena) -> la duración sale del texto
+GUION = [
+    (e_gancho2, "Bienvenidos al Club La Presumida, el programa de beneficios para nuestros clientes."),
+    (lambda: e_paso(1, "qr", "Escaneá\nel código QR", "Lo encontrás en el mostrador del local"),
+     "Registrarte es muy simple. Primero, escaneá el código QR que está en el mostrador."),
+    (lambda: e_paso(2, "datos", "Completá\ntus datos", "Es rápido y lo hacés desde el celular"),
+     "Después, completá tus datos desde el celular."),
+    (lambda: e_paso(3, "dni", "En cada compra,\ndecí tu DNI", "Así se suman tus compras al club"),
+     "Y en cada compra, decí tu DNI en caja: así se suman tus compras."),
+    (e_incluye, "¿Y a qué accedés como socio?"),
+    (lambda: e_beneficio("fotos/full/DfcjDmJIU2H.jpg", "1 kg de fideos", "de regalo",
+                         "en tu primera compra de más de $10.000", etiqueta="BIENVENIDA"),
+     "En tu primera compra de más de diez mil pesos, te llevás un kilo de fideos de regalo."),
+    (lambda: e_beneficio("fotos/full/DfFK_35j_z4.jpg", "Cada 6 compras,", "1 kg gratis",
+                         "de ñoquis o fideos · compras desde $10.000", 0.5, 0.45, etiqueta="PREMIO"),
+     "Cada seis compras desde diez mil pesos, sumás otro kilo de ñoquis o fideos sin cargo."),
+    (lambda: e_beneficio("fotos/full/DdwM3KKjLVI.jpg", "Tu precio", "de socio",
+                         "en porciones y lasañas", 0.5, 0.55, etiqueta="PRECIO DE SOCIO"),
+     "En porciones y lasañas, mantenés tu precio de socio."),
+    (lambda: e_beneficio("fotos/club/ravioles.png", "Descuentos", "exclusivos",
+                         "cupones especiales solo para socios", 0.5, 0.5, etiqueta="SOLO SOCIOS"),
+     "Y además, recibís descuentos exclusivos para socios."),
+    (e_cierre, "Club La Presumida. Florida y Beccar. Rica, fresca y casera."),
+]
+# Calibrado con el borrador 1: Piper habla ~3,75 palabras/seg con velocidad 0.92 -> ~3,45 con 1.0
+VELOCIDAD = 1.05
+PPS = 3.75 * 0.92 / VELOCIDAD
+ESCENAS = [(fn, round(len(t.split()) / PPS + 0.55 + (0.4 if i == 0 else 0) + (1.2 if i == len(GUION) - 1 else 0), 2))
+           for i, (fn, t) in enumerate(GUION)]
+TEXTO_VOZ = " ".join(t for _, t in GUION)
 
 
 def render(solo_cuadros=False):

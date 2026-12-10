@@ -16,19 +16,19 @@ AMARILLO, CREMA = (232, 182, 72), (252, 246, 232)
 
 SERIE = {
     "dinero": ("El dinero no puede\ncomprar la felicidad...", "pero sí\npastas caseras",
-               ["cintas-medianas", "ravioles-tricolor", "raviolones-tres-masas", "raviolon-salmon-corte", "noquis-papa", "tortelletis"]),
+               ["plato-noquis-tuco", "plancha-blanca", "raviolon-jamon-ricota", "plato-ravioles-verdes", "cintas-nido", "raviolon-verdura"]),
     "otravez": ("Cuando me preguntan:\n¿otra vez pasta?", "Sí. Y mañana\ntambién.",
-                ["raviolones-tres-masas", "noquis-papa", "cintas-medianas", "ravioles-tricolor", "raviolon-salmon-corte", "tortelletis"]),
+                ["plato-ravioles-tuco", "noquis-espinaca", "salmon-entero", "ravioles-huevo", "plato-ravioles-verdes-arriba", "plancha-verde"]),
     "calor": ("Con este calor...\n¿vas a comer pastas?", "Obvio.\nFrescas y caseras.",
-              ["ravioles-tricolor", "cintas-medianas", "tortelletis", "raviolones-tres-masas", "noquis-papa", "raviolon-salmon-corte"]),
+              ["plato-ravioles-verdes", "raviolon-masa-verde", "cintas-nido", "plancha-blanca", "plato-noquis-tuco", "raviolon-jamon-ricota"]),
     "domingo": ("Que sea domingo...", "un miércoles\ncualquiera",
-                ["tortelletis", "raviolon-salmon-corte", "ravioles-tricolor", "cintas-medianas", "raviolones-tres-masas", "noquis-papa"]),
+                ["plato-ravioles-tuco-2", "ravioles-huevo", "raviolon-verdura", "plato-ravioles-verdes-arriba", "salmon-entero", "noquis-espinaca"]),
     "mucha": ("Cuando te dicen que\nestás comiendo mucha pasta...", "¿Mucha?\nNo existe.",
-              ["noquis-papa", "ravioles-tricolor", "cintas-medianas", "raviolon-salmon-corte", "tortelletis", "raviolones-tres-masas"]),
+              ["plato-ravioles-tuco-3", "plancha-verde", "raviolon-jamon-ricota", "cintas-nido", "plato-noquis-tuco", "raviolon-masa-verde"]),
     "diciembre": ("Diciembre: mil reuniones\ny cero ganas de cocinar", "Pastas frescas,\nlistas en minutos.",
-                  ["raviolones-tres-masas", "cintas-medianas", "noquis-papa", "ravioles-tricolor", "tortelletis", "raviolon-salmon-corte"]),
+                  ["plato-ravioles-verdes-arriba", "plancha-blanca", "plato-ravioles-tuco", "raviolon-verdura", "ravioles-huevo", "salmon-entero"]),
     "bolsa": ("Venías por un kilo\nde fideos...", "y saliste con\nla bolsa llena.",
-              ["cintas-medianas", "raviolon-salmon-corte", "ravioles-tricolor", "noquis-papa", "raviolones-tres-masas", "tortelletis"]),
+              ["cintas-nido", "plato-ravioles-tuco-2", "noquis-espinaca", "raviolon-masa-verde", "plancha-verde", "plato-ravioles-verdes"]),
 }
 
 

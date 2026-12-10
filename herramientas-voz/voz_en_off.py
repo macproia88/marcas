@@ -8,9 +8,28 @@ MODELO = os.environ.get("VOZ_MODELO", "voces/es_AR-daniela-high.onnx")
 def dur(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
 
+def solo_voz(p):
+    """Genera solo la voz, frase por frase ("partes"), con una pausa entre partes. Guarda el .wav en p["salida"]
+    y los tiempos de cada parte en <salida>.tiempos.json, para armar el video al ritmo exacto de la voz."""
+    os.makedirs(os.path.dirname(p["salida"]) or ".", exist_ok=True)
+    pausa, t, tiempos, lista = float(p.get("pausa", 0.5)), 0.0, [], []
+    for i, txt in enumerate(p["partes"]):
+        w = f"/tmp/parte{i}.wav"
+        subprocess.run(["piper", "--model", MODELO, "--output_file", w, "--length_scale", str(p.get("velocidad", 0.95))], input=txt.encode(), check=True, timeout=300)
+        d = dur(w); tiempos.append({"desde": round(t, 3), "dura": round(d, 3), "texto": txt}); lista.append(w); t += d + pausa
+    sil = "/tmp/pausa.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=22050:cl=mono", "-t", str(pausa), sil], check=True)
+    open("/tmp/lista.txt", "w").write("".join(f"file '{w}'\nfile '{sil}'\n" for w in lista))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "/tmp/lista.txt", "-ar", "44100", p["salida"]], check=True)
+    json.dump(tiempos, open(p["salida"] + ".tiempos.json", "w"), ensure_ascii=False, indent=1)
+    print("ok", p["salida"], f"voz {t:.1f}s")
+
+
 for p in pedidos:
     if os.path.exists(p["salida"]) and not p.get("rehacer"):
         print("ya existe", p["salida"]); continue
+    if p.get("partes"):
+        solo_voz(p); continue
     print("procesando", p["salida"], flush=True)
     os.makedirs(os.path.dirname(p["salida"]) or ".", exist_ok=True)
     tiene_audio = bool(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", p["video"]]).strip())

@@ -10,6 +10,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from semana import (B, CREMA, BORDO, DORADO, TX, MU, serif, sans, medallon, degradado, centrado)
 from PIL import ImageEnhance, ImageFilter
 
+# Paleta del folleto oficial del club (1_Club_La_Presumida_A4.pdf): mostaza, crema, terracota, marrón
+BORDO = (160, 85, 42)            # terracota (reemplaza al bordó en las piezas del club)
+TX = (74, 52, 40)                # marrón de los textos
+MOSTAZA, MOSTAZA2 = (233, 198, 122), (224, 186, 104)
+CREMA = (250, 243, 230)
+LOGO_CLUB = os.path.join(B, "marca", "logo-club.png")
+
+
+def logo_club(L, cx, cy, d=300):
+    lg = Image.open(LOGO_CLUB).convert("RGBA").resize((d, d), Image.LANCZOS)
+    fondo = Image.new("RGBA", (d, d), (0, 0, 0, 0)); m = Image.new("L", (d, d), 0)
+    ImageDraw.Draw(m).ellipse((0, 0, d - 1, d - 1), fill=255)
+    blanco = Image.new("RGBA", (d, d), (255, 255, 255, 255)); fondo.paste(blanco, (0, 0), m)
+    fondo.alpha_composite(lg)
+    L.paste(fondo, (cx - d // 2, cy - d // 2), fondo)
+
 W, H, FPS = 1080, 1920, 30
 VER = os.environ.get("VER", "v2")
 SALIDA = os.path.join(B, "videos", f"club-{VER}.mp4")
@@ -27,17 +43,15 @@ def cargar(ruta, w, h, fx=0.5, fy=0.5):
 
 
 def fondo_club():
-    L = Image.new("RGB", (W, H), (245, 226, 170)); d = ImageDraw.Draw(L)
+    L = Image.new("RGB", (W, H), MOSTAZA); d = ImageDraw.Draw(L)
     for x in range(-H, W, 60):
-        d.line((x, 0, x + H, H), fill=(238, 214, 150), width=22)
+        d.line((x, 0, x + H, H), fill=MOSTAZA2, width=22)
     d.rounded_rectangle((60, 60, W - 60, H - 60), 44, fill=CREMA)
     return L, d
 
 
 def encabezado(L, d, y=230):
-    medallon(L, W // 2, y, 96)
-    centrado(d, y + 140, "La Presumida", serif(92, 600), BORDO)
-    centrado(d, y + 238, "CLUB", sans(44, "Bold"), DORADO)
+    logo_club(L, W // 2, y + 90, 330)
 
 
 def foto_redondeada(L, ruta, caja, fx=0.5, fy=0.5):
@@ -91,7 +105,7 @@ def e_beneficio(ruta, grande1, grande2, chico, fx=0.5, fy=0.5, etiqueta=None):
 def e_cierre():
     L, d = fondo_club(); encabezado(L, d, 420)
     centrado(d, 860, "Rica, fresca y casera", serif(84, 500, it=True), BORDO)
-    d.rounded_rectangle((170, 1030, W - 170, 1170), 70, fill=BORDO)
+    d.rounded_rectangle((170, 1030, W - 170, 1170), 70, fill=BORDO)  # botón
     d.text((W // 2, 1100), "Pedí el QR en caja", font=sans(52, "SemiBold"), fill=CREMA, anchor="mm")
     centrado(d, 1290, "Florida · Beccar", sans(48, "SemiBold"), TX)
     centrado(d, 1380, "WhatsApp Florida 11 6546-4546", sans(36, "Regular"), MU)
@@ -160,7 +174,7 @@ def e_incluye():
     L, d = fondo_club(); encabezado(L, d, 260)
     centrado(d, 700, "¿A qué accedés", serif(96, 650), BORDO)
     centrado(d, 810, "como socio?", serif(96, 650), BORDO)
-    for k, t in enumerate(["Regalo de bienvenida", "Premio cada 6 compras", "Precio de socio", "Descuentos exclusivos"]):
+    for k, t in enumerate(["Regalo de bienvenida", "Premio en tu 6ª compra", "Hasta 35% off en porciones", "Promos con regalo"]):
         y = 1010 + k * 120
         d.ellipse((200, y + 8, 250, y + 58), fill=BORDO); d.text((225, y + 33), "✓", font=sans(34, "Bold"), fill=CREMA, anchor="mm")
         d.text((290, y + 33), t, font=sans(48, "Medium"), fill=TX, anchor="lm")
@@ -168,49 +182,57 @@ def e_incluye():
 
 
 def e_gancho2():
-    L = cargar("fotos/club/pizzas-cajas.png", W, H, 0.42, 0.5)
-    degradado(L, 900, 1330, BORDO, 0, 240)
-    L.paste(Image.new("RGB", (W, H - 1330), BORDO), (0, 1330), Image.new("L", (W, H - 1330), 240))
-    d = ImageDraw.Draw(L); medallon(L, W // 2, 210, 92)
-    centrado(d, 1390, "Club La Presumida", serif(110, 650), CREMA)
-    centrado(d, 1530, "El programa de beneficios", sans(46, "Medium"), (245, 225, 190))
-    centrado(d, 1590, "para nuestros clientes", sans(46, "Medium"), (245, 225, 190))
-    return L, True
+    L, d = fondo_club()
+    logo_club(L, W // 2, 420, 520)
+    centrado(d, 750, "Club La Presumida", serif(104, 650), BORDO)
+    centrado(d, 880, "El programa de beneficios", sans(44, "Medium"), TX)
+    centrado(d, 936, "para nuestros clientes", sans(44, "Medium"), TX)
+    foto_redondeada(L, "fotos/club/pizzas-cajas.png", (120, 1060, W - 120, 1700), 0.45, 0.6)
+    return L, False
 
 
 # (función, texto de la voz para esta escena) -> la duración sale del texto
 GUION = [
-    (e_gancho2, "Bienvenidos al Club La Presumida, el programa de beneficios para nuestros clientes."),
+    (e_gancho2, "Hola. Te presentamos el Club La Presumida, el programa de beneficios para nuestros clientes."),
     (lambda: e_paso(1, "qr", "Escaneá\nel código QR", "Lo encontrás en el mostrador del local"),
-     "Registrarte es muy simple. Primero, escaneá el código QR que está en el mostrador."),
-    (lambda: e_paso(2, "datos", "Completá\ntus datos", "Es rápido y lo hacés desde el celular"),
-     "Después, completá tus datos desde el celular."),
-    (lambda: e_paso(3, "dni", "En cada compra,\ndecí tu DNI", "Así se suman tus compras al club"),
-     "Y en cada compra, decí tu DNI en caja: así se suman tus compras."),
-    (e_incluye, "¿Y a qué accedés como socio?"),
+     "Sumarte es muy fácil. Primero, escaneá el código QR que tenemos en el mostrador."),
+    (lambda: e_paso(2, "datos", "Completá\ntus datos", "Es rápido y lo hacés desde el celu"),
+     "Después, completá tus datos desde el celu."),
+    (lambda: e_paso(3, "dni", "En cada compra,\ndecí tu DNI", "Así tus compras se van sumando"),
+     "Y listo. Cada vez que compres, decí tu DNI en la caja, y tus compras se van sumando."),
+    (e_incluye, "¿Y qué ganás siendo socio?"),
     (lambda: e_beneficio("fotos/full/DfcjDmJIU2H.jpg", "1 kg de fideos", "de regalo",
                          "en tu primera compra de más de $10.000", etiqueta="BIENVENIDA"),
      "En tu primera compra de más de diez mil pesos, te llevás un kilo de fideos de regalo."),
-    (lambda: e_beneficio("fotos/full/DfFK_35j_z4.jpg", "Cada 6 compras,", "1 kg gratis",
+    (lambda: e_beneficio("fotos/full/DfFK_35j_z4.jpg", "En tu 6ª compra,", "1 kg gratis",
                          "de ñoquis o fideos · compras desde $10.000", 0.5, 0.45, etiqueta="PREMIO"),
-     "Cada seis compras desde diez mil pesos, sumás otro kilo de ñoquis o fideos sin cargo."),
-    (lambda: e_beneficio("fotos/full/DdwM3KKjLVI.jpg", "Tu precio", "de socio",
-                         "en porciones y lasañas", 0.5, 0.55, etiqueta="PRECIO DE SOCIO"),
-     "En porciones y lasañas, mantenés tu precio de socio."),
-    (lambda: e_beneficio("fotos/club/ravioles.png", "Descuentos", "exclusivos",
-                         "cupones especiales solo para socios", 0.5, 0.5, etiqueta="SOLO SOCIOS"),
-     "Y además, recibís descuentos exclusivos para socios."),
-    (e_cierre, "Club La Presumida. Florida y Beccar. Rica, fresca y casera."),
+     "En tu sexta compra desde diez mil pesos, otro kilo de ñoquis o fideos, gratis."),
+    (lambda: e_beneficio("fotos/club/ravioles.png", "Hasta 35% off", "en porciones",
+                         "fideos, ravioles, ñoquis, sorrentinos y más", 0.5, 0.5, etiqueta="PRECIO DE SOCIO"),
+     "Tenés descuentos de hasta un treinta y cinco por ciento en porciones."),
+    (lambda: e_beneficio("fotos/full/DdwM3KKjLVI.jpg", "Promos", "con regalo",
+                         "como la lasaña con flan y bebida", 0.5, 0.55, etiqueta="SOLO SOCIOS"),
+     "Y promos con regalo, como la lasaña con flan y bebida."),
+    (e_cierre, "Club La Presumida. Te esperamos en Florida y en Beccar. Rica, fresca y casera."),
 ]
-# Calibrado con el borrador 1: Piper habla ~3,75 palabras/seg con velocidad 0.92 -> ~3,45 con 1.0
-VELOCIDAD = 1.05
-PPS = 3.75 * 0.92 / VELOCIDAD
-# Medido en la v2: con 1.05 la voz completa duró 33,9 s para 113 palabras. Se reparte ese tiempo según las
-# palabras de cada escena, más 0,4 s de entrada de la voz y 1,4 s de cierre.
-VOZ_SEG = 33.9 * VELOCIDAD / 1.05
-_pal = [len(t.split()) for _, t in GUION]
-ESCENAS = [(fn, round(VOZ_SEG * n / sum(_pal) + (0.4 if i == 0 else 0) + (1.4 if i == len(GUION) - 1 else 0), 2))
-           for i, ((fn, _), n) in enumerate(zip(GUION, _pal))]
+VELOCIDAD = 1.18   # más alto = más pausado
+PAUSA = 0.55       # silencio entre escena y escena
+VOZ = os.path.join(B, "videos", "club-v3-voz.wav")
+
+
+def _tiempos():
+    """Si el robot ya generó la voz frase por frase, cada escena dura lo mismo que su frase + la pausa."""
+    import json
+    t = VOZ + ".tiempos.json"
+    if os.path.exists(t):
+        ts = json.load(open(t, encoding="utf-8"))
+        if len(ts) == len(GUION):
+            return [round(x["dura"] + PAUSA + (0.4 if i == 0 else 0) + (1.6 if i == len(ts) - 1 else 0), 3) for i, x in enumerate(ts)]
+    pps = 3.75 * 0.92 / VELOCIDAD
+    return [round(len(t.split()) / pps + PAUSA + 0.3, 2) for _, t in GUION]
+
+
+ESCENAS = list(zip([fn for fn, _ in GUION], _tiempos()))
 TEXTO_VOZ = " ".join(t for _, t in GUION)
 
 

@@ -205,8 +205,12 @@ GUION = [
 # Calibrado con el borrador 1: Piper habla ~3,75 palabras/seg con velocidad 0.92 -> ~3,45 con 1.0
 VELOCIDAD = 1.05
 PPS = 3.75 * 0.92 / VELOCIDAD
-ESCENAS = [(fn, round(len(t.split()) / PPS + 0.55 + (0.4 if i == 0 else 0) + (1.2 if i == len(GUION) - 1 else 0), 2))
-           for i, (fn, t) in enumerate(GUION)]
+# Medido en la v2: con 1.05 la voz completa duró 33,9 s para 113 palabras. Se reparte ese tiempo según las
+# palabras de cada escena, más 0,4 s de entrada de la voz y 1,4 s de cierre.
+VOZ_SEG = 33.9 * VELOCIDAD / 1.05
+_pal = [len(t.split()) for _, t in GUION]
+ESCENAS = [(fn, round(VOZ_SEG * n / sum(_pal) + (0.4 if i == 0 else 0) + (1.4 if i == len(GUION) - 1 else 0), 2))
+           for i, ((fn, _), n) in enumerate(zip(GUION, _pal))]
 TEXTO_VOZ = " ".join(t for _, t in GUION)
 
 

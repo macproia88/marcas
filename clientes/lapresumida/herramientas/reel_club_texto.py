@@ -10,7 +10,7 @@ import reel_club as rc
 from reel_club import W, H, FPS, BORDO, TX, CREMA, fondo_club, logo_club, foto_redondeada, icono, serif, sans, centrado
 from semana import B, MU
 
-SALIDA = os.path.join(B, "videos", "club-texto-v1.mp4")
+SALIDA = os.path.join(B, "videos", "club-texto-v2.mp4")
 CPS = 20  # letras por segundo al escribir
 
 
@@ -62,7 +62,7 @@ def s_paso(n, tipo, l1, l2, sub):
         f = tipeo(d, W // 2, 1250, l1, serif(92, 650), BORDO, t, 0.25)
         f = tipeo(d, W // 2, 1350, l2, serif(92, 650), BORDO, t, f + 0.05)
         return aparece(im, lambda c, dd: centrado(dd, 1490, sub, sans(40, "Regular"), TX), t, f + 0.1)
-    return L, txt, 4.2
+    return L, txt, 4.2 if len(l1 + l2) < 30 else 5.0
 
 
 def s_incluye():
@@ -113,7 +113,7 @@ def s_cierre():
 
 ESCENAS = [
     s_apertura,
-    lambda: s_paso(1, "qr", "Escaneá", "el código QR", "Lo encontrás en el mostrador del local"),
+    lambda: s_paso(1, "qr_ig", "Escaneá el QR", "o entrá por Instagram", "En el local o en el link de nuestro perfil"),
     lambda: s_paso(2, "datos", "Completá", "tus datos", "Es rápido y lo hacés desde el celu"),
     lambda: s_paso(3, "dni", "En cada compra,", "decí tu DNI", "Así tus compras se van sumando"),
     s_incluye,

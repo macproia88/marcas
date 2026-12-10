@@ -127,6 +127,14 @@ ESCENAS = [  # (función, segundos)
 
 def icono(d, tipo, cx, cy, s=150):
     c = BORDO
+    if tipo == "qr_ig":  # QR del local  "o"  link del Instagram
+        icono(d, "qr", cx - 190, cy, 115)
+        d.text((cx, cy), "o", font=serif(80, 600, it=True), fill=c, anchor="mm")
+        x0, y0, l = cx + 190 - 115, cy - 115, 230
+        d.rounded_rectangle((x0, y0, x0 + l, y0 + l), 60, fill="white", outline=c, width=12)
+        d.ellipse((x0 + 62, y0 + 62, x0 + l - 62, y0 + l - 62), outline=c, width=12)
+        d.ellipse((x0 + l - 62, y0 + 38, x0 + l - 38, y0 + 62), fill=c)
+        return
     if tipo == "qr":
         d.rounded_rectangle((cx - s, cy - s, cx + s, cy + s), 24, fill="white", outline=c, width=6)
         u = s * 2 // 9
@@ -194,8 +202,8 @@ def e_gancho2():
 # (función, texto de la voz para esta escena) -> la duración sale del texto
 GUION = [
     (e_gancho2, "Hola. Te presentamos el Club La Presumida, el programa de beneficios para nuestros clientes."),
-    (lambda: e_paso(1, "qr", "Escaneá\nel código QR", "Lo encontrás en el mostrador del local"),
-     "Sumarte es muy fácil. Primero, escaneá el código QR que tenemos en el mostrador."),
+    (lambda: e_paso(1, "qr_ig", "Escaneá el QR\no entrá por Instagram", "En el local o en el link de nuestro perfil"),
+     "Sumarte es muy fácil. Primero, escaneá el código QR del mostrador, o entrá al link de registro en nuestro Instagram."),
     (lambda: e_paso(2, "datos", "Completá\ntus datos", "Es rápido y lo hacés desde el celu"),
      "Después, completá tus datos desde el celu."),
     (lambda: e_paso(3, "dni", "En cada compra,\ndecí tu DNI", "Así tus compras se van sumando"),
@@ -217,7 +225,7 @@ GUION = [
 ]
 VELOCIDAD = 1.18   # más alto = más pausado
 PAUSA = 0.55       # silencio entre escena y escena
-VOZ = os.path.join(B, "videos", "club-v3-voz.wav")
+VOZ = os.path.join(B, "videos", "club-v4-voz.wav")
 
 
 def _tiempos():

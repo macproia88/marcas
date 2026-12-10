@@ -62,7 +62,7 @@ header img{{width:96px}}h1{{font-family:'Cormorant Garamond',serif;font-size:42p
 .dia{{background:#fff;border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 6px 20px rgba(160,85,42,.08)}}
 .dia-top{{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:10px}}
 .dia-top h3{{font-family:'Cormorant Garamond',serif;font-size:28px;margin:0;color:var(--terra)}}
-.tag{{font-size:12px;font-weight:600;background:var(--mostaza);padding:4px 10px;border-radius:20px}}.obj{{font-size:14px;color:var(--mu);width:100%}}
+.tag{{font-size:12px;font-weight:600;background:var(--mostaza);padding:4px 10px;border-radius:20px}}img{{max-width:100%}}.obj{{font-size:14px;color:var(--mu);width:100%}}
 .piezas{{display:flex;gap:14px;flex-wrap:wrap}}video{{height:420px;border-radius:12px;background:#000}}
 .texto{{flex:1;min-width:240px;white-space:pre-line;background:var(--crema);border-left:3px solid var(--mostaza2);padding:12px 14px;border-radius:8px;font-size:14px}}
 footer{{text-align:center;font-size:13px;color:var(--mu);padding:30px 16px 50px}}footer a{{color:var(--terra);margin:0 6px;white-space:nowrap}}
@@ -71,6 +71,8 @@ footer{{text-align:center;font-size:13px;color:var(--mu);padding:30px 16px 50px}
 <header><div class="card"><img src="../marca/logo-club.png" alt="La Presumida"><h1>Propuesta de la semana</h1>
 <p>@lapresumidapastas · viernes 11/12 al jueves 17/12 · 7 reels, uno por día</p><div class="upd">Última actualización: {ahora}</div></div></header>
 <div class="wrap"><div class="aviso"><b>Nada se publica hasta que Juan lo apruebe.</b> Cada reel sale con su propia música, original y distinta (el robot no puede poner música de Instagram). Horarios elegidos según cuándo está conectada la audiencia (tarde-noche) y almuerzo de fin de semana.</div>
+<div class="dia"><div class="dia-top"><h3>Cómo viene la cuenta</h3><span class="tag">Último mes</span></div>
+<img src="img/resumen-mes.jpg" alt="Indicadores del último mes" style="width:100%;max-width:540px;border-radius:12px;display:block;margin:0 auto"></div>
 {dias}</div>
 <footer>Última actualización: {ahora}</footer></body></html>"""
     open(os.path.join(B, "propuesta", "index.html"), "w").write(pag)

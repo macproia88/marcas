@@ -97,7 +97,7 @@
   },
   "2026-12-10": {
    "enviados": 48,
-   "nada": 9,
+   "nada": 11,
    "errores": 0
   }
  },
@@ -1092,7 +1092,7 @@
   "6a5dc898e6e1": "82f1022f671e7812",
   "d88fd9229343": "293c30df0abd0cd4",
   "8659040fe3d9": "6c635dccefbfc535",
-  "3c80cbeb3d35": "83f9f69c5b97a152",
+  "3c80cbeb3d35": "cd55f5ab8078d88d",
   "8cb3033d81f4": "7339263f643ea7b5",
   "59e843987bbc": "d49cfd8e9ba1ed73",
   "4a6d5c1ffb6b": "3d26d6e4a87c91e6",
@@ -1102,16 +1102,16 @@
   "0d289221ea17": "5aa901a4df4fade4",
   "50c4c0160247": "a53a87a278db3fb3",
   "2fc0a5279fe2": "6db536ae3a596c1a",
-  "baecf8d8dcff": "a8551a998eef4854"
+  "baecf8d8dcff": "84f4f5a775043d53"
  },
- "actualizado": "2026-12-10 16:37",
+ "actualizado": "2026-12-10 16:40",
  "ultimo_error": "instagram 403",
  "motivos": {
-  "espera": 1,
-  "ya_respondida": 32,
-  "ya_procesada": 17
+  "ya_respondida": 29,
+  "ya_procesada": 17,
+  "no_tibio": 2
  },
- "revisado": "2026-12-10 16:38",
+ "revisado": "2026-12-10 16:40",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1329,7 +1329,9 @@
   "6def6d0c854d": "2026-12-10",
   "5ef8e9729c7d": "2026-12-10",
   "b22feb98b7e3": "2026-12-10",
-  "3402e6dcbd0e": "2026-12-10"
+  "3402e6dcbd0e": "2026-12-10",
+  "4c847e767471": "2026-12-10",
+  "c24373273354": "2026-12-10"
  },
  "diag_cifrado": {
   "iv": "FeVkpH+7HZ45q7w9",
@@ -1750,20 +1752,20 @@
    }
   },
   "2026-12-10": {
-   "in": 41775,
-   "out": 67588,
-   "llamadas": 77,
-   "cache_w": 689106,
-   "cache_r": 438850,
-   "usd": 0.1285,
+   "in": 44671,
+   "out": 68833,
+   "llamadas": 81,
+   "cache_w": 704264,
+   "cache_r": 484322,
+   "usd": 0.1318,
    "por_tipo": {
     "dm": {
-     "llamadas": 57,
-     "usd": 0.0886
+     "llamadas": 59,
+     "usd": 0.0892
     },
     "recordatorio": {
-     "llamadas": 18,
-     "usd": 0.0391
+     "llamadas": 20,
+     "usd": 0.0417
     },
     "retomada": {
      "llamadas": 2,
@@ -1773,7 +1775,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 1.631
+  "2026-12": 1.635
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"

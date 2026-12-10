@@ -13,6 +13,8 @@ CLUB = "\n\nSumate al Club La Presumida: link en la bio."
 SEMANA = [
  ("vie", "Viernes 11/12", "2026-12-11 19:30", "duelo-pasteros", "Video real de la fábrica: lo que más se viraliza en el rubro. Pide votar en comentarios.",
   "Duelo en la fábrica 🥟⏱️\n\n¿Quién corta más rápido los sorrentinos?\nVotá en comentarios: Ronda 1 o Ronda 2 👇" + CLUB + HT),
+ ("vie-club", "Viernes 11/12", "2026-12-11 12:30", "tutorial-club-v1", "Paso a paso para registrarse en el Club desde Instagram. Va también como reel fijado arriba en el perfil.",
+  "¿Cómo te sumás al Club La Presumida? 👇\n\n1. Entrá al link de nuestra bio\n2. Tocá \"La Presumida Club\"\n3. Registrate con tus datos\n4. Activá tu cupón de bienvenida\n5. En el local, decí tu DNI ¡y a disfrutar!" + HT),
  ("sab", "Sábado 12/12", "2026-12-12 12:30", "viral-etiqueta", "Formato de @rodriguezgalati (45 mil likes): busca que etiqueten amigos.",
   "Etiquetá a ese amigo que siempre dice \"un plato nomás\" 😅👇" + CLUB + HT),
  ("dom", "Domingo 13/12", "2026-12-13 11:30", "viral-buendia", "Domingo de pasta. Copia el \"¿Buen día? Pasta.\" y pide compartirlo.",
@@ -39,7 +41,7 @@ def main():
     ahora = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M")
     dias = ""
     for d, nom, f, v, obj, t in SEMANA:
-        dias += f"""<div class="dia"><div class="dia-top"><h3>{nom}</h3><span class="tag">Reel · {f[-5:]} hs</span><span class="obj">{html.escape(obj)}</span></div>
+        dias += f"""<div class="dia"><div class="dia-top"><h3>{nom}</h3><span class="tag">Reel · {f[-5:]} hs{" · fijar en el perfil" if "club" in d else ""}</span><span class="obj">{html.escape(obj)}</span></div>
 <div class="piezas"><video src="../videos/{v}.mp4" poster="../videos/{v}-portada.jpg" controls playsinline preload="none"></video>
 <div class="texto">{html.escape(t)}</div></div></div>\n"""
     links = []
@@ -69,7 +71,7 @@ footer{{text-align:center;font-size:13px;color:var(--mu);padding:30px 16px 50px}
 @media(max-width:600px){{video{{height:360px;width:100%;object-fit:contain}}}}
 </style></head><body>
 <header><div class="card"><img src="../marca/logo-club.png" alt="La Presumida"><h1>Propuesta de la semana</h1>
-<p>@lapresumidapastas · viernes 11/12 al jueves 17/12 · 7 reels, uno por día</p><div class="upd">Última actualización: {ahora}</div></div></header>
+<p>@lapresumidapastas · viernes 11/12 al jueves 17/12 · 8 reels: uno por día + el paso a paso del Club</p><div class="upd">Última actualización: {ahora}</div></div></header>
 <div class="wrap"><div class="aviso"><b>Nada se publica hasta que Juan lo apruebe.</b> Cada reel sale con su propia música, original y distinta (el robot no puede poner música de Instagram). Horarios elegidos según cuándo está conectada la audiencia (tarde-noche) y almuerzo de fin de semana.</div>
 <div class="dia"><div class="dia-top"><h3>Cómo viene la cuenta</h3><span class="tag">Último mes</span></div>
 <img src="img/resumen-mes.jpg" alt="Indicadores del último mes" style="width:100%;max-width:540px;border-radius:12px;display:block;margin:0 auto"></div>

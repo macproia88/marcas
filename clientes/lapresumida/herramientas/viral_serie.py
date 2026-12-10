@@ -1,6 +1,6 @@
 """Serie de reels formato viral para La Presumida (pedido de Juan, 10/12/2026).
 Formato que le gustó: frase gancho que se escribe + remate sobre cortes rápidos de producto + cierre con el logo del club.
-Estética pedida: más femenina, gama amarillo y verde (como el perfil / la página del club), poco negro.
+Estética pedida: más femenina, sin verde ni negro: el fondo del club (rayas mostaza + tarjeta crema) y el logo del club.
 Ganchos inspirados en reels de pastas que funcionan en IG ("¿otra vez pasta?", "con este calor...", "que sea domingo").
 Uso: python3 viral_serie.py [clave ...] -> videos/viral-<clave>.mp4 y -mudo.mp4
 """
@@ -8,7 +8,7 @@ import os, sys, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from reel_club import cargar, logo_club, W, H, FPS
+from reel_club import cargar, logo_club, fondo_club, W, H, FPS, BORDO as TERRA, TX, MOSTAZA
 from semana import B, serif, sans, centrado
 
 VERDE, VERDE2 = (76, 90, 46), (58, 70, 34)
@@ -23,6 +23,12 @@ SERIE = {
               ["ravioles-tricolor", "cintas-medianas", "tortelletis", "raviolones-tres-masas", "noquis-papa", "raviolon-salmon-corte"]),
     "domingo": ("Que sea domingo...", "un miércoles\ncualquiera",
                 ["tortelletis", "raviolon-salmon-corte", "ravioles-tricolor", "cintas-medianas", "raviolones-tres-masas", "noquis-papa"]),
+    "mucha": ("Cuando te dicen que\nestás comiendo mucha pasta...", "¿Mucha?\nNo existe.",
+              ["noquis-papa", "ravioles-tricolor", "cintas-medianas", "raviolon-salmon-corte", "tortelletis", "raviolones-tres-masas"]),
+    "diciembre": ("Diciembre: mil reuniones\ny cero ganas de cocinar", "Pastas frescas,\nlistas en minutos.",
+                  ["raviolones-tres-masas", "cintas-medianas", "noquis-papa", "ravioles-tricolor", "tortelletis", "raviolon-salmon-corte"]),
+    "bolsa": ("Venías por un kilo\nde fideos...", "y saliste con\nla bolsa llena.",
+              ["cintas-medianas", "raviolon-salmon-corte", "ravioles-tricolor", "noquis-papa", "raviolones-tres-masas", "tortelletis"]),
 }
 
 
@@ -31,8 +37,8 @@ def foto(n):
 
 
 def tenir(im, a=0.32):
-    """Tinte verde suave en vez de oscurecer con negro (para que el texto se lea)."""
-    return Image.blend(im, Image.new("RGB", im.size, VERDE2), a)
+    """Sin tinte oscuro: la foto queda limpia, apenas cálida."""
+    return Image.blend(im, Image.new("RGB", im.size, (250, 236, 210)), a * 0.25)
 
 
 def texto(base, t, y, f, color, n=999, sombra=True):
@@ -48,7 +54,7 @@ def texto(base, t, y, f, color, n=999, sombra=True):
         ancho = max(dd.textlength(l, font=f) for l in lineas); alto = int(f.size * 1.08) * len(lineas)
         capa = Image.new("RGBA", base.size, (0, 0, 0, 0))
         ImageDraw.Draw(capa).rounded_rectangle((W // 2 - ancho / 2 - 50, y - 30, W // 2 + ancho / 2 + 50, y + alto + 30), 44,
-                                                 fill=VERDE2 + (205,))
+                                                 fill=CREMA + (232,), outline=MOSTAZA + (255,), width=6)
         base.paste(capa, (0, 0), capa)
     d = ImageDraw.Draw(base)
     restantes = n
@@ -59,15 +65,13 @@ def texto(base, t, y, f, color, n=999, sombra=True):
 
 
 def cierre():
-    L = Image.new("RGB", (W, H), VERDE); d = ImageDraw.Draw(L)
-    for x in range(-H, W, 70): d.line((x, 0, x + H, H), fill=VERDE2, width=18)
-    d.rounded_rectangle((70, 260, W - 70, H - 260), 50, fill=CREMA)
-    logo_club(L, W // 2, 650, 560)
-    centrado(d, 990, "La Presumida", serif(120, 650), VERDE)
-    centrado(d, 1140, "Rica, fresca y casera", serif(74, 500, it=True), (190, 140, 40))
-    d.rounded_rectangle((250, 1290, W - 250, 1390), 50, fill=AMARILLO)
-    d.text((W // 2, 1340), "Florida · Beccar", font=sans(46, "SemiBold"), fill=VERDE2, anchor="mm")
-    return L
+    L, d = fondo_club()
+    logo_club(L, W // 2, 640, 600)
+    centrado(d, 1000, "La Presumida", serif(120, 650), TERRA)
+    centrado(d, 1150, "Rica, fresca y casera", serif(74, 500, it=True), TX)
+    d.rounded_rectangle((250, 1300, W - 250, 1400), 50, fill=MOSTAZA)
+    d.text((W // 2, 1350), "Florida · Beccar", font=sans(46, "SemiBold"), fill=TX, anchor="mm")
+    return L.convert("RGB")
 
 
 def cuadros(clave):
@@ -77,16 +81,16 @@ def cuadros(clave):
     f2 = serif(140 if max(len(l) for l in remate.split("\n")) < 16 else 112, 650, it=True)
     total_g = len(gancho.replace("\n", "")); t_g = min(2.6, total_g / 18)
     for i in range(int((t_g + 0.9) * FPS)):
-        im = fondo.copy(); texto(im, gancho, 760, f1, CREMA, int(total_g * min(1, (i / FPS) / t_g))); yield im
+        im = fondo.copy(); texto(im, gancho, 760, f1, TERRA, int(total_g * min(1, (i / FPS) / t_g))); yield im
     for k, n in enumerate(fotos[1:]):
         ph = tenir(foto(n), 0.22)
         for i in range(int(0.62 * FPS)):
             z = 1 + 0.06 * i / (0.62 * FPS); ox, oy = int(W * (z - 1) / 2), int(H * (z - 1) / 2)
             im = ph.resize((int(W * z), int(H * z))).crop((ox, oy, ox + W, oy + H))
-            texto(im, remate, 1220, f2, (255, 236, 180)); yield im
+            texto(im, remate, 1220, f2, TERRA); yield im
     c = cierre()
     for i in range(int(2.6 * FPS)):
-        yield Image.blend(Image.new("RGB", (W, H), VERDE), c, min(1, i / 8))
+        yield Image.blend(Image.new("RGB", (W, H), CREMA), c, min(1, i / 8))
 
 
 def render(clave):
@@ -103,8 +107,8 @@ def render(clave):
     os.rename(salida + ".tmp.mp4", salida)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", salida, "-map", "0:v", "-c:v", "copy", "-an", salida.replace(".mp4", "-mudo.mp4")], check=True)
     # portada (para la cuadrícula: todo en el centro)
-    p = tenir(foto(SERIE[clave][2][0]), 0.38); texto(p, SERIE[clave][0], 640, serif(96, 600), CREMA)
-    texto(p, SERIE[clave][1], 1020, serif(120, 650, it=True), (255, 236, 180)); p.save(salida.replace(".mp4", "-portada.jpg"), quality=92)
+    p = tenir(foto(SERIE[clave][2][0]), 0.38); texto(p, SERIE[clave][0], 640, serif(96, 600), TERRA)
+    texto(p, SERIE[clave][1], 1020, serif(120, 650, it=True), TERRA); p.save(salida.replace(".mp4", "-portada.jpg"), quality=92)
     print("ok", salida, round(total, 1))
 
 

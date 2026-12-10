@@ -11,7 +11,7 @@ from reel_club import W, H, FPS, BORDO, TX, CREMA, fondo_club, logo_club, foto_r
 from semana import B, MU
 
 SALIDA = os.path.join(B, "videos", "club-texto-v2.mp4")
-CPS = 20  # letras por segundo al escribir
+CPS = int(os.environ.get("CPS", 20))  # letras por segundo al escribir
 
 
 def tipeo(d, x_centro, y, texto, fuente, color, t, t0, cursor=True):
@@ -65,6 +65,35 @@ def s_paso(n, tipo, l1, l2, sub):
     return L, txt, 4.2 if len(l1 + l2) < 30 else 5.0
 
 
+def s_paso_ig():
+    """Paso 1 desde Instagram: captura del perfil con el link resaltado."""
+    L, d = fondo_club(); rc.encabezado(L, d, 200)
+    centrado(d, 560, "CÓMO TE REGISTRÁS", sans(36, "Bold"), rc.DORADO)
+    centrado(d, 620, "Desde Instagram", sans(40, "SemiBold"), MU)
+    cap = Image.open(os.path.join(B, "fotos/club/perfil-ig.png")).convert("RGB")
+    cap = cap.crop((0, 40, cap.width, 470))           # foto, nombre, bio y link
+    w = W - 180; cap = cap.resize((w, int(cap.height * w / cap.width)), Image.LANCZOS)
+    x0, y0 = 90, 720
+    sombra = Image.new("RGB", (w + 24, cap.height + 24), (226, 206, 160)); L.paste(sombra, (x0 - 4, y0 + 8))
+    L.paste(cap, (x0, y0)); d.rectangle((x0, y0, x0 + w, y0 + cap.height), outline=(220, 200, 160), width=3)
+    # resaltar el link (en la captura: x 380-975, y 410-450 sobre 1446 de ancho, recorte desde y=40)
+    k = w / 1446
+    lx0, ly0, lx1, ly1 = x0 + 370 * k, y0 + (408 - 40) * k, x0 + 985 * k, y0 + (452 - 40) * k
+    def txt(im, t):
+        d = ImageDraw.Draw(im)
+        if t > 0.6:
+            a = min(1, (t - 0.6) / 0.4); g = int(6 + 4 * a)
+            d.rounded_rectangle((lx0 - 14, ly0 - 10, lx1 + 14, ly1 + 10), 24, outline=BORDO, width=g)
+        if t > 1.0:
+            ax, ay = lx1 - 60, ly1 + 70
+            d.polygon([(ax, ay - 50), (ax - 26, ay - 4), (ax + 26, ay - 4)], fill=BORDO)
+            d.rectangle((ax - 9, ay - 6, ax + 9, ay + 40), fill=BORDO)
+        f = tipeo(d, W // 2, 1300, "Tocá el link", serif(92, 650), BORDO, t, 1.2)
+        f = tipeo(d, W // 2, 1400, "de nuestro perfil", serif(92, 650), BORDO, t, f + 0.05)
+        return aparece(im, lambda c, dd: centrado(dd, 1540, "y completá el registro del club", sans(40, "Regular"), TX), t, f + 0.1)
+    return L, txt, 5.2
+
+
 def s_incluye():
     L, d = fondo_club(); rc.encabezado(L, d, 260)
     items = ["Regalo de bienvenida", "Premio en tu 6ª compra", "Hasta 35% off en porciones", "Promos con regalo"]
@@ -114,6 +143,7 @@ def s_cierre():
 ESCENAS = [
     s_apertura,
     lambda: s_paso(1, "qr_ig", "Escaneá el QR", "o entrá por Instagram", "En el local o en el link de nuestro perfil"),
+    s_paso_ig,
     lambda: s_paso(2, "datos", "Completá", "tus datos", "Es rápido y lo hacés desde el celu"),
     lambda: s_paso(3, "dni", "En cada compra,", "decí tu DNI", "Así tus compras se van sumando"),
     s_incluye,
@@ -125,14 +155,22 @@ ESCENAS = [
 ]
 
 
-def render(solo_cuadros=False):
+# Versión corta (~22 s): escenas y segundos
+CORTO = [(0, 2.4), (1, 2.9), (2, 3.6), (4, 2.6), (6, 2.3), (7, 2.3), (8, 2.3), (9, 2.3), (10, 3.0)]
+
+
+def render(solo_cuadros=False, corto=False):
+    global SALIDA
     tmp = tempfile.mkdtemp(); partes = []; total = 0
-    for k, fn in enumerate(ESCENAS):
-        base, txt, seg = fn(); base = base.convert("RGB")
+    lista = [(ESCENAS[i], s) for i, s in CORTO] if corto else [(f, None) for f in ESCENAS]
+    if corto: SALIDA = os.path.join(B, "videos", "club-corto-v1.mp4")
+    ultimo = len(lista) - 1
+    for k, (fn, forzado) in enumerate(lista):
+        base, txt, seg = fn(); base = base.convert("RGB"); seg = forzado or seg
         if solo_cuadros:
             txt(base.copy(), seg - 0.3).save(os.path.join(B, "videos", f"txt-cuadro-{k}.jpg"), quality=86); continue
         n = int(seg * FPS); q = f"{tmp}/{k}.tmp.mp4"; total += n / FPS
-        fades = ("fade=t=in:st=0:d=0.3," if k else "") + (f"fade=t=out:st={seg-0.7}:d=0.7," if k == len(ESCENAS) - 1 else "")
+        fades = ("fade=t=in:st=0:d=0.3," if k else "") + (f"fade=t=out:st={seg-0.7}:d=0.7," if k == ultimo else "")
         pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                                "-i", "-", "-vf", fades + "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", q],
                               stdin=subprocess.PIPE)
@@ -152,4 +190,4 @@ def render(solo_cuadros=False):
 
 
 if __name__ == "__main__":
-    render("--cuadros" in sys.argv)
+    render("--cuadros" in sys.argv, "--corto" in sys.argv)

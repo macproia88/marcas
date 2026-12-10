@@ -1113,10 +1113,10 @@
  "motivos": {
   "ya_respondida": 27,
   "ya_procesada": 17,
-  "tibio": 1,
+  "no_tibio": 1,
   "vieja": 5
  },
- "revisado": "2026-12-10 19:49",
+ "revisado": "2026-12-10 19:51",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1339,7 +1339,8 @@
   "c24373273354": "2026-12-10",
   "50557ad1d736": "2026-12-10",
   "4b015c69b1b5": "2026-12-10",
-  "248013309de4": "2026-12-10"
+  "248013309de4": "2026-12-10",
+  "66bbce4a4ca9": "2026-12-10"
  },
  "diag_cifrado": {
   "iv": "FeVkpH+7HZ45q7w9",
@@ -1760,20 +1761,20 @@
    }
   },
   "2026-12-10": {
-   "in": 53412,
-   "out": 80854,
-   "llamadas": 95,
+   "in": 54154,
+   "out": 81425,
+   "llamadas": 96,
    "cache_w": 871106,
-   "cache_r": 529793,
-   "usd": 0.16,
+   "cache_r": 544973,
+   "usd": 0.1605,
    "por_tipo": {
     "dm": {
      "llamadas": 70,
      "usd": 0.1104
     },
     "recordatorio": {
-     "llamadas": 23,
-     "usd": 0.0488
+     "llamadas": 24,
+     "usd": 0.0493
     },
     "retomada": {
      "llamadas": 2,

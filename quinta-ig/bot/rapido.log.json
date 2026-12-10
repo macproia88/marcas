@@ -91,7 +91,7 @@
    "errores": 0
   },
   "2026-12-09": {
-   "enviados": 64,
+   "enviados": 65,
    "nada": 19,
    "errores": 0
   }
@@ -1070,16 +1070,17 @@
   "d9f46d15b8ff": "c399bd207c9796d3",
   "c24373273354": "b15064d791e0d35a",
   "3402e6dcbd0e": "a5392cff6b4827b5",
-  "4c847e767471": "49443312c8c43005"
+  "4c847e767471": "49443312c8c43005",
+  "7313a98ddaa6": "29acba07c673eb55"
  },
- "actualizado": "2026-12-09 20:49",
+ "actualizado": "2026-12-09 21:09",
  "ultimo_error": "instagram 403",
  "motivos": {
-  "espera": 1,
   "ya_respondida": 31,
-  "ya_procesada": 18
+  "ya_procesada": 18,
+  "comentario": 1
  },
- "revisado": "2026-12-09 21:08",
+ "revisado": "2026-12-09 21:09",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1103,7 +1104,7 @@
   "2026-12-05": 6,
   "2026-12-06": 10,
   "2026-12-08": 69,
-  "2026-12-09": 40
+  "2026-12-09": 45
  },
  "recordados": {
   "d40c55660ff8": "2026-11-29",
@@ -1372,7 +1373,8 @@
   "17983033071156184": "2026-12-09",
   "18191308051420529": "2026-12-09",
   "18223410442360320": "2026-12-09",
-  "18362498650172359": "2026-12-09"
+  "18362498650172359": "2026-12-09",
+  "18129575029926311": "2026-12-09"
  },
  "crash": "08/12 04:11 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -1669,24 +1671,24 @@
    }
   },
   "2026-12-09": {
-   "in": 48514,
-   "out": 81770,
-   "llamadas": 106,
-   "cache_w": 792258,
+   "in": 49517,
+   "out": 83371,
+   "llamadas": 108,
+   "cache_w": 821397,
    "cache_r": 763646,
-   "usd": 0.1524,
+   "usd": 0.1569,
    "por_tipo": {
     "dm": {
-     "llamadas": 83,
-     "usd": 0.116
+     "llamadas": 84,
+     "usd": 0.1184
     },
     "retomada": {
      "llamadas": 3,
      "usd": 0.0015
     },
     "comentario": {
-     "llamadas": 2,
-     "usd": 0.0026
+     "llamadas": 3,
+     "usd": 0.0048
     },
     "recordatorio": {
      "llamadas": 18,
@@ -1696,7 +1698,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 1.474
+  "2026-12": 1.478
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"

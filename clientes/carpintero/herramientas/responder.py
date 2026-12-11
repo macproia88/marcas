@@ -81,7 +81,7 @@ def main():
     estado = json.load(open(MARCA)) if os.path.exists(MARCA) else {}
     hoy = ahora.strftime("%Y-%m-%d")
     if estado.get("dia") != hoy:
-        estado = {"dia": hoy, "usados": 0}
+        estado = {"dia": hoy, "usados": 0, "hechos": estado.get("hechos", [])}
     cuentas = json.load(open(os.path.join(REPO, "quinta-ig", "publicador", "cuentas.json"), encoding="utf-8"))
     fila = next(c for c in cuentas if c["usuario"] == USUARIO)
     token = conectar.llave_de(fila)
@@ -158,7 +158,7 @@ def main():
     # 2) Mensajes directos
     try:
         convs = llamar("GET", f"{ig}/conversations", platform="instagram", limit=40,
-                       fields="id,updated_time,participants,messages.limit(12){from,message,created_time}").get("data", [])
+                       fields="id,updated_time,participants,messages.limit(12){id,from,message,created_time}").get("data", [])
     except Exception as e:
         convs = []
         res["errores"].append("mensajes: " + str(e)[:150])
@@ -171,6 +171,9 @@ def main():
             continue
         edad = ahora - fecha(ultimo["created_time"])
         if edad > datetime.timedelta(hours=23) or edad < datetime.timedelta(seconds=ESPERA_SEG):
+            continue
+        hechos = estado.setdefault("hechos", [])
+        if ultimo.get("id") in hechos:  # ya se respondió o falló este mismo mensaje: no gastar otra llamada
             continue
         cliente = next((p for p in (c.get("participants") or {}).get("data", []) if p.get("username") != USUARIO), {})
         if not cliente.get("id"):
@@ -198,6 +201,8 @@ def main():
             res["dms"] += 1
         except Exception as e:
             res["errores"].append("respuesta mensaje: " + str(e)[:120])
+        if ultimo.get("id"):
+            estado["hechos"] = (estado.get("hechos", []) + [ultimo["id"]])[-300:]
 
     json.dump(estado, open(MARCA, "w"))
     linea = (f"{ahora.strftime('%d/%m %H:%M')} {'IA' if usar_ia else 'textos fijos'} · hoy: {estado['usados']} respuestas con IA · "

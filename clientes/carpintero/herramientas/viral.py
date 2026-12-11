@@ -191,8 +191,9 @@ def carrusel_quincho(items=None, pref="quincho", t1="¿Cuál va en", t2="tu quin
         d.text((90, 895), q[1], font=f("Inter-SemiBold.otf", 56), fill=TX)
         d.text((90, 965), q[2], font=f("Inter-Regular.otf", 34), fill=MU)
         d.text((90, 1010), q[3], font=f("InterDisplay-Black.otf", 80), fill=TERRA)
-        pw = d.textlength(q[3], font=f("InterDisplay-Black.otf", 80))
-        d.text((110 + pw, 1045), "en el showroom", font=f("Inter-Medium.otf", 32), fill=TX)
+        if q[3].startswith("$"):
+            pw = d.textlength(q[3], font=f("InterDisplay-Black.otf", 80))
+            d.text((110 + pw, 1045), "en el showroom", font=f("Inter-Medium.otf", 32), fill=TX)
         p = os.path.join(out, f"{pref}-{k}.jpg"); pv.sello(pv.firma(L)).save(p, quality=93); archivos.append(p)
     return archivos
 

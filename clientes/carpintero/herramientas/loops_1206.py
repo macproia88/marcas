@@ -21,8 +21,10 @@ def loop(nombre, video, ini, dur, titulo, sub, estilo="auto"):
     print(out)
 
 
-r.W = os.path.join(pv.BASE, "fotos", "wa-1205")
-loop("1207-loop-sillones.mp4", "v1.mp4", 1.0, 7.0, "¿CUÁNTO CREÉS\nQUE SALE?", "Comentá PRECIO y te lo mandamos", "urbano")
-r.W = os.path.join(pv.BASE, "fotos", "wa-1127")
-loop("1208-loop-silla-soga.mp4", "v8.mp4", 0.0, 7.0, "¿LA PONDRÍAS\nEN TU CASA?", "Comentá PRECIO y te lo mandamos", "latino")
-loop("1209-loop-cocina.mp4", "v6.mp4", 0.3, 7.0, "¿TU COCINA\nNECESITA ESTO?", "Comentá PRECIO y te lo mandamos", "pop")
+
+if __name__ == "__main__":
+    r.W = os.path.join(pv.BASE, "fotos", "wa-1205")
+    loop("1207-loop-sillones.mp4", "v1.mp4", 1.0, 7.0, "¿CUÁNTO CREÉS\nQUE SALE?", "Comentá PRECIO y te lo mandamos", "urbano")
+    r.W = os.path.join(pv.BASE, "fotos", "wa-1127")
+    loop("1208-loop-silla-soga.mp4", "v8.mp4", 0.0, 7.0, "¿LA PONDRÍAS\nEN TU CASA?", "Comentá PRECIO y te lo mandamos", "latino")
+    loop("1209-loop-cocina.mp4", "v6.mp4", 0.3, 7.0, "¿TU COCINA\nNECESITA ESTO?", "Comentá PRECIO y te lo mandamos", "pop")

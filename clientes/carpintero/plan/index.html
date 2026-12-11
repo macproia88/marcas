@@ -61,9 +61,9 @@ footer a{color:var(--agua)}
 
   <div class="intro">
     <div>
-      <h1>Semana del 10 al 16 de diciembre</h1>
+      <h1>Plan del mes: 11 de diciembre al 13 de enero</h1>
       <p>Estas son las publicaciones de esta semana para <strong>@elcarpintero3f</strong>, con día, hora y texto. Están hechas con fotos de sus muebles, con un estilo limpio y premium: el mueble entero, sin recuadros ni textos encima. Todas llevan el WhatsApp <strong>11 4194-3328</strong> para que los interesados escriban directo. Si quieren cambiar algo, avisen <strong>antes de la hora indicada</strong> y lo corregimos.</p>
-      <div class="upd" id="upd">Última actualización: jueves 10/12/2026 · 10:30 h · Mesas para las Fiestas, mesas redondas y reels cortos con video real del local</div>
+      <div class="upd" id="upd">Última actualización: viernes 11/12/2026 · 05:00 h · Un mes completo: cocinas, roperos, sillones, cuarto de los chicos, Navidad, Año Nuevo y reels cortos con video real del taller</div>
     </div>
     <aside class="how">
       <h2>Cómo aprobar</h2>
@@ -97,7 +97,7 @@ Promise.all([fetch("../cola.json?v=" + Date.now()).then(r => r.json()), fetch(".
   const plan = document.getElementById("plan"); plan.innerHTML = "";
   const porDia = {};
   // Solo la semana que se está mostrando
-  const DESDE = "2026-12-10", HASTA = "2026-12-16";
+  const DESDE = "2026-12-11", HASTA = "2027-01-13";
   cola = cola.filter(i => i.fecha.slice(0,10) >= DESDE && i.fecha.slice(0,10) <= HASTA);
   cola.forEach(i => (porDia[i.fecha.slice(0,10)] ||= []).push(i));
   const pendientes = cola.filter(i => i.estado === "borrador" || i.estado === "pendiente").map(i => i.id);

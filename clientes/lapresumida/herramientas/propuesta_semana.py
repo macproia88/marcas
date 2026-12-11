@@ -17,6 +17,8 @@ SEMANA = [
   "¿Cómo te sumás al Club La Presumida? 👇\n\n1. Entrá al link de nuestra bio\n2. Tocá \"La Presumida Club\"\n3. Registrate con tus datos\n4. Activá tu cupón de bienvenida\n5. En el local, decí tu DNI ¡y a disfrutar!" + HT),
  ("sab", "Sábado 12/12", "2026-12-12 12:30", "viral-etiqueta", "Formato de @rodriguezgalati (45 mil likes): busca que etiqueten amigos.",
   "Etiquetá a ese amigo que siempre dice \"un plato nomás\" 😅👇" + CLUB + HT),
+ ("sab-navidad", "Sábado 12/12", "2026-12-12 19:30", "viral-navidad", "Arranca el fin de semana fuerte de encargos para Navidad.",
+  "Ya podés encargar tu mesa de Navidad 🎄\n\nMatambre, lengua, matambre relleno y las pastas para el 24 y el 25.\nEncargá con tiempo, en el local o por WhatsApp." + CLUB + HT),
  ("dom", "Domingo 13/12", "2026-12-13 11:30", "viral-buendia", "Domingo de pasta. Copia el \"¿Buen día? Pasta.\" y pide compartirlo.",
   "¿Buen día? Pasta.\n¿Mal día? Pasta.\n¿Domingo? Obvio, pasta. 🍝\n\nMandáselo a tu compañera de pasta." + CLUB + HT),
  ("lun", "Lunes 14/12", "2026-12-14 19:30", "viral-pedido", "Arranca la semana de pedidos para las fiestas. Copia a @rogeliopastas (399 mil likes).",
@@ -71,7 +73,7 @@ footer{{text-align:center;font-size:13px;color:var(--mu);padding:30px 16px 50px}
 @media(max-width:600px){{video{{height:360px;width:100%;object-fit:contain}}}}
 </style></head><body>
 <header><div class="card"><img src="../marca/logo-club.png" alt="La Presumida"><h1>Propuesta de la semana</h1>
-<p>@lapresumidapastas · viernes 11/12 al jueves 17/12 · 8 reels: uno por día + el paso a paso del Club</p><div class="upd">Última actualización: {ahora}</div></div></header>
+<p>@lapresumidapastas · viernes 11/12 al jueves 17/12 · 9 reels: uno por día + el paso a paso del Club + Navidad</p><div class="upd">Última actualización: {ahora}</div></div></header>
 <div class="wrap"><div class="aviso"><b>Nada se publica hasta que Juan lo apruebe.</b> Cada reel sale con su propia música, original y distinta (el robot no puede poner música de Instagram). Horarios elegidos según cuándo está conectada la audiencia (tarde-noche) y almuerzo de fin de semana.</div>
 <div class="dia"><div class="dia-top"><h3>Cómo viene la cuenta</h3><span class="tag">Último mes</span></div>
 <img src="img/resumen-mes.jpg" alt="Indicadores del último mes" style="width:100%;max-width:540px;border-radius:12px;display:block;margin:0 auto"></div>

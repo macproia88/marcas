@@ -9,7 +9,7 @@ Uso: python3 viral_cinco.py [clave ...] -> videos/viral-<clave>.mp4 (+ -mudo, -p
 import os, sys, subprocess, tempfile
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from reel_club import cargar, W, H, FPS, BORDO as TERRA, MOSTAZA, CREMA, TX, fondo_club
+from reel_club import cargar, W, H, FPS, BORDO as TERRA, MOSTAZA, CREMA, TX, fondo_club, logo_club
 from semana import B, serif, sans
 from viral_serie import texto, tenir, cierre
 
@@ -39,6 +39,11 @@ SERIE = {
           ("foto", "raviolon-jamon-ricota", [("2. Revolver fuerte", 640, 104, False), ("Movelos suave,\ncon cuchara de madera", 920, 80, True)], 2.8),
           ("foto", "plato-ravioles-tuco", [("3. Dejarlos de más", 640, 104, False), ("Cuando flotan, probalos\ny sacalos", 920, 80, True)], 2.8),
           ("foto", "raviolones-tres-masas", [("Guardalo para\nel domingo", 780, 120, False)], 2.0)],
+ "navidad": [("tarjeta", ["Ya podés encargar", "tu mesa de Navidad"], 2.4),
+             ("foto", "../full/DVJPy50iG09", [("Matambre relleno", 1500, 110, True)], 2.2),
+             ("tarjeta", ["Matambre", "Lengua", "Matambre relleno"], 2.6),
+             ("foto", "plato-ravioles-tuco-3", [("Y las pastas\npara el 24 y el 25", 760, 104, True)], 2.2),
+             ("foto", "raviolones-tres-masas", [("Encargá con tiempo", 800, 110, False), ("En el local o por WhatsApp", 1000, 74, True)], 2.4)],
  "liviano": [("foto", "noquis-espinaca", [("Lo que digo:", 600, 90, True), ("\"Hoy como liviano\"", 800, 110, False)], 2.2),
              ("foto", "plato-ravioles-tuco", [("Lo que pasa:", 760, 120, True)], 1.6),
              ("foto", "plato-noquis-tuco", [("Lo que pasa después:", 760, 110, True)], 1.6),
@@ -57,6 +62,17 @@ def burbuja(im, lado, t, y):
 
 def cuadros(clave):
     for paso in SERIE[clave]:
+        if paso[0] == "tarjeta":
+            _, lineas, dur = paso; base = fondo_club()[0]; n = int(dur * FPS); logo_club(base, W // 2, 560, 230)
+            y0 = 820
+            for i in range(n):
+                im = base.copy(); dr = ImageDraw.Draw(im)
+                for k, t in enumerate(lineas):
+                    if i >= k * 0.35 * FPS:
+                        f = serif(120 if len(lineas) < 3 else 104, 700, it=(len(lineas) < 3 and k == 1)); w = dr.textlength(t, font=f)
+                        dr.text(((W - w) / 2, y0 + k * 150), t, font=f, fill=TERRA)
+                yield im
+            continue
         if paso[0] == "chat":
             _, msgs, dur = paso; n = int(dur * FPS); base = fondo_club()[0]
             for i in range(n):

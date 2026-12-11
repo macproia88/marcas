@@ -89,15 +89,19 @@ ESCENAS = [
 ]
 
 
+ESC = 1.0
+
+
 def render():
+    global SALIDA
     tmp = tempfile.mkdtemp(); partes = []; total = 0
     for k, fn in enumerate(ESCENAS):
-        base, txt, seg = fn(); base = base.convert("RGB"); n = int(seg * FPS); total += n / FPS
+        base, txt, seg = fn(); base = base.convert("RGB"); n = int(seg * ESC * FPS); total += n / FPS
         fades = ("fade=t=in:st=0:d=0.25," if k else "") + (f"fade=t=out:st={seg-0.6}:d=0.6," if k == len(ESCENAS) - 1 else "")
         q = f"{tmp}/{k}.tmp.mp4"
         pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                                "-vf", fades + "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", q], stdin=subprocess.PIPE)
-        for i in range(n): pr.stdin.write(txt(base.copy(), i / FPS).tobytes())
+        for i in range(n): pr.stdin.write(txt(base.copy(), i / FPS / ESC).tobytes())
         pr.stdin.close(); pr.wait(); os.rename(q, f"{tmp}/{k}.mp4"); partes.append(f"{tmp}/{k}.mp4")
     open(f"{tmp}/l.txt", "w").write("".join(f"file '{p}'\n" for p in partes))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{tmp}/l.txt", "-c", "copy", f"{tmp}/c.mp4"], check=True)
@@ -110,6 +114,7 @@ def render():
 
 
 if __name__ == "__main__":
+    if "--corto" in sys.argv: ESC = 0.57; SALIDA = SALIDA.replace("tutorial-club-v1", "tutorial-club-corto")
     if "--cuadros" in sys.argv:
         for k, fn in enumerate(ESCENAS):
             L, txt, s = fn(); txt(L.convert("RGB"), s - 0.1).save(f"/tmp/cx/tut-{k}.jpg", quality=80)

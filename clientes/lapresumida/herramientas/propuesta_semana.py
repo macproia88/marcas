@@ -11,8 +11,8 @@ import nav as NAV
 HT = "\n\n#LaPresumida #PastasFrescas #PastasCaseras #Florida #Beccar #ZonaNorte"
 CLUB = "\n\nSumate al Club La Presumida: link en la bio."
 SEMANA = [
- ("vie", "Viernes 11/12", "2026-12-11 19:30", "viral-hambre", "Humor de chat: \"hay frutas en la heladera\". Viernes a la noche, hora de antojo.",
-  "Nunca más \"hay frutas en la heladera\" 😅\n\nPasta fresca, lista para llevar." + CLUB + HT),
+ ("vie", "Viernes 11/12", "2026-12-11 19:30", "viral-liviano", "Humor: \"hoy como liviano\"... y termina en dos platos. Pide comentar.",
+  "\"Hoy como liviano\" 🙃\n\n¿A quién le pasa? 👇" + CLUB + HT),
  ("vie-club", "Viernes 11/12", "2026-12-11 13:48", "tutorial-club-v1", "PUBLICADO en historias. Paso a paso para registrarse en el Club.",
   "¿Cómo te sumás al Club La Presumida? 👇\n\n1. Entrá al link de nuestra bio\n2. Tocá \"La Presumida Club\"\n3. Registrate con tus datos\n4. Activá tu cupón de bienvenida\n5. En el local, decí tu DNI ¡y a disfrutar!" + HT),
  ("sab", "Sábado 12/12", "2026-12-12 12:30", "viral-etiqueta", "Formato de @rodriguezgalati (45 mil likes): busca que etiqueten amigos.",
@@ -41,7 +41,7 @@ def main():
     previo = {x["id"]: x for x in viejo}
     for c in cola:  # lo ya aprobado o publicado no se pisa
         if c["id"] in previo and previo[c["id"]].get("estado") != "propuesta": c.update(estado=previo[c["id"]]["estado"], aprobado=previo[c["id"]].get("aprobado", ""), fecha=previo[c["id"]]["fecha"])
-    viejo = [x for x in viejo if x["id"] != "s1-vie-club-tutorial-club-v1" and not x["id"].endswith("duelo-pasteros")]
+    viejo = [x for x in viejo if x["id"] not in ("s1-vie-club-tutorial-club-v1", "s1-vie-viral-hambre") and not x["id"].endswith("duelo-pasteros")]
     ids = {c["id"] for c in cola}
     json.dump([x for x in viejo if x["id"] not in ids] + cola, open(p, "w"), ensure_ascii=False, indent=1)
 

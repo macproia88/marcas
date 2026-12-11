@@ -33,6 +33,7 @@ SEMANA = [
 
 
 def main():
+    SEMANA.sort(key=lambda x: x[2])
     cola = [{"id": f"s1-{d}-{v}", "tipo": "REEL", "fecha": f, "media": [f"clientes/lapresumida/videos/{v}.mp4"],
              "texto": t, "estado": "propuesta", "aprobado": ""} for d, _, f, v, _, t in SEMANA]
     p = os.path.join(B, "cola.json")

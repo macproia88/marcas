@@ -54,31 +54,44 @@ def tarjeta(W,H,salida,k):
     estrella(d,W/2,int(95*k),int(46*k),(240,200,95))
     oro(c,'¡Feliz Navidad!',int(300*k),int(158*k),W); d=ImageDraw.Draw(c)
     # fotos polaroid
-    f1=recorte('cocina.jpg',(0,0,1600,728),int(560*k),int(300*k))
-    f2=recorte('carpi.jpg',(0,250,1600,1150),int(440*k),int(300*k),0.6)
-    f3=recorte('feria.jpg',(0,300,1600,1150),int(440*k),int(300*k),0.4)
-    polaroid(c,f2,int(30*k),int(500*k),6,k)
-    polaroid(c,f3,int(570*k),int(495*k),-5,k)
-    polaroid(c,f1,int(225*k),int(740*k),-2,k)
+    f1=recorte('cocina.jpg',(0,0,1600,728),int(480*k),int(257*k))
+    f2=recorte('carpi.jpg',(0,250,1600,1150),int(380*k),int(259*k),0.6)
+    f3=recorte('feria.jpg',(0,300,1600,1150),int(380*k),int(259*k),0.4)
+    polaroid(c,f2,int(70*k),int(495*k),6,k)
+    polaroid(c,f3,int(600*k),int(490*k),-5,k)
+    polaroid(c,f1,int(280*k),int(660*k),-2,k)
     d=ImageDraw.Draw(c)
-    y=int(1170*k)
+    y=int(1080*k)
     lineas=['Hace más de dos mil años, en un humilde pesebre,','nació el Niño Jesús y con Él llegó la esperanza.',
             'Esa misma esperanza crece cada día en nuestros talleres,','en cada alumno que aprende un oficio y descubre',
             'todo lo que es capaz de lograr.']
-    for l in lineas: ctr(d,y,l,LR(int(33*k)),MAR,W); y+=int(44*k)
+    for l in lineas: ctr(d,y,l,LR(int(30*k)),MAR,W); y+=int(38*k)
     y+=int(18*k)
-    ctr(d,y,'¡Gracias por hacerlo posible!',SP(int(52*k)),VERDE,W); y+=int(70*k)
+    ctr(d,y,'¡Gracias por hacerlo posible!',SP(int(50*k)),VERDE,W); y+=int(60*k)
     for l in ['Que el amor de Jesús que nace llene sus hogares','de paz, alegría y esperanza.']:
-        ctr(d,y,l,LR(int(33*k)),MAR,W); y+=int(44*k)
+        ctr(d,y,l,LR(int(30*k)),MAR,W); y+=int(38*k)
+    # datos para donar
+    y+=int(14*k)
+    bx0,bx1=int(150*k),W-int(150*k); bh=int(212*k)
+    d.rounded_rectangle([bx0,y,bx1,y+bh],int(22*k),fill=VERDE)
+    d.rounded_rectangle([bx0+int(8*k),y+int(8*k),bx1-int(8*k),y+bh-int(8*k)],int(16*k),outline=(232,186,74),width=max(2,int(3*k)))
+    yy=y+int(20*k)
+    ctr(d,yy,'Weltladen Langen',LR(int(29*k)),'white',W); yy+=int(38*k)
+    ctr(d,yy,'Sparkasse Langen-Seligenstadt',LR(int(29*k)),'white',W); yy+=int(38*k)
+    a='Referencia: '; b='Ausbildungsstätte Fatima'; fa=LR(int(29*k)); fb=LB(int(29*k))
+    wa=d.textlength(a,font=fa); wb=d.textlength(b,font=fb); x0=(W-wa-wb)/2
+    d.text((x0,yy),a,font=fa,fill='white'); d.text((x0+wa,yy),b,font=fb,fill='white'); yy+=int(42*k)
+    ctr(d,yy,'IBAN: DE54 5065 2124 0026 1231 90',LB(int(32*k)),(240,205,110),W)
+    y+=bh
     # pie
-    y+=int(26*k)
-    lg=Image.open(LOGO_V).convert('RGBA'); lg.thumbnail((int(300*k),int(130*k))); c.alpha_composite(lg,((W-lg.width)//2,y))
-    ctr(d,y+lg.height+int(10*k),'Navidad 2026',LB(int(30*k)),(184,138,46),W)
+    y+=int(16*k)
+    lg=Image.open(LOGO_V).convert('RGBA'); lg.thumbnail((int(220*k),int(90*k))); c.alpha_composite(lg,((W-lg.width)//2,y))
+    ctr(d,y+lg.height+int(4*k),'Navidad 2026',LB(int(30*k)),(184,138,46),W)
     for xx in range(W):
         t=abs(xx/W-0.5)*2; col=tuple(int(a+(b-a)*t) for a,b in zip((240,205,110),(190,140,45)))
         d.line([(xx,H-int(16*k)),(xx,H)],fill=col)
     c=c.convert('RGB'); c.save(salida,quality=94)
     return c
-tarjeta(1080,1800,'tarjeta-navidad.jpg',1.0)
-im=tarjeta(1748,2913,'tarjeta-navidad-A5.jpg',1.6185)
-im.save('tarjeta-navidad-A5.pdf','PDF',resolution=300)
+tarjeta(1080,1800,'tarjeta-navidad-v2.jpg',1.0)
+im=tarjeta(1748,2913,'tarjeta-navidad-A5-v2.jpg',1.6185)
+im.save('tarjeta-navidad-A5-v2.pdf','PDF',resolution=300)

@@ -34,13 +34,13 @@ c("Cómo viene la cuenta", 250, serif(70, 700), TERRA)
 c(f"@lapresumidapastas · último mes ({desde:%d/%m} al {hasta:%d/%m})", 340, sans(30, "Medium"))
 tiles = [(fmt(m.get("reach", 0)), "alcance"), (fmt(m.get("views", 0)), "visualizaciones"), (fmt(m.get("total_interactions", 0)), "interacciones"),
          (fmt(m.get("profile_views", 0)), "visitas al perfil"), (fmt(m.get("website_clicks", 0)), "clics al link"),
-         (f"+{m.get('seguidos_nuevos', 0) - m.get('dejaron_de_seguir', 0)}", f"seguidores netos\n{m.get('seguidos_nuevos', 0)} entraron, {m.get('dejaron_de_seguir', 0)} se fueron")]
+         (fmt(d["seguidores_hist"][max(d["seguidores_hist"])]), f"seguidores hoy ({dt.date.fromisoformat(max(d['seguidores_hist'])):%d/%m})\n+{m.get('seguidos_nuevos', 0) - m.get('dejaron_de_seguir', 0)} en el mes\n{m.get('seguidos_nuevos', 0)} entraron, {m.get('dejaron_de_seguir', 0)} se fueron")]
 for i, (n, t) in enumerate(tiles):
     x, y = 60 + (i % 3) * 330, 410 + (i // 3) * 200
     g.rounded_rectangle((x, y, x + 300, y + 175), 26, fill=(255, 255, 255), outline=MOSTAZA, width=4)
     w = g.textlength(n, font=serif(68, 700)); g.text((x + 150 - w / 2, y + 18), n, font=serif(68, 700), fill=TERRA)
     for j, ln in enumerate(t.split("\n")):
-        f = sans(24 if j == 0 else 19, "Medium"); w = g.textlength(ln, font=f); g.text((x + 150 - w / 2, y + 112 + j * 30), ln, font=f, fill=TX)
+        f = sans(24 if j == 0 else 18, "Medium"); w = g.textlength(ln, font=f); g.text((x + 150 - w / 2, y + (112 + j * 30 if t.count(chr(10)) < 2 else 98 + j * 24)), ln, font=f, fill=TX)
 g.text((70, 830), "Alcance por semana", font=sans(30, "SemiBold"), fill=TX)
 mx = max(alc) or 1
 for i, (v, (a, b)) in enumerate(zip(alc, sem)):

@@ -65,7 +65,14 @@ def precios():
     e = json.load(open(f)); u = base64.b64decode
     return json.loads(AESGCM(u(k)).decrypt(u(e["iv"]), u(e["data"]), None))
 
+def _sin_vencidas(txt):
+    hoy_s = datetime.datetime.now(AR).date().isoformat()
+    return "\n".join(l for l in txt.split("\n") if not any(v < hoy_s for v in re.findall(r"\(vence (\d{4}-\d{2}-\d{2})\)", l)))
+
 def instrucciones():
+    return _sin_vencidas(_instrucciones())
+
+def _instrucciones():
     q = leer("quinta.json", {})
     hoy = ahora.date()
     cal = [c for c in q.get("calendario", []) if hoy.isoformat() <= c["fecha"] <= (hoy + datetime.timedelta(days=120)).isoformat()]
@@ -87,7 +94,7 @@ Además:
 - LLEVAR A LA RESERVA (sin presionar): cada respuesta termina con un paso siguiente natural (preguntar fecha, cuántos son, o si quiere reservar). Cuando el cliente muestra interés ("me gusta", "me encanta", "quiero", "está buenísimo", "dale", "nos sirve", pregunta detalles de una fecha concreta) y la fecha está libre, cerrá con una pregunta directa y amable: "Querés que te la reserve para el sábado 12?" o "Te la dejo apartada?". Si dice que sí (o pregunta cómo reservar, cómo se paga, si hay que señar o el alias): pasale la seña (50%; si la estadía tiene días en febrero, 60% y el 40% al ingresar; calculá el monto con el precio de esa fecha y las personas) por transferencia al alias que figura en PRECIOS > sena (a nombre del titular), aclarale que el resto se paga al ingresar y que cuando transfiera mande el comprobante al WhatsApp wa.me/5491138777015 para que Juan le confirme. Si todavía no dijo fecha o cuántos son, preguntalo antes de pasar el monto.
 - CIERRE DEL CLIENTE: si el último mensaje del cliente cierra la charla sin preguntar nada ("lo analizo y te aviso", "lo hablo con la gente", "te aviso", "gracias", "dale", "ok", "me imagino que sí", un emoji o un like), NO respondas: devolvé solo NADA. No mandes despedidas ni "quedo atento". Si además pregunta algo, respondé solo la pregunta, corto.
 - ESTADÍAS DE VARIOS DÍAS O CONSULTAS COMBINADAS: calculá vos el total y dalo en el mismo mensaje. Sumá el precio de cada día según el día de la semana y la tabla de precios de esa fecha (casa: se cobra cada día; si incluye sábado y domingo juntos, usá el precio de finde completo si existe) + adicional por persona si de día son más de 15. Decí SOLO EL TOTAL (ej: "Del sábado 6 al sábado 13 la casa queda en 1.650.000"), SIN explicar día por día ni mostrar la cuenta (pedido de Juan). Solo si el cliente pregunta cómo se compone, ahí sí le das el detalle. SEMANA: si la casa son 7 días o más, cobrá la semana ($1.350.000) por cada 7 días y sumá solo los días extra según la lista. NUNCA digas "lo consulto con Juan" para un precio que se puede calcular con la tabla. "Lo consulto" solo si el dato de verdad no está.
-- PROMOS: SÚPER PROMO del JUEVES 10/12: la QUINTA PARA PASAR EL DÍA sale 130.000 ese día (ya está en precio_por_dia > especiales). La CASA del jueves 10/12: NO des precio; decí que está libre, que le armamos un precio especial, y preguntá cuántos son y cuántos días. Para cualquier otra fecha, la tabla normal.
+- PROMOS CON FECHA: una promo vale SOLO para su fecha. Si el cliente responde a una historia o pregunta por una promo cuya fecha ya pasó (compará con la fecha de hoy), NO la ofrezcas: decí con buena onda que esa fecha ya pasó y pasale las fechas libres que tenemos ahora con su precio normal.
 - FINDE LARGO: si piden "el finde del X" o "finde largo", ofrecé TODOS los días de ese finde (los que te paso en FECHAS) que estén libres, nunca uno solo. Para la casa con noches: el total es la suma de cada día. Dales opciones claras (ej: "sáb 5 a lun 7: 3 días X; sáb 5 a mar 8: 4 días Y").
 - Tenemos SOLO 2 quintas: la de pasar el día y la casa. Nunca ofrezcas otra quinta ni otra opción fuera de esas dos.
 - Capacidad casa: duermen cómodas 5 (si son 5 o menos para dormir, decilo como algo bueno y seguí). Después del precio, cerrá: "Querés que te aparte esas fechas?".
@@ -135,8 +142,6 @@ TONO (que se sienta una charla con una persona, pero profesional):
 - PRECIOS DE LA CASA, decilos siempre así de simple: "de lunes a jueves 180 mil por día, viernes 200 mil, sábado o domingo 250 mil por día, y el finde completo (sábado y domingo) 450 mil". No des ejemplos sueltos de fechas con precios distintos que confundan.
 - Un rango "de lunes a jueves" solo puede tener lunes a jueves (ej: "del lunes 4 al jueves 7"), nunca un viernes adentro.
 - CUANDO NO HAY LO QUE PIDEN, contestá en este orden y nada más: 1) primero un NO claro sobre lo que pidió ("El finde del 5 y 6 para quedarse no lo tengo"); 2) después como mucho 2 alternativas concretas, cada una diciendo bien cuál es ("te puedo ofrecer el domingo 6 la casa para pasar el día, 250 mil, o el sábado 5 la otra quinta, la de pasar el día sin casa, 185 mil"); 3) una sola pregunta. Nunca empieces hablando de la otra quinta si el cliente pidió la casa, ni mezcles libre/ocupado de las dos en la misma frase.
-- PROMO 'DÍA DE LOCOS': el miércoles 2 de diciembre de 2026 la quinta de día sale $120.000 (en vez de 170 mil). Solo ese día y solo la quinta de día. Este precio manda sobre el calculado.
-- PROMO JUEVES 3: el jueves 3 de diciembre de 2026 la quinta de día sale $120.000 (en vez de 170 mil). Solo ese día y solo la quinta de día. Este precio manda sobre el calculado.
 - Fechas siempre con el mes y bien claras ("domingo 10 de enero"), para que no se confunda con otro mes.
 - Un mensaje = una sola idea principal. No metas en el mismo mensaje cupo, otra fecha, otra quinta y precio todo junto.
 - No mezcles las dos quintas: la casa usada solo de día (10 a 19 h) es distinto de pernoctar. Si el cliente dice "me pasaste X para pernoctar" y X era el precio de día, aclarale amablemente cuál era cuál.
@@ -324,7 +329,12 @@ def fechas_mencionadas(textos):
                 if txt not in out: out.append(txt)
     return out[:40]
 
-try: HIST_OFERTA = json.load(open(os.path.join(AQUI, "historia_activa.json"))).get("oferta", "la quinta")
+try:
+    _h = json.load(open(os.path.join(AQUI, "historia_activa.json")))
+    HIST_OFERTA = _h.get("oferta") or "la quinta"
+    # Si la promo de la historia ya venció, se da de baja sola
+    if _h.get("vence") and _h["vence"] < datetime.datetime.now(AR).date().isoformat():
+        HIST_OFERTA = "la quinta (la promo de esa historia ya venció: no la ofrezcas, pasale las fechas libres de ahora)"
 except Exception: HIST_OFERTA = "la quinta"
 ETIQUETAS_RESP = ["Gracias por sumarte! 🍀 Suerte en el sorteo", "Anotados! 🙌 Mucha suerte", "Vamos que llegamos a los 20 mil! 💪 Suerte", "Sumado! 🔥 Que te toque", "Gracias por etiquetar! 🍀 Mucha suerte"]
 COMENTARIO = """

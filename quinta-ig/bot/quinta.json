@@ -563,6 +563,10 @@
   {
    "tema": "Dormitorios casa",
    "regla": "La casa tiene un solo dormitorio con 2 camas de dos plazas y 1 de una plaza. No hay 2 habitaciones separadas."
+  },
+  {
+   "tema": "Promos vencidas",
+   "regla": "Cada promo tiene fecha. Cuando pasa la fecha se da de baja sola: nunca ofrecer una promo vencida. Si alguien responde a una historia vieja, avisar que esa fecha ya pasó y ofrecer las fechas libres actuales."
   }
  ],
  "fotos": [

@@ -53,5 +53,17 @@ Link: el mismo wa.me. Mail: se puede pasar al botón de contacto.
 - Hashtags base: #MudanzasDelpa #Fletes #Mudanzas #FletesCABA #FletesGBA #MudanzasCaseros #Caseros #TresDeFebrero
 - Horario inicial: feed 19:30, historias 13:00. Se ajusta cuando haya métricas de la cuenta.
 
+## Material recibido (12/12/2026, por WhatsApp)
+44 fotos; quedaron 37 sin duplicados, achicadas a 2048 px, en `fotos/`:
+| Carpeta | Qué hay |
+|---|---|
+| `fotos/camion/` (7) | La camioneta con caja y lona verde, de frente, de costado y de atrás |
+| `fotos/cargas/` (27) | Trabajos reales: heladeras, lavarropas, sillas gamer, bicis, colchón y cajas de mudanza, bolsas, muebles, sillas embaladas, freezers de helado, bidones de agua, andamios, gomas |
+| `fotos/equipo/` (1) | Uno del equipo cargando, de espaldas |
+| `fotos/marca/` (2) | Los flyers que ya usaban (feed e historia) |
+
+Ojo: en varias se ve la patente (camion-01/02/04, cargas-18/19). En las piezas se tapa o se recorta.
+Todavía falta: logo en buena calidad, videos verticales y los datos a confirmar del plan.
+
 ## Plan de 2 semanas (14 al 27/12) — ver `plan/plan-2-semanas.md`
 ## Primeras 3 piezas para aprobar — `plan/borradores-1214.json`

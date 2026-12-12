@@ -10,8 +10,8 @@ Lo marcado con 📸 necesita material real del cliente.
 | Lun 14 | **Carrusel** "Checklist para mudarte sin estrés" (listo) | "¿Tenés que mudarte?" + WhatsApp (lista) |
 | Mar 15 | — | Encuesta: "¿Te mudás antes de fin de año? Sí / No" |
 | Mié 16 | **Reel** "¿Flete o mudanza?" (listo) | Recordatorio de servicios |
-| Jue 17 | — | 📸 El camión por dentro / caja mudancera |
-| Vie 18 | **Reel** 📸 "Así cargamos": carga de una mudanza real (sin caras de clientes) | Pregunta abierta: "¿Qué es lo que más te preocupa de mudarte?" |
+| Jue 17 | — | El camión por dentro (fotos/cargas: caja vacía con lona) |
+| Vie 18 | **Reel** "Así cargamos": secuencia de cargas reales (fotos/cargas) | Pregunta abierta: "¿Qué es lo que más te preocupa de mudarte?" |
 | Sáb 19 | — | Respuestas a la pregunta del viernes |
 | Dom 20 | — | "Pedí tu presupuesto para la semana que viene" |
 
@@ -19,18 +19,18 @@ Lo marcado con 📸 necesita material real del cliente.
 | Día | Feed 19:30 | Historia 13:00 |
 |---|---|---|
 | Lun 21 | **Carrusel** "Cómo embalar sin romper nada" (vajilla, cuadros, TV, colchón) | Repost del carrusel |
-| Mar 22 | — | 📸 Foto de un trabajo del día |
+| Mar 22 | — | Foto de un trabajo (fotos/cargas) |
 | Mié 23 | **Reel** "Fletes para lo que compraste" (heladera, lavarropas, muebles; ideal fiestas) | Encuesta: "¿Flete o mudanza?" |
 | Jue 24 | — | Saludo de Nochebuena con la marca |
 | Vie 25 | — | — |
-| Sáb 26 | **Carrusel** 📸 "Antes y después": casa llena → camión cargado → casa nueva | Recordatorio WhatsApp |
+| Sáb 26 | **Carrusel** "Lo que llevamos este año": heladeras, freezers, bicis, muebles, oficinas (fotos/cargas) | Recordatorio WhatsApp |
 | Dom 27 | — | Adelanto de enero: "¿Te mudás en enero? Reservá con tiempo" |
 
 ## Destacadas (historias fijas) a armar
 Servicios · Zonas · Cómo trabajamos · Presupuesto (WhatsApp)
 
 ## Material a pedirle a Daniel
-- 8 a 10 fotos y 3 o 4 videos cortos verticales: camión, carga, caja mudancera, trabajos terminados (sin caras de clientes ni patentes).
+- Ya llegaron 44 fotos (12/12). Faltan 3 o 4 videos cortos verticales de una carga.
 - Logo en buena calidad.
 - Confirmar: qué zonas exactas cubre, si trabaja fines de semana, si hace embalaje/desarme de muebles, y si quiere mostrar precios o "consultá por WhatsApp".
 - Si tiene reseñas o mensajes de clientes contentos que se puedan mostrar (con permiso).

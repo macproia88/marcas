@@ -111,7 +111,7 @@ im.save(os.path.join(IMG, "historia-presupuesto.jpg"), quality=92)
 
 # ---------- 2) Reel '¿Flete o mudanza?' (1080x1920, ~12 s) ----------
 tramos = [
-    ("¿FLETE", "O MUDANZA?", "Te ayudamos a elegir 👇", 2.4),
+    ("¿FLETE", "O MUDANZA?", "Te ayudamos a elegir ↓", 2.4),
     ("FLETE", None, "Un mueble, la heladera, el lavarropas o cargas sueltas.", 3.0),
     ("MUDANZA", None, "La casa, el depto o la oficina completa.", 3.0),
     ("SEA CUAL SEA", None, "Pedí tu presupuesto por WhatsApp: " + WA, 3.6),

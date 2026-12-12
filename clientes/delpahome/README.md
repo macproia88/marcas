@@ -34,7 +34,12 @@ Contacto: Daniel Pablo González.
 - La bio dice qué hace y dónde, pero no tiene llamado a la acción ni el número a la vista.
 - Lo bueno: la marca ya tiene identidad clara (naranja y negro, "Mudate tranquilo"), y el WhatsApp está en todas las piezas.
 
-## Bio propuesta (para aprobar)
+## Perfil
+Aplicado el 12/12/2026 (pedido de Juan): nombre **Fletes y Mudanzas Delpa** (antes vacío) y bio nueva (abajo, con el WhatsApp escrito
+porque el link no es clickeable). Antes la bio era: Fletes y Mudanzas Delpa / CABA y GBA / delpahome@hotmail.com / link wa.me como texto.
+Pendiente desde el celu: link wa.me en "Sitio web", categoría "Servicio de mudanzas" y mail en el botón de contacto.
+
+### Bio
 ```
 🚚 Fletes y mudanzas · CABA y GBA
 📍 Sede en Caseros

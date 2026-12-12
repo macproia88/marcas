@@ -62,6 +62,7 @@ jobs:
               d.pop("paging",None); return d
           print(json.dumps({"fecha":datetime.datetime.utcnow().isoformat()+"Z","permisos":clean(sys.argv[1]),"paginas":clean(sys.argv[2]),"yo":clean(sys.argv[3])},ensure_ascii=False,indent=1))
           PY
+          echo '=== ESTADO FACEBOOK ==='; cat quinta-ig/publicador/estado-facebook.json; echo '=== FIN ==='
           git add quinta-ig/publicador/estado-facebook.json || true
           python3 quinta-ig/publicador/publicar.py --probar > quinta-ig/publicador/prueba-videos.txt 2>&1 || true
           cat $OUT quinta-ig/publicador/prueba-videos.txt

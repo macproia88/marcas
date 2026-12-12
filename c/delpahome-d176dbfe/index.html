@@ -62,6 +62,7 @@ td.n, th.n { text-align: right }
 .th { display: flex; gap: 8px; overflow-x: auto; margin-top: 8px; padding-bottom: 4px }
 .th a { flex: 0 0 auto } .th img, .th video { height: 170px; width: auto; border-radius: 6px; border: 1px solid var(--line); display: block }
 .pl .d { font-weight: 600; font-size: 14px } .pl .h { color: var(--muted); font-size: 13px }
+.chip.ok { background: var(--ok); color: #fff }
 .chip { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; margin-right: 6px; background: var(--line); color: var(--fg) }
 .chip.REEL { background: var(--nar); color: #fff } .chip.STORY { background: var(--agua); color: #fff }
 .pl .x { font-size: 14px; margin-top: 2px }
@@ -162,7 +163,7 @@ footer { border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; 
 
   <section class="card" aria-labelledby="plan-h">
     <h2 id="plan-h">Todo lo que se va a publicar</h2>
-    <p class="sub">Lo aprobado se publica solo, en el día y horario indicados. Lo que dice "Esperando aprobación" no sale hasta que lo aprueben.</p>
+    <p class="sub">Lo aprobado se publica solo, en el día y horario indicados. Se actualiza al instante: "Publicado" = ya está en Instagram.</p>
     <div class="plan" id="plan"><p class="empty">Sin publicaciones programadas.</p></div>
   </section>
 
@@ -171,15 +172,15 @@ footer { border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; 
     <span>Cuenta: <a href="https://www.instagram.com/delpahome_/" target="_blank" rel="noopener" style="color:var(--agua)">@delpahome_</a></span>
     <span>WhatsApp <a href="https://wa.me/5491138777015" target="_blank" rel="noopener" style="color:var(--agua)">011 3877-7015</a> · Instagram <a href="https://www.instagram.com/quintaelflorido/" target="_blank" rel="noopener" style="color:var(--agua)">@quintaelflorido</a></span>
     <span id="upd2">Actualizado: —</span>
-    <span>Página armada el 12/12/2026 18:45</span>
+    <span>Página actualizada el 12/12/2026 19:00</span>
   </footer>
 </div>
 
 <script>
 // Configuración del cliente: cambiar estas rutas para cada cliente nuevo
 const CFG = {
-  metricas: "../../clientes/delpahome/metricas/datos.json",
-  cola: "../../clientes/delpahome/cola.json",
+  metricas: "https://raw.githubusercontent.com/macproia88/marcas/main/clientes/delpahome/metricas/datos.json",
+  cola: "https://raw.githubusercontent.com/macproia88/marcas/main/clientes/delpahome/cola.json",
   media: "../../",
 };
 const $ = (id) => document.getElementById(id);
@@ -296,11 +297,11 @@ fetch(CFG.metricas + nocache).then((r) => r.json()).then((d) => {
 }).catch(() => { $("story").textContent = "No se pudieron cargar los números. Probá recargar la página."; });
 
 // Plan de la semana
-fetch(CFG.cola + nocache).then((r) => r.json()).then((c) => {
+Promise.all([fetch(CFG.cola + nocache).then((r) => r.json()), fetch("https://raw.githubusercontent.com/macproia88/marcas/main/clientes/delpahome/cola.hechos.json" + nocache).then((r) => r.json()).catch(() => ({}))]).then(([c, hechos]) => {
   const pad = (x) => String(x).padStart(2, "0");
   const fmt = (dt) => `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
   const desde = fmt(hoyAR), hasta = fmt(new Date(hoyAR.getTime() + 21 * 864e5));
-  const items = c.filter((i) => (i.estado === "pendiente" || (i.estado === "borrador" && !i.solo_si_ganan)) && i.fecha >= desde && i.fecha <= hasta).sort((p, q) => p.fecha < q.fecha ? -1 : 1);
+  const items = c.filter((i) => (i.estado === "pendiente" || (i.estado === "borrador" && !i.solo_si_ganan)) && (i.fecha >= desde.slice(0, 10) || hechos[i.id]) && i.fecha <= hasta).sort((p, q) => p.fecha < q.fecha ? -1 : 1);
   if (!items.length) return;
   const DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
   const TIPO = { POST: "Posteo", REEL: "Reel", STORY: "Historia", CARRUSEL: "Carrusel" };
@@ -309,11 +310,11 @@ fetch(CFG.cola + nocache).then((r) => r.json()).then((c) => {
     const r = el("div", "pl"), izq = el("div"), der = el("div");
     izq.append(el("div", "d", `${DIAS[f.getDay()]} ${f.getDate()}/${f.getMonth() + 1}`), el("div", "h", i.fecha.slice(11) + " h"));
     const txt = (i.texto || "").split("\n").find((l) => l.trim()) || "Historia";
-    const x = el("div", "x"); x.append(el("span", "chip " + i.tipo, TIPO[i.tipo] || i.tipo)); if (i.estado === "borrador") x.append(el("span", "chip", "Esperando aprobación")); x.append(txt.replace(/#\S+/g, "").trim());
+    const x = el("div", "x"); x.append(el("span", "chip " + i.tipo, TIPO[i.tipo] || i.tipo)); if (hechos[i.id]) x.append(el("span", "chip ok", "Publicado")); else if (i.estado === "borrador") x.append(el("span", "chip", "Esperando aprobación")); else x.append(el("span", "chip", "Aprobado")); x.append(txt.replace(/#\S+/g, "").trim());
     der.append(x);
     const th = el("div", "th");
     (i.media || []).forEach((m) => {
-      const u = "../../" + m + nocache, a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener";
+      const u = "https://raw.githubusercontent.com/macproia88/marcas/main/" + m, a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener";
       let v;
       if (/\.mp4$/i.test(m)) { v = document.createElement("video"); v.src = u; v.muted = true; v.preload = "metadata"; v.playsInline = true; }
       else { v = document.createElement("img"); v.src = u; v.loading = "lazy"; v.alt = TIPO[i.tipo] || i.tipo; }

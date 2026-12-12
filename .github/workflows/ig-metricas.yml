@@ -49,6 +49,18 @@ jobs:
           pip install -q cryptography
           mkdir -p clientes/carpintero/metricas
           python3 quinta-ig/metricas/metricas.py | tee clientes/carpintero/metricas/ultima-corrida.txt || true
+      - name: Juntar metricas de Delpa Home
+        env:
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+          METRICAS_USUARIO: delpahome_
+          METRICAS_IG: "17841474157981846"
+          METRICAS_OUT: clientes/delpahome/metricas/datos.json
+          METRICAS_DIAS_PUBS: "2000"
+          METRICAS_MAX_PUBS: "100"
+        run: |
+          pip install -q cryptography
+          mkdir -p clientes/delpahome/metricas
+          python3 quinta-ig/metricas/metricas.py | tee clientes/delpahome/metricas/ultima-corrida.txt || true
       - name: Juntar metricas de La Presumida
         env:
           IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
@@ -59,7 +71,7 @@ jobs:
           METRICAS_MAX_PUBS: "100"
         run: |
           pip install -q cryptography
-          mkdir -p clientes/lapresumida/metricas
+          mkdir -p clientes/lapresumida/metricas clientes/delpahome/metricas
           python3 quinta-ig/metricas/metricas.py | tee clientes/lapresumida/metricas/ultima-corrida.txt || true
       - name: Guardar
         run: |

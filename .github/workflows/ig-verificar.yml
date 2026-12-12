@@ -49,6 +49,20 @@ jobs:
             "catriel":{"largo":int(a[4]),"largo_limpio":int(a[5]),"empieza":a[6],"instagram_api":clean(a[1]),"facebook_api":clean(a[2])},
             "florido":{"largo":int(a[7]),"empieza":a[8],"facebook_api":clean(a[3])}},ensure_ascii=False,indent=1))
           PY
+          TK=$(printf '%s' "$IG_TOKEN" | tr -d ' \r\n"')
+          P1=$(curl -s "https://graph.facebook.com/v23.0/me/permissions?access_token=$TK")
+          P2=$(curl -s "https://graph.facebook.com/v23.0/me/accounts?fields=id,name,tasks,instagram_business_account%7Busername%7D&access_token=$TK")
+          P3=$(curl -s "https://graph.facebook.com/v23.0/me?fields=id,name&access_token=$TK")
+          python3 - "$P1" "$P2" "$P3" > quinta-ig/publicador/estado-facebook.json <<'PY'
+          import json,sys,datetime
+          def clean(s):
+              try: d=json.loads(s)
+              except Exception: return {"raw":"no-json"}
+              if "error" in d: return {"error":d["error"].get("message","")[:200],"code":d["error"].get("code")}
+              d.pop("paging",None); return d
+          print(json.dumps({"fecha":datetime.datetime.utcnow().isoformat()+"Z","permisos":clean(sys.argv[1]),"paginas":clean(sys.argv[2]),"yo":clean(sys.argv[3])},ensure_ascii=False,indent=1))
+          PY
+          git add quinta-ig/publicador/estado-facebook.json || true
           python3 quinta-ig/publicador/publicar.py --probar > quinta-ig/publicador/prueba-videos.txt 2>&1 || true
           cat $OUT quinta-ig/publicador/prueba-videos.txt
           git config user.name "github-actions"

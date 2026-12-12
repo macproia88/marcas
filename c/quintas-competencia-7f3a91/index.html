@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quintas de la competencia</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f8);--card:light-dark(#fff,#0c3242);--hot:#ff2e7e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;padding:20px}
+form{background:var(--card);border-radius:18px;padding:28px 24px;max-width:380px;width:100%;display:grid;gap:14px}
+h1{margin:0;font-size:26px;line-height:1.1}
+p{margin:0;opacity:.8;font-size:15px}
+input{font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid #9bbecb;background:transparent;color:inherit;letter-spacing:4px;text-align:center}
+button{min-height:48px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;cursor:pointer}
+input:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.err{color:var(--hot);font-weight:600;min-height:1.5em}
+.upd{font-size:13px;opacity:.65}
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>Quintas de la competencia</h1>
+  <p>Precios, fotos y capacidad de 52 quintas de Instagram y Facebook. Ingresá la clave para verla.</p>
+  <input id="c" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Clave" aria-label="Clave" required>
+  <button type="submit" id="b">Entrar</button>
+  <div class="err" id="e" role="alert"></div>
+  <div class="upd">Actualizado: sábado 12/12/2026, 15:40 h</div>
+</form>
+<script>
+{
+const f=document.getElementById('f'),c=document.getElementById('c'),e=document.getElementById('e'),b=document.getElementById('b');
+const b64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+let datos=null;
+f.addEventListener('submit',async ev=>{
+  ev.preventDefault();e.textContent='';b.disabled=true;b.textContent='Abriendo…';
+  try{
+    if(!datos) datos=await fetch('datos.enc.json',{cache:'no-store'}).then(r=>r.json());
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(c.value.trim()),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(datos.salt),iterations:datos.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(datos.iv)},key,b64(datos.data)));
+    document.open();document.write(html);document.close();
+  }catch(err){
+    e.textContent='Clave incorrecta. Probá de nuevo.';b.disabled=false;b.textContent='Entrar';c.select();
+  }
+});
+}
+</script>
+</body>
+</html>

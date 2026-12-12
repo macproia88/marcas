@@ -29,19 +29,25 @@ jobs:
           set +e
           git config user.name "github-actions"; git config user.email "actions@github.com"
           FIN=$(( $(date +%s) + 345*60 ))
+          ULTIMO_PUSH=0
+          subir() { git reset -q --hard HEAD; for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 5; done; ULTIMO_PUSH=$(date +%s); }
           while [ $(date +%s) -lt $FIN ]; do
             git reset -q --hard HEAD 2>/dev/null; git pull --rebase -X theirs -q || { git rebase --abort; git pull --rebase -X theirs -q; }
             if [ -f quinta-ig/bot/rapido.pausa ]; then sleep 60; continue; fi
             timeout 60 python3 quinta-ig/bot/sync_reservas.py 2>/dev/null; git add -A quinta-ig/bot/reservas.enc.json quinta-ig/bot/reservas.nuevas.enc.json quinta-ig/bot/reservas.codigo.enc.json quinta-ig/bot/reservas.codigo.huella 2>/dev/null
             timeout 300 python3 quinta-ig/bot/rapido.py > /tmp/salida.txt 2>&1; echo "rc=$? $(date -u +%H:%M)" >> /tmp/salida.txt; tail -c 500 /tmp/salida.txt | grep -v -i token > quinta-ig/bot/rapido.salida.txt
             for f in quinta-ig/bot/rapido.log.json quinta-ig/bot/quinta.json quinta-ig/bot/senas.enc.json quinta-ig/bot/tibios.enc.json quinta-ig/bot/rapido.salida.txt; do [ -f "$f" ] && git add "$f"; done
-            # Solo guardar si cambió algo real (no solo la hora de revisión): cada push cancela el despliegue de la web
-            if git diff --cached -U0 | grep -E '^[-+][^-+]' | grep -vqE '"(revisado|actualizado)"|^[-+] *rc='; then
+            # Solo guardar si cambió algo real (no la hora de revisión ni los contadores de 'nada que responder'): cada push cancela el despliegue de la web
+            if git diff --cached -U0 | grep -E '^[-+][^-+]' | grep -vqE '"(revisado|actualizado|ya_procesada|ya_respondida|vieja|nada|stop|tipos|largo)"|^[-+] *rc=|^[-+]enviados 0 nada|^[-+] *"(thinking|text)",?$'; then
               git commit -qm "Rápido: DMs [skip ci]"
-              git reset -q --hard HEAD; for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 5; done
+              # Reservas y señas se suben al toque; lo demás (mensajes) se junta y se sube cada 15 min para no cancelar la web.
+              # El estado queda en commits locales, así que no se pierde entre vueltas.
+              if git show --name-only --format= HEAD | grep -qE 'reservas|senas' || [ $(( $(date +%s) - ULTIMO_PUSH )) -ge 900 ]; then subir; fi
             fi
             sleep 60
           done
+          # Al terminar el turno, subir lo que haya quedado
+          git log origin/main..HEAD --oneline | grep -q . && subir
       - name: Relanzarse
         if: always()
         env:

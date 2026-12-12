@@ -3,8 +3,7 @@
 Cliente de manejo de Instagram desde el 12/12/2026. **Fletes y Mudanzas Delpa**, sede en Caseros, trabaja en CABA y GBA.
 Contacto: Daniel Pablo González.
 
-- Conexión al robot publicador: **pendiente** (falta el código cifrado de conexión; se corre `ig-conectar.yml` con `accion=conectar`, `cliente=delpahome`).
-  Cuando quede, va a estar en `quinta-ig/publicador/cuentas.json` (usuario `delpahome_`) con la llave en `quinta-ig/publicador/llaves/delpahome_.enc`.
+- Cuenta conectada al robot publicador el 12/12/2026 (`quinta-ig/publicador/cuentas.json`, usuario `delpahome_`, activa, llave cifrada en `quinta-ig/publicador/llaves/delpahome_.enc`, cola `clientes/delpahome/cola.json`).
 
 ## Datos del cliente (tomados de su propio perfil y posteos)
 - WhatsApp: **11 3156-7291** (link en la bio: wa.me/message/SLVKCJDRVDRSE1)

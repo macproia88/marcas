@@ -106,7 +106,7 @@
    "errores": 0
   },
   "2026-12-12": {
-   "enviados": 21,
+   "enviados": 22,
    "nada": 1,
    "errores": 5
   }
@@ -1145,17 +1145,16 @@
   "4db904f30265": "f51cb6c97127555b",
   "a2b26d14205d": "6c94e53725775df2",
   "399a92b34966": "d3e6104c8e28b0bb",
-  "cd981d8464f3": "192e055abb490c30"
+  "cd981d8464f3": "d80232a815952378"
  },
- "actualizado": "2026-12-12 12:29",
+ "actualizado": "2026-12-12 12:36",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
   "ya_respondida": 19,
   "ya_procesada": 7,
   "vieja": 23
  },
- "revisado": "2026-12-12 12:34",
+ "revisado": "2026-12-12 12:36",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1854,20 +1853,20 @@
    }
   },
   "2026-12-12": {
-   "in": 15848,
-   "out": 34342,
-   "llamadas": 33,
-   "cache_w": 212721,
+   "in": 16099,
+   "out": 35438,
+   "llamadas": 34,
+   "cache_w": 227935,
    "cache_r": 288961,
-   "usd": 0.0482,
+   "usd": 0.0507,
    "por_tipo": {
     "recordatorio": {
      "llamadas": 3,
      "usd": 0.0064
     },
     "dm": {
-     "llamadas": 27,
-     "usd": 0.0365
+     "llamadas": 28,
+     "usd": 0.039
     },
     "retomada": {
      "llamadas": 1,
@@ -1881,7 +1880,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 1.874
+  "2026-12": 1.876
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"

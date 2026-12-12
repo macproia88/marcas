@@ -161,7 +161,7 @@ footer { border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; 
   </section>
 
   <section class="card" aria-labelledby="plan-h">
-    <h2 id="plan-h">Lo que se publica esta semana</h2>
+    <h2 id="plan-h">Todo lo que se va a publicar</h2>
     <p class="sub">Lo aprobado se publica solo, en el día y horario indicados. Lo que dice "Esperando aprobación" no sale hasta que lo aprueben.</p>
     <div class="plan" id="plan"><p class="empty">Sin publicaciones programadas.</p></div>
   </section>
@@ -299,7 +299,7 @@ fetch(CFG.metricas + nocache).then((r) => r.json()).then((d) => {
 fetch(CFG.cola + nocache).then((r) => r.json()).then((c) => {
   const pad = (x) => String(x).padStart(2, "0");
   const fmt = (dt) => `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
-  const desde = fmt(hoyAR), hasta = fmt(new Date(hoyAR.getTime() + 7 * 864e5));
+  const desde = fmt(hoyAR), hasta = fmt(new Date(hoyAR.getTime() + 21 * 864e5));
   const items = c.filter((i) => (i.estado === "pendiente" || (i.estado === "borrador" && !i.solo_si_ganan)) && i.fecha >= desde && i.fecha <= hasta).sort((p, q) => p.fecha < q.fecha ? -1 : 1);
   if (!items.length) return;
   const DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];

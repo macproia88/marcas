@@ -160,6 +160,17 @@ def main():
         "semana_anterior": botones(hoy_d - datetime.timedelta(days=13), hoy_d - datetime.timedelta(days=7)),
     }
 
+    # Quiénes vieron / interactuaron esta semana (no solo seguidores), por ciudad, edad y género
+    for clave, metrica in (("alcanzados", "reached_audience_demographics"), ("interactuaron", "engaged_audience_demographics")):
+        res = {}
+        for b in ("city", "age", "gender"):
+            r = intentar(f"{clave} {b}", lambda: get(f"{IG}/insights", metric=metrica, period="lifetime",
+                         metric_type="total_value", breakdown=b, timeframe="this_week"))
+            if r:
+                t = total(r).get(metrica)
+                if isinstance(t, dict): res[b] = t["desglose"]
+        if res: datos[clave] = {"semana": hoy_txt, **res}
+
     # Audiencia (una vez por día alcanza)
     if datos.get("audiencia_fecha") != hoy_txt or not any(datos.get("horas_conectados") or []):
         aud = {}

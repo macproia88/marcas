@@ -15,7 +15,7 @@ from semana import B, MU
 SALIDA = os.path.join(B, "videos", "tutorial-club-v1.mp4")
 
 
-def pantalla(L, ruta, recorte, marcas, y0=620, alto_max=860):
+def pantalla(L, ruta, recorte, marcas, y0=640, alto_max=760):
     """Pega una captura recortada como 'pantalla' y devuelve las cajas a resaltar en coordenadas del video."""
     im = Image.open(os.path.join(B, ruta)).convert("RGB").crop(recorte)
     w = W - 160; k = w / im.width
@@ -31,18 +31,18 @@ def pantalla(L, ruta, recorte, marcas, y0=620, alto_max=860):
 
 def escena_paso(n, etiqueta, ruta, recorte, marcas, l1, l2, seg=3.6):
     L, d = fondo_club(); logo_club(L, W // 2, 250, 260)
-    d.rounded_rectangle((W // 2 - 150, 410, W // 2 + 150, 480), 35, fill=BORDO)
-    d.text((W // 2, 445), f"PASO {n}", font=sans(38, "Bold"), fill=CREMA, anchor="mm")
-    centrado(d, 510, etiqueta, sans(38, "SemiBold"), MU)
+    d.rounded_rectangle((W // 2 - 190, 400, W // 2 + 190, 495), 48, fill=BORDO)
+    d.text((W // 2, 447), f"PASO {n}", font=sans(58, "Bold"), fill=CREMA, anchor="mm")
+    centrado(d, 515, etiqueta, sans(54, "SemiBold"), MU)
     cajas, fondo_y = pantalla(L, ruta, recorte, marcas)
-    ty = max(fondo_y + 60, 1450)
+    ty = max(fondo_y + 70, 1440)
     def txt(im, t):
         dd = ImageDraw.Draw(im)
         if t > 0.5:
             g = 7 + int(3 * ((t * 3) % 1 > 0.5))
             for c in cajas: dd.rounded_rectangle((c[0] - 12, c[1] - 10, c[2] + 12, c[3] + 10), 18, outline=BORDO, width=g)
-        f = tipeo(dd, W // 2, ty, l1, serif(84 if len(l1) < 22 else 70, 650), BORDO, t, 0.3)
-        tipeo(dd, W // 2, ty + 95, l2, serif(84, 650), BORDO, t, f + 0.05)
+        f = tipeo(dd, W // 2, ty, l1, serif(min(116, int(1900 / max(1, len(l1)))), 650), BORDO, t, 0.3)
+        tipeo(dd, W // 2, ty + 135, l2, serif(min(116, int(1900 / max(1, len(l2)))), 650), BORDO, t, f + 0.05)
         return im
     return L, txt, seg
 
@@ -52,8 +52,8 @@ def e_inicio():
     foto_redondeada(L, "fotos/redes/cintas-medianas.jpg", (140, 1270, W - 140, 1680))
     def txt(im, t):
         dd = ImageDraw.Draw(im)
-        f = tipeo(dd, W // 2, 880, "Sumate al Club", serif(110, 650), BORDO, t, 0.2)
-        return aparece(im, lambda c, x: centrado(x, 1030, "paso a paso, desde el celu", sans(48, "Medium"), TX), t, f)
+        f = tipeo(dd, W // 2, 880, "Sumate al Club", serif(130, 650), BORDO, t, 0.2)
+        return aparece(im, lambda c, x: centrado(x, 1030, "paso a paso, desde el celu", sans(64, "Medium"), TX), t, f)
     return L, txt, 2.8
 
 
@@ -63,20 +63,20 @@ def e_final():
     logo_club(L, W // 2, 420, 330)
     def txt(im, t):
         dd = ImageDraw.Draw(im)
-        dd.rounded_rectangle((W // 2 - 150, 640, W // 2 + 150, 710), 35, fill=CREMA)
-        dd.text((W // 2, 675), "PASO 6", font=sans(38, "Bold"), fill=BORDO, anchor="mm")
-        f = tipeo(dd, W // 2, 790, "En el local,", serif(100, 650), CREMA, t, 0.3)
-        f = tipeo(dd, W // 2, 900, "decí tu DNI", serif(100, 650), CREMA, t, f + 0.05)
-        f = tipeo(dd, W // 2, 1110, "¡y a disfrutar!", serif(120, 650, it=True), (240, 205, 130), t, f + 0.3)
-        return aparece(im, lambda c, x: (centrado(x, 1330, "Florida · Beccar", sans(48, "SemiBold"), CREMA),
-                                         centrado(x, 1400, "Rica, fresca y casera", sans(40, "Regular"), CREMA)), t, f + 0.2)
+        dd.rounded_rectangle((W // 2 - 190, 620, W // 2 + 190, 715), 48, fill=CREMA)
+        dd.text((W // 2, 667), "PASO 6", font=sans(58, "Bold"), fill=BORDO, anchor="mm")
+        f = tipeo(dd, W // 2, 790, "En el local,", serif(120, 650), CREMA, t, 0.3)
+        f = tipeo(dd, W // 2, 920, "decí tu DNI", serif(120, 650), CREMA, t, f + 0.05)
+        f = tipeo(dd, W // 2, 1130, "¡y a disfrutar!", serif(136, 650, it=True), (240, 205, 130), t, f + 0.3)
+        return aparece(im, lambda c, x: (centrado(x, 1370, "Florida · Beccar", sans(62, "SemiBold"), CREMA),
+                                         centrado(x, 1460, "Rica, fresca y casera", sans(52, "Regular"), CREMA)), t, f + 0.2)
     return L, txt, 4.2
 
 
 ESCENAS = [
     e_inicio,
     lambda: escena_paso(1, "Desde Instagram", "fotos/club/perfil-ig.png", (0, 40, 1446, 470), [(370, 408, 985, 452)],
-                        "Entrá a @lapresumidapastas", "y tocá el link"),
+                        "Entrá al perfil", "y tocá el link"),
     lambda: escena_paso(2, "Elegí el enlace", "fotos/club/ig-enlaces.png", (0, 0, 1161, 401), [(20, 125, 1130, 240)],
                         "Tocá", "\"La Presumida Club\""),
     lambda: escena_paso(3, "En la página del club", "fotos/club/alax-login.jpg", (420, 100, 1095, 620), [(690, 553, 822, 603)],
@@ -115,6 +115,7 @@ def render():
 
 if __name__ == "__main__":
     if "--corto" in sys.argv: ESC = 0.57; SALIDA = SALIDA.replace("tutorial-club-v1", "tutorial-club-corto")
+    if "--grande" in sys.argv: SALIDA = SALIDA.replace("tutorial-club-v1", "tutorial-club-v2").replace("tutorial-club-corto", "tutorial-club-corto-v2")
     if "--cuadros" in sys.argv:
         for k, fn in enumerate(ESCENAS):
             L, txt, s = fn(); txt(L.convert("RGB"), s - 0.1).save(f"/tmp/cx/tut-{k}.jpg", quality=80)

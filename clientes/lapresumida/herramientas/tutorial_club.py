@@ -75,7 +75,7 @@ def e_final():
 
 ESCENAS = [
     e_inicio,
-    lambda: escena_paso(1, "Desde Instagram", "fotos/club/perfil-ig.png", (0, 40, 1446, 470), [(370, 408, 985, 452)],
+    lambda: escena_paso(1, "Desde Instagram", "fotos/club/perfil-ig.png", (360, 30, 1040, 470), [(370, 408, 985, 452)],
                         "Entrá al perfil", "y tocá el link"),
     lambda: escena_paso(2, "Elegí el enlace", "fotos/club/ig-enlaces.png", (0, 0, 1161, 401), [(20, 125, 1130, 240)],
                         "Tocá", "\"La Presumida Club\""),

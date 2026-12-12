@@ -1180,9 +1180,10 @@
  "motivos": {
   "ya_procesada": 11,
   "ya_respondida": 36,
-  "vieja": 2
+  "vieja": 2,
+  "comentario": 1
  },
- "revisado": "2026-12-12 20:15",
+ "revisado": "2026-12-12 20:18",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1523,7 +1524,8 @@
   "18123292999779209": "2026-12-12",
   "17898205437615824": "2026-12-12",
   "17867963595695433": "2026-12-12",
-  "18001610387835201": "2026-12-12"
+  "18001610387835201": "2026-12-12",
+  "18121249690821068": "2026-12-12"
  },
  "crash": "12/12 01:33 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -1890,12 +1892,12 @@
    }
   },
   "2026-12-12": {
-   "in": 53989,
-   "out": 106107,
-   "llamadas": 117,
+   "in": 54578,
+   "out": 106478,
+   "llamadas": 118,
    "cache_w": 807206,
-   "cache_r": 974622,
-   "usd": 0.1691,
+   "cache_r": 989889,
+   "usd": 0.1695,
    "por_tipo": {
     "recordatorio": {
      "llamadas": 8,
@@ -1910,8 +1912,8 @@
      "usd": 0.0008
     },
     "comentario": {
-     "llamadas": 6,
-     "usd": 0.0144
+     "llamadas": 7,
+     "usd": 0.0148
     }
    }
   }

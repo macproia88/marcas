@@ -71,12 +71,12 @@ jobs:
           METRICAS_MAX_PUBS: "100"
         run: |
           pip install -q cryptography
-          mkdir -p clientes/lapresumida/metricas clientes/delpahome/metricas
+          mkdir -p clientes/lapresumida/metricas
           python3 quinta-ig/metricas/metricas.py | tee clientes/lapresumida/metricas/ultima-corrida.txt || true
       - name: Guardar
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add quinta-ig/metricas/datos.json quinta-ig/metricas/ultima-corrida.txt clientes/ca7rielypaco/metricas clientes/tallerfatima/metricas clientes/carpintero/metricas clientes/lapresumida/metricas
+          git add quinta-ig/metricas/datos.json quinta-ig/metricas/ultima-corrida.txt clientes/ca7rielypaco/metricas clientes/tallerfatima/metricas clientes/carpintero/metricas clientes/delpahome/metricas clientes/lapresumida/metricas
           git commit -m "Metricas IG" || exit 0
           git pull --rebase -q && git push -q

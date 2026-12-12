@@ -5,6 +5,8 @@ Contacto: Daniel Pablo González.
 
 - Cuenta conectada al robot publicador el 12/12/2026 (`quinta-ig/publicador/cuentas.json`, usuario `delpahome_`, activa, llave cifrada en `quinta-ig/publicador/llaves/delpahome_.enc`, cola `clientes/delpahome/cola.json`).
 
+## Ficha completa del cliente (datos, servicios, precios, pendientes): `info/README.md`
+
 ## Datos del cliente (tomados de su propio perfil y posteos)
 - WhatsApp: **11 3156-7291** (link en la bio: wa.me/message/SLVKCJDRVDRSE1)
 - Mail: delpahome@hotmail.com · Facebook: Delpa Home
@@ -16,6 +18,7 @@ Contacto: Daniel Pablo González.
 ## Carpetas
 | Carpeta | Qué hay |
 |---|---|
+| `info/` | Ficha del cliente: datos, servicios, precios (`precios.json`) y lo que falta confirmar |
 | `fotos/` | Fotos y videos originales que mande el cliente |
 | `img/` | Piezas terminadas (carruseles 1080x1350, historias 1080x1920) |
 | `videos/` | Reels terminados (1080x1920, H.264) |
@@ -51,6 +54,7 @@ Link: el mismo wa.me. Mail: se puede pasar al botón de contacto.
 ## Reglas de publicación
 - **Nada se publica sin el ok de Juan.** Todo entra a la cola como `"estado": "borrador"`; al aprobar pasa a `"pendiente"` con
   `"aprobado": "AAAA-MM-DD HH:MM (Juan)"`.
+- Precios: solo los de `info/precios.json`; no publicarlos hasta que Daniel confirme si se pueden mostrar.
 - No inventar precios, promociones, tiempos, cantidad de camiones ni datos que el cliente no haya pasado.
 - Sin fotos de stock con personas. Usar fotos/videos reales del cliente; mientras no haya, piezas gráficas con la marca.
 - Siempre el WhatsApp 11 3156-7291 y "CABA y GBA". Textos cortos, cada posteo con un texto distinto.

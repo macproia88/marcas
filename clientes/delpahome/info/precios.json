@@ -1,0 +1,11 @@
+{
+ "actualizado": "2026-12-12",
+ "fuente": "Cliente (Daniel), por Juan",
+ "moneda": "ARS",
+ "camioneta": {"precio_hora": 40000, "minimo_horas": 3, "radio_km": 10},
+ "peon": {"precio_hora": 20000, "minimo_horas": 3},
+ "modalidades": ["solo camioneta (carga y descarga el cliente)", "camioneta + 1 peón (más ayuda del cliente)", "camioneta + 2 peones"],
+ "incluye": ["planta baja", "ascensor"],
+ "aparte": {"escalera": null},
+ "publicable": null
+}

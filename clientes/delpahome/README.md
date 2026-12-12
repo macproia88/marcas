@@ -70,8 +70,11 @@ Link: el mismo wa.me. Mail: se puede pasar al botón de contacto.
 | `fotos/equipo/` (1) | Uno del equipo cargando, de espaldas |
 | `fotos/marca/` (2) | Los flyers que ya usaban (feed e historia) |
 
-Ojo: en varias se ve la patente (camion-01/02/04, cargas-18/19). En las piezas se tapa o se recorta.
+Ojo: en varias se ve la patente (camion-01 a 06, cargas-06, cargas-16, cargas-17). En las piezas no se usan o se recortan.
 Todavía falta: logo en buena calidad, videos verticales y los datos a confirmar del plan.
 
 ## Plan de 2 semanas (14 al 27/12) — ver `plan/plan-2-semanas.md`
-## Primeras 3 piezas para aprobar — `plan/borradores-1214.json`
+## Piezas para aprobar (todas en `cola.json` como borrador)
+- 14/12: historia presupuesto + carrusel checklist · 16/12: reel ¿Flete o mudanza? (`herramientas/arranque_1214.py`)
+- 17/12 historia caja cubierta · 18/12 reel Así cargamos · 19/12 y 22/12 historias · 26/12 carrusel Lo que llevamos (`herramientas/fotos_1218.py`, fotos reales)
+- Informe web para el cliente: https://macproia88.github.io/marcas/c/delpahome-d176dbfe/

@@ -55,8 +55,8 @@ SERIE = {
           ("fiesta", "fiestas/arrollado-atun", "Arrollado de atún", 1.7),
           ("fiesta", "fiestas/lengua", "Lengua a la vinagreta", 1.7),
           ("fiesta", "sesion/LaPresumida_Producto_008", "Lasaña para el 25", 1.7),
-          ("fiesta_txt", ["24 y 31", "cerramos", "a las 15:30"], "Florida · Beccar", 2.6),
-          ("fiesta_txt", ["Encargá", "con tiempo"], "En el local o por WhatsApp", 2.4)],
+          ("fiesta_txt", ["Encargá", "con tiempo"], "En el local o por WhatsApp", 2.2),
+          ("fiesta_txt", ["24 y 31", "cerramos", "a las 15:30"], "Florida · Beccar", 3.2)],
  "horario": [("fiesta_big", ["Hacé tu pedido", "con", "anticipación"], "Fiestas en La Presumida", 3.2),
              ("fiesta", "fiestas/matambre", "24 y 31 de diciembre", 1.8),
              ("fiesta_txt", ["24 y 31", "cerramos", "a las 15:30"], "Florida · Beccar", 3.0),
@@ -212,6 +212,7 @@ def cuadros(clave):
                 for k, (t, y, s, it) in enumerate(textos):
                     if k == 0 or i > 0.35 * FPS: texto(im, t, y, serif(s, 650, it=it), TERRA)
                 yield im
+    if clave in ("menu",): return
     c = cierre()
     for i in range(int(2.2 * FPS)): yield Image.blend(Image.new("RGB", (W, H), CREMA), c, min(1, i / 8))
 

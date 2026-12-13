@@ -63,6 +63,40 @@ SERIE = {
              ("fiesta", "fiestas/vitel-tone", "Encargá con tiempo", 1.8),
              ("fiesta_txt", ["Pedí en el local", "o por WhatsApp"], None, 2.4),
              ("fiesta_txt", ["¡Felices Fiestas!"], "Te esperamos en La Presumida", 2.2)],
+ "mesa": [("fiesta_big", ["Tu mesa", "de fiestas,", "sin cocinar"], "La Presumida · Florida · Beccar", 2.8),
+          ("fiesta", "sesion/LaPresumida_Producto_009", "Matambre casero", 1.8),
+          ("fiesta", "sesion/LaPresumida_Producto_010", "Arrollados y ensaladas", 1.8),
+          ("fiesta", "fiestas/matambre-pizza", "Matambre a la pizza", 1.8),
+          ("fiesta", "sesion/LaPresumida_Producto_011", "Ensaladas frescas", 1.8),
+          ("fiesta", "fiestas/vitel-tone", "Vitel toné", 1.8),
+          ("fiesta", "fiestas/lengua", "Lengua a la vinagreta", 1.8),
+          ("fiesta_txt", ["Vos poné la mesa,", "nosotros", "la comida"], None, 2.6),
+          ("fiesta_txt", ["Encargá", "con tiempo"], "En el local o por WhatsApp", 2.2),
+          ("fiesta_txt", ["24 y 31", "cerramos", "a las 15:30"], "Florida · Beccar", 2.8)],
+ "pasos": [("fiesta_big", ["Tu pedido", "de fiestas", "en 3 pasos"], "Así de fácil", 2.6),
+           ("fiesta_txt", ["Paso 1", "Elegí"], "Matambre, vitel toné, arrollados y más", 2.2),
+           ("fiesta", "fiestas/matambre", "Matambre", 1.5),
+           ("fiesta", "fiestas/arrollado-plato", "Arrollado primavera", 1.5),
+           ("fiesta_txt", ["Paso 2", "Encargá"], "En el local o por WhatsApp", 2.4),
+           ("fiesta_txt", ["Paso 3", "Retirá"], "24 y 31 hasta las 15:30", 2.4),
+           ("fiesta", "fiestas/vitel-tone", "¡Y a disfrutar!", 1.6),
+           ("fiesta_txt", ["Hacé tu pedido", "con anticipación"], "Florida · Beccar", 2.8)],
+ "el25": [("fiesta_big", ["¿Y el 25", "al mediodía?"], "Resuelto también", 2.6),
+          ("fiesta", "sesion/LaPresumida_Producto_019", "Lasaña", 1.8),
+          ("fiesta", "sesion/LaPresumida_Producto_0181", "Pastas con bolognesa", 1.8),
+          ("fiesta", "sesion/LaPresumida_Producto_002", "Ñoquis", 1.8),
+          ("fiesta", "sesion/LaPresumida_Producto_020", "Pappardelle", 1.8),
+          ("fiesta_txt", ["Pastas frescas", "para el 25", "y el 1°"], "Hechas por nosotros", 2.6),
+          ("fiesta_txt", ["Encargá", "con tiempo"], "En el local o por WhatsApp", 2.2),
+          ("fiesta_txt", ["24 y 31", "cerramos", "a las 15:30"], "Florida · Beccar", 2.8)],
+ "quientrae": [("fiesta_big", ["¿Quién trae", "qué", "en Navidad?"], "Grupo Familia", 2.4),
+               ("chat_fiesta", [("izq", "¿Quién trae el matambre?"), ("der", "Yo me encargo"), ("izq", "¿Lo hacés vos?"), ("der", "Obvio...")], 5.0),
+               ("fiesta", "fiestas/matambre", "(lo encargó en La Presumida)", 2.0),
+               ("chat_fiesta", [("izq", "¿Y el vitel toné?"), ("der", "También me encargo")], 3.2),
+               ("fiesta", "fiestas/vitel-tone", "(también de La Presumida)", 2.0),
+               ("fiesta_txt", ["Quedá como", "un genio", "estas fiestas"], None, 2.4),
+               ("fiesta_txt", ["Encargá", "con tiempo"], "En el local o por WhatsApp", 2.2),
+               ("fiesta_txt", ["24 y 31", "cerramos", "a las 15:30"], "Florida · Beccar", 2.8)],
  "faltan": [("tarjeta", ["Faltan dos semanas", "para Navidad"], 2.2),
             ("foto", "../sesion/LaPresumida_Producto_005", [("Vos: \"todavía\nhay tiempo\"", 760, 110, True)], 2.2),
             ("foto", "../sesion/LaPresumida_Producto_013", [("El 23 a la noche:", 800, 110, False)], 1.6),
@@ -134,7 +168,7 @@ def tarjeta_fiesta(foto, label):
     f = serif(76, 650, it=True); t = "Felices Fiestas"; w = dd.textlength(t, font=f); dd.text(((W - w) / 2, 150), t, font=f, fill=TIT_F)
     for cx in ((W - w) / 2 - 50, (W + w) / 2 + 50):
         dd.ellipse((cx - 11, 192, cx + 11, 214), fill=ORO_F)
-    fl = serif(104, 700, it=True); w = dd.textlength(label, font=fl)
+    fl = serif(min(104, int(2300 / max(1, len(label)))), 700, it=True); w = dd.textlength(label, font=fl)
     yb = min(H - 260, y0 + ph.height + 70)
     dd.rounded_rectangle(((W - w) / 2 - 50, yb - 10, (W + w) / 2 + 50, yb + 140), 70, fill=CARTA_F, outline=ORO_F, width=6)
     dd.text(((W - w) / 2, yb), label, font=fl, fill=TERRA)
@@ -153,7 +187,7 @@ def texto_fiesta(lineas, sub=None, grande=False):
         f = serif(min(tam, int(1650 / max(1, len(t)))), 700, it=(t.startswith("¡"))); w = dd.textlength(t, font=f)
         dd.text(((W - w) / 2, y + k * int(tam * 1.3)), t, font=f, fill=TERRA)
     if sub:
-        f = sans(54, "Medium"); w = dd.textlength(sub, font=f); dd.text(((W - w) / 2, y + alto + 20), sub, font=f, fill=TX)
+        f = sans(min(54, int(1650 / max(1, len(sub)))), "Medium"); w = dd.textlength(sub, font=f); dd.text(((W - w) / 2, y + alto + 20), sub, font=f, fill=TX)
     f = serif(76, 650, it=True); t = "Felices Fiestas"; w = dd.textlength(t, font=f); dd.text(((W - w) / 2, 150), t, font=f, fill=TIT_F)
     return base
 
@@ -177,6 +211,7 @@ def titulo_fiesta(base, dd, lineas, sub):
 
 def burbuja(im, lado, t, y):
     d = ImageDraw.Draw(im); f = sans(78, "Medium"); w = d.textlength(t, font=f)
+    if w > W - 300: f = sans(int(78 * (W - 300) / w), "Medium"); w = d.textlength(t, font=f)
     x0 = 90 if lado == "izq" else W - 90 - w - 80
     fondo, color = ((255, 255, 255), TX) if lado == "izq" else (MOSTAZA, TX)
     d.rounded_rectangle((x0, y, x0 + w + 80, y + 155), 55, fill=fondo, outline=(224, 186, 104), width=3)
@@ -208,8 +243,8 @@ def cuadros(clave):
                         dr.text(((W - w) / 2, y0 + k * 150), t, font=f, fill=TERRA)
                 yield im
             continue
-        if paso[0] == "chat":
-            _, msgs, dur = paso; n = int(dur * FPS); base = fondo_club()[0]
+        if paso[0] in ("chat", "chat_fiesta"):
+            _, msgs, dur = paso; n = int(dur * FPS); base = fondo_club()[0] if paso[0] == "chat" else fondo_fiesta().copy()
             for i in range(n):
                 im = base.copy()
                 for k, (lado, t) in enumerate(msgs):
@@ -223,7 +258,7 @@ def cuadros(clave):
                 for k, (t, y, s, it) in enumerate(textos):
                     if k == 0 or i > 0.35 * FPS: texto(im, t, y, serif(s, 650, it=it), TERRA)
                 yield im
-    if clave in ("menu",): return
+    if clave in ("menu", "mesa", "pasos", "el25", "quientrae"): return
     c = cierre()
     for i in range(int(2.2 * FPS)): yield Image.blend(Image.new("RGB", (W, H), CREMA), c, min(1, i / 8))
 

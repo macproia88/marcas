@@ -18,22 +18,40 @@ PASOS = [("Llená la olla con mucha agua y llevala a hervor", "¡Que sobre agua!
          ("Cuando suben a la superficie, están listos", "¡Ese es el truco!"),
          ("Sacalos con espumadera directo a la salsa", "¡A comer!")]
 FOTO_FINAL = "fotos/redes/plato-noquis-tuco.jpg"
+FOTO_INICIO = "fotos/sesion/LaPresumida_Producto_002.jpg"
 
 
-def personaje():
-    """El personaje del afiche (personaje/presumida.png, misma cara siempre), animado: se balancea y respira."""
-    import math
-    base = Image.open(os.path.join(B, "personaje", "presumida.png")).convert("RGBA")
-    out = []
-    for k in range(60):
-        ang = 2.2 * math.sin(2 * math.pi * k / 60); s = 1 + 0.018 * math.sin(2 * math.pi * k / 30)
-        im = base.resize((int(base.width * s), int(base.height * s)), Image.LANCZOS).rotate(ang, resample=Image.BICUBIC, expand=True)
-        out.append(im)
-    return out
+import math
+_BASE = None
+_CACHE = {}
 
 
-def chica(seq, i, alto):
-    im = seq[i % len(seq)]; return im.resize((int(im.width * alto / im.height), alto), Image.LANCZOS)
+def chica(alto, ang=0.0, flip=False):
+    """El personaje del afiche (misma cara siempre) al alto pedido, inclinado ang grados y espejado si flip."""
+    global _BASE
+    if _BASE is None: _BASE = Image.open(os.path.join(B, "personaje", "presumida.png")).convert("RGBA")
+    k = (alto, flip)
+    if k not in _CACHE:
+        b = _BASE
+        if flip:  # espejado, pero con "La Presumida" de la remera derecho
+            caja = (308, 693, 538, 754); b = _BASE.transpose(Image.FLIP_LEFT_RIGHT)
+            b.paste(_BASE.crop(caja), (_BASE.width - caja[2], caja[1]))
+        _CACHE[k] = b.resize((int(b.width * alto / b.height), alto), Image.LANCZOS)
+    im = _CACHE[k]
+    return im.rotate(ang, resample=Image.BICUBIC, expand=True) if abs(ang) > 0.2 else im
+
+
+def suave(t): t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
+
+
+def poner(L, alto, x, dy=0, ang=0.0, flip=False):
+    """Pega el personaje con el centro en x, apoyado abajo (dy negativo = salta)."""
+    c = chica(alto, ang, flip); L.paste(c, (int(x - c.width / 2), int(H - c.height + 70 + dy)), c)
+    return c
+
+
+def salto(t, cada=0.9, alto=70):
+    f = (t % cada) / cada; return -alto * math.sin(math.pi * f) if f < 0.45 / cada * cada else 0
 
 
 def centro(d, t, y, f, col):
@@ -48,40 +66,56 @@ def partir(d, t, f, ancho):
     return ls + [cur]
 
 
-def globo(L, t, x, y):
+def globo(L, t, x, y, cola="der"):
     d = ImageDraw.Draw(L); f = sans(58, "SemiBold"); w = d.textlength(t, font=f)
     d.rounded_rectangle((x, y, x + w + 70, y + 110), 55, fill=(255, 255, 255), outline=MOSTAZA, width=5)
-    d.polygon([(x + w + 10, y + 105), (x + w + 60, y + 165), (x + w - 40, y + 105)], fill=(255, 255, 255))
+    if cola == "der": d.polygon([(x + w + 10, y + 105), (x + w + 60, y + 165), (x + w - 40, y + 105)], fill=(255, 255, 255))
+    else: d.polygon([(x + 60, y + 105), (x + 10, y + 165), (x + 110, y + 105)], fill=(255, 255, 255))
     d.text((x + 35, y + 22), t, font=f, fill=TX)
 
 
 def cuadros():
-    seq = personaje(); base0 = fondo_club()[0]
-    # 1) presentación
-    for i in range(int(3.4 * FPS)):
-        L = base0.copy(); d = ImageDraw.Draw(L)
-        f = sans(46, "SemiBold"); t = "RECETA FÁCIL"; w = d.textlength(t, font=f)
-        d.rounded_rectangle(((W - w) / 2 - 40, 170, (W + w) / 2 + 40, 250), 40, fill=TERRA); d.text(((W - w) / 2, 182), t, font=f, fill=CREMA)
-        for k, t in enumerate(TITULO): centro(d, t, 300 + k * 130, serif(118 if k == 0 else 92, 700), TERRA)
-        c = chica(seq, i, 1180); L.paste(c, ((W - c.width) // 2, H - c.height + 70), c)
-        if i > 0.9 * FPS: globo(L, "¡Te paso mi receta!", 110, 640)
+    base0 = fondo_club()[0]
+    # 0) gancho: plato de ñoquis a pantalla completa, ella entra corriendo
+    ph0 = tenir(cargar(FOTO_INICIO, W, H), 0.18)
+    n = int(3.0 * FPS)
+    for i in range(n):
+        t = i / FPS; z = 1.12 - 0.08 * i / n; ox, oy = int(W * (z - 1) / 2), int(H * (z - 1) / 2)
+        L = ph0.resize((int(W * z), int(H * z))).crop((ox, oy, ox + W, oy + H)).convert("RGB")
+        texto(L, "¿Querés unos\nñoquis perfectos?", 230, serif(108, 700), TERRA)
+        if t > 1.1:
+            k = suave((t - 1.1) / 0.6); x = W + 300 - k * (W + 300 - 800)
+            poner(L, 900, x, dy=salto(t, 0.35, 40) if k < 1 else 0, ang=-6 * (1 - k))
+            if t > 1.9: globo(L, "¡Yo te enseño!", 90, 900)
         yield L
-    # 2) ingredientes
-    for i in range(int(4.0 * FPS)):
-        L = base0.copy(); d = ImageDraw.Draw(L)
+    # 1) título: salta dos veces en el centro
+    for i in range(int(3.2 * FPS)):
+        t = i / FPS; L = base0.copy(); d = ImageDraw.Draw(L)
+        f = sans(46, "SemiBold"); tt = "RECETA FÁCIL"; w = d.textlength(tt, font=f)
+        d.rounded_rectangle(((W - w) / 2 - 40, 170, (W + w) / 2 + 40, 250), 40, fill=TERRA); d.text(((W - w) / 2, 182), tt, font=f, fill=CREMA)
+        for k, tt in enumerate(TITULO): centro(d, tt, 300 + k * 130, serif(118 if k == 0 else 92, 700), TERRA)
+        dy = -90 * abs(math.sin(math.pi * t / 0.8)) if t < 1.6 else 0
+        poner(L, 1180, W / 2, dy=dy, ang=3 * math.sin(t * 5) if t >= 1.6 else 0)
+        if t > 1.7: globo(L, "¡Te paso el truco!", 110, 640)
+        yield L
+    # 2) lo que necesitás: corre del centro a la derecha y se da vuelta para señalar la lista
+    for i in range(int(4.2 * FPS)):
+        t = i / FPS; L = base0.copy(); d = ImageDraw.Draw(L)
         d.rounded_rectangle((70, 150, W - 70, 1180), 50, fill=(255, 251, 242), outline=MOSTAZA, width=6)
         centro(d, "Lo que necesitás", 200, serif(96, 700), TERRA)
-        for k, t in enumerate(INGREDIENTES):
+        for k, tt in enumerate(INGREDIENTES):
             if i >= (k + 1) * 0.45 * FPS:
                 y = 360 + k * 150; d.ellipse((140, y + 22, 172, y + 54), fill=MOSTAZA)
-                d.text((200, y), t, font=sans(min(62, int(1500 / len(t))), "Medium"), fill=TX)
-        c = chica(seq, i + 20, 700); L.paste(c, (W - c.width - 40, H - c.height + 70), c)
-        globo(L, "¡Anotá!", 120, 1340)
+                d.text((200, y), tt, font=sans(min(62, int(1500 / len(tt))), "Medium"), fill=TX)
+        k = suave(t / 0.7); x = W / 2 + k * (W - 300 - W / 2)
+        poner(L, 720, x, dy=salto(t, 0.3, 35) if t < 0.7 else 0, flip=t > 0.7, ang=(4 * math.sin(t * 4) if t > 0.7 else -5))
+        if t > 0.9: globo(L, "¡Anotá!", 120, 1340)
         yield L
-    # 3) pasos
+    # 3) pasos: aparece alternando de costado, se da vuelta para señalar el cartel y salta
     for n, (paso, dice) in enumerate(PASOS, 1):
-        for i in range(int(2.9 * FPS)):
-            L = base0.copy(); d = ImageDraw.Draw(L)
+        izq = n % 2 == 1
+        for i in range(int(3.0 * FPS)):
+            t = i / FPS; L = base0.copy(); d = ImageDraw.Draw(L)
             d.ellipse((W // 2 - 130, 200, W // 2 + 130, 460), fill=TERRA)
             centro(d, str(n), 225, sans(190, "Bold"), CREMA)
             d.rounded_rectangle((70, 520, W - 70, 1130), 50, fill=(255, 251, 242), outline=MOSTAZA, width=6)
@@ -89,16 +123,24 @@ def cuadros():
             f = serif(92, 700); ls = partir(d, paso, f, W - 260)
             y = 830 - len(ls) * 55
             for l in ls: centro(d, l, y, f, TERRA); y += 112
-            c = chica(seq, i + 40 * n, 640); L.paste(c, ((W - c.width) // 2 + 120, H - c.height + 70), c)
-            if i > 0.5 * FPS: globo(L, dice, 80, 1230)
+            k = suave(t / 0.45); destino = 300 if izq else W - 300
+            x = (-250 + k * (destino + 250)) if izq else (W + 250 - k * (W + 250 - destino))
+            gesto = n % 3
+            dy = salto(t, 0.3, 30) if t < 0.45 else (-55 * abs(math.sin(math.pi * (t - 0.45) / 0.5)) if gesto == 0 and t < 1.45 else 0)
+            ang = (6 * math.sin((t - 0.45) * 6) if gesto == 1 else 2.5 * math.sin(t * 3)) if t >= 0.45 else (-7 if izq else 7)
+            poner(L, 660, x, dy=dy, ang=ang, flip=izq)
+            if t > 0.6:
+                gx = 520 if izq else 80; globo(L, dice, gx, 1230, "izq" if izq else "der")
             yield L
-    # 4) foto final
+    # 4) plato final: cruza corriendo y se planta señalando el plato
     ph = tenir(cargar(FOTO_FINAL, W, H), 0.25)
-    for i in range(int(3.2 * FPS)):
-        z = 1 + 0.05 * i / (3.2 * FPS); ox, oy = int(W * (z - 1) / 2), int(H * (z - 1) / 2)
+    for i in range(int(3.4 * FPS)):
+        t = i / FPS; z = 1 + 0.05 * i / (3.4 * FPS); ox, oy = int(W * (z - 1) / 2), int(H * (z - 1) / 2)
         L = ph.resize((int(W * z), int(H * z))).crop((ox, oy, ox + W, oy + H)).convert("RGB")
         texto(L, "Ñoquis de\nLa Presumida,\nlistos en minutos", 250, serif(104, 700), TERRA)
-        c = chica(seq, i, 760); L.paste(c, (W - c.width - 20, H - c.height + 70), c)
+        k = suave(t / 0.9); x = -300 + k * (W - 280 + 300)
+        poner(L, 780, x, dy=salto(t, 0.3, 40) if k < 1 else -40 * abs(math.sin(math.pi * (t - 0.9) / 0.6)) * (t < 2.1),
+              ang=-6 if k < 1 else 3 * math.sin(t * 4), flip=k < 1)
         yield L
     c = cierre()
     for i in range(int(2.4 * FPS)): yield Image.blend(Image.new("RGB", (W, H), CREMA), c, min(1, i / 8))

@@ -1,6 +1,8 @@
 name: IG - bajar colaboraciones y etiquetas
 on:
   workflow_dispatch:
+    inputs:
+      codigos: {description: "codigos de posteos del feed a bajar (opcional)", required: false, default: ""}
 permissions:
   contents: write
 jobs:
@@ -11,6 +13,7 @@ jobs:
       - name: Bajar
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          CODIGOS: ${{ github.event.inputs.codigos }}
         run: cd quinta-ig/metricas && python3 bajar_colabs.py "$GITHUB_WORKSPACE/quinta-ig/colabs"
       - name: Guardar
         run: |

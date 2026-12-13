@@ -22,8 +22,11 @@ fuentes = [("tags", f"{m.IG}/tags"), ("media", f"{m.IG}/media")]
 for tipo, ruta in fuentes:
     for it in recorrer(ruta, CAMPOS[tipo]):
         due = (it.get("username") or "").lower()
-        if tipo == "media" and due in ("", "quintaelflorido"):
-            continue  # posteos propios: no
+        if tipo == "media":
+            print("LISTA", (it.get("timestamp") or "")[:10], due, it.get("media_type"), it.get("permalink"), (it.get("caption") or "")[:70].replace("\n", " "))
+            pedir = [x for x in os.environ.get("CODIGOS", "").split() if x]
+            if not ((pedir and (it.get("shortcode") in pedir)) or (not pedir and due not in ("", "quintaelflorido"))):
+                continue
         if it["id"] in vistos:
             continue
         vistos.add(it["id"])

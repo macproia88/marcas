@@ -3,13 +3,14 @@ Uso (en Actions, secret IG_TOKEN): python3 bajar_colabs.py carpeta_destino"""
 import json, os, sys, urllib.request
 import metricas as m
 destino = sys.argv[1]; os.makedirs(destino, exist_ok=True)
-CAMPOS = "id,shortcode,permalink,media_type,media_url,thumbnail_url,timestamp,caption,username,children{media_type,media_url}"
+CAMPOS = {"tags": "id,permalink,media_type,media_url,timestamp,caption,username,children{media_type,media_url}",
+          "media": "id,shortcode,permalink,media_type,media_url,timestamp,caption,username,children{media_type,media_url}"}
 
-def recorrer(ruta, maxpag=40):
+def recorrer(ruta, campos, maxpag=40):
     url, pag = ruta, 0
     while url and pag < maxpag:
         try:
-            r = m.get(url, fields=CAMPOS, limit=50) if pag == 0 else json.loads(urllib.request.urlopen(url, timeout=60).read())
+            r = m.get(url, fields=campos, limit=50) if pag == 0 else json.loads(urllib.request.urlopen(url, timeout=60).read())
         except Exception as e:
             print("  error en", ruta, str(e)[:150]); return
         for it in r.get("data", []):
@@ -19,14 +20,14 @@ def recorrer(ruta, maxpag=40):
 vistos, indice = set(), []
 fuentes = [("tags", f"{m.IG}/tags"), ("media", f"{m.IG}/media")]
 for tipo, ruta in fuentes:
-    for it in recorrer(ruta):
+    for it in recorrer(ruta, CAMPOS[tipo]):
         due = (it.get("username") or "").lower()
         if tipo == "media" and due in ("", "quintaelflorido"):
             continue  # posteos propios: no
         if it["id"] in vistos:
             continue
         vistos.add(it["id"])
-        base = f"{(it.get('timestamp') or '')[:10]}_{due or 'x'}_{it.get('shortcode') or it['id']}"
+        base = f"{(it.get('timestamp') or '')[:10]}_{due or 'x'}_{it.get('shortcode') or (it.get('permalink') or '').rstrip('/').split('/')[-1] or it['id']}"
         archivos = [it] + [c for c in (it.get("children") or {}).get("data", [])]
         bajados = []
         for i, a in enumerate(archivos):

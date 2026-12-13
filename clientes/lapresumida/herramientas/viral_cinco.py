@@ -41,6 +41,7 @@ SERIE = {
           ("foto", "raviolones-tres-masas", [("Guardalo para\nel domingo", 780, 120, False)], 2.0)],
  "navidad": [("fiesta_txt", ["Ya podés encargar", "tu mesa", "de Navidad"], None, 2.4),
              ("fiesta", "fiestas/matambre", "Matambre", 2.0),
+             ("fiesta", "fiestas/matambre-pizza", "Matambre a la pizza", 2.0),
              ("fiesta", "fiestas/vitel-tone", "Vitel toné", 2.0),
              ("fiesta", "fiestas/lengua", "Lengua a la vinagreta", 2.0),
              ("fiesta", "fiestas/arrollado", "Arrollado", 1.8),

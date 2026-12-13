@@ -42,7 +42,7 @@ SERIE = {
  "navidad": [("fiesta_txt", ["Ya podés encargar", "tu mesa", "de Navidad"], None, 2.4),
              ("fiesta", "fiestas/matambre", "Matambre", 2.0),
              ("fiesta", "fiestas/vitel-tone", "Vitel toné", 2.0),
-             ("fiesta_txt", ["Lengua", "a la vinagreta"], None, 1.8),
+             ("fiesta", "fiestas/lengua", "Lengua a la vinagreta", 2.0),
              ("fiesta", "fiestas/arrollado", "Arrollado", 1.8),
              ("fiesta", "fiestas/arrollado-atun", "Arrollado de atún", 1.8),
              ("fiesta_txt", ["Matambre", "Vitel toné", "Lengua", "Ensalada rusa", "Arrollado", "¡y más!"], None, 3.2),

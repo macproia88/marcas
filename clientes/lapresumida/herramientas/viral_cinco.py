@@ -263,8 +263,29 @@ def cuadros(clave):
     for i in range(int(2.2 * FPS)): yield Image.blend(Image.new("RGB", (W, H), CREMA), c, min(1, i / 8))
 
 
+MARCA = os.environ.get("LP_MARCA", "")
+if MARCA == "paz":
+    TERRA = (28, 45, 110)  # azul del logo Paz Club
+
+    _LOGO_PAZ = Image.open(os.path.join(B, "herramientas", "logo_paz_club.png")).convert("RGBA")
+
+    def logo_club(L, cx, cy, d=300):
+        """Logo Paz Club (el del perfil de Instagram @pastaspaz), recortado en círculo."""
+        lg = _LOGO_PAZ.resize((d, d), Image.LANCZOS)
+        m = Image.new("L", (d, d), 0); ImageDraw.Draw(m).ellipse((2, 2, d - 3, d - 3), fill=255)
+        L.paste(lg, (cx - d // 2, cy - d // 2), m)
+
+    def _paz(x):
+        if isinstance(x, str):
+            return (x.replace("La Presumida · Florida · Beccar", "Pastas Paz · Olivos").replace("Florida · Beccar", "Olivos · Gutiérrez 1186")
+                     .replace("Fiestas en La Presumida", "Fiestas en Pastas Paz").replace("La Presumida", "Pastas Paz"))
+        if isinstance(x, (list, tuple)): return type(x)(_paz(i) for i in x)
+        return x
+    SERIE = {k: _paz(v) for k, v in SERIE.items()}
+
+
 def render(clave):
-    salida = os.path.join(B, "videos", f"viral-{clave}{'-' + TEMA if TEMA else ''}.mp4"); tmp = tempfile.mkdtemp(); v = f"{tmp}/v.mp4"
+    salida = os.path.join(B, "videos", f"{'paz-' if MARCA == 'paz' else ''}viral-{clave}{'-' + TEMA if TEMA else ''}.mp4"); tmp = tempfile.mkdtemp(); v = f"{tmp}/v.mp4"
     pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", v], stdin=subprocess.PIPE)
     n = 0

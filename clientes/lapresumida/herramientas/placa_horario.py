@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from PIL import Image, ImageDraw
 import viral_cinco as v
 
-ORO, BORDO, TX = v.ORO_F, ((120, 38, 80) if v.TEMA == "rosa" else (128, 30, 40)), v.TX
+ORO, BORDO, TX = v.ORO_F, ((120, 38, 80) if v.TEMA == "rosa" else ((210, 50, 45) if v.MARCA == "paz" else (128, 30, 40))), v.TX
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def placa(alto):
@@ -36,7 +36,7 @@ def placa(alto):
     for t, f, col, h in items:
         if t == "-": d.line((W // 2 - 170, cy, W // 2 + 170, cy), fill=ORO, width=5)
         elif t == "pill":
-            pill = "Florida · Beccar"; f = v.sans(54, "Medium"); w = d.textlength(pill, font=f)
+            pill = "Olivos · Gutiérrez 1186" if v.MARCA == "paz" else "Florida · Beccar"; f = v.sans(54, "Medium"); w = d.textlength(pill, font=f)
             d.rounded_rectangle(((W - w) / 2 - 50, cy, (W + w) / 2 + 50, cy + 96), 48, fill=ORO)
             d.text(((W - w) / 2, cy + 18), pill, font=f, fill=(255, 250, 240))
         else: c(t, cy, f, col)
@@ -45,4 +45,4 @@ def placa(alto):
 
 os.makedirs(os.path.join(B, "img"), exist_ok=True)
 for nom, alto in (("horario-fiestas-historia", 1920), ("horario-fiestas-feed", 1350)):
-    p = os.path.join(B, "img", nom + ("-" + v.TEMA if v.TEMA else "") + ".jpg"); placa(alto).save(p, quality=93); print(p)
+    p = os.path.join(B, "img", ("paz-" if v.MARCA == "paz" else "") + nom + ("-" + v.TEMA if v.TEMA else "") + ".jpg"); placa(alto).save(p, quality=93); print(p)

@@ -111,7 +111,7 @@
    "errores": 5
   },
   "2026-12-13": {
-   "enviados": 19,
+   "enviados": 20,
    "nada": 8,
    "errores": 0
   }
@@ -1201,16 +1201,18 @@
   "6792b6bea6e7": "82df7d030aa820d6",
   "a9a047e01d4d": "9a2ece70fd754b4b",
   "915e898a448d": "af2dca4ae699632b",
-  "bd6f951b383d": "1eb667df3a9c0fa7"
+  "bd6f951b383d": "1eb667df3a9c0fa7",
+  "6a296c822610": "279da4f6f030e24b"
  },
- "actualizado": "2026-12-13 15:47",
+ "actualizado": "2026-12-13 15:50",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "ya_respondida": 34,
-  "ya_procesada": 15,
-  "espera": 2
+  "ya_respondida": 33,
+  "ya_procesada": 14,
+  "espera": 1,
+  "tibio": 1
  },
- "revisado": "2026-12-13 15:48",
+ "revisado": "2026-12-13 15:50",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1238,7 +1240,7 @@
   "2026-12-10": 18,
   "2026-12-11": 30,
   "2026-12-12": 61,
-  "2026-12-13": 10
+  "2026-12-13": 15
  },
  "recordados": {
   "306977a2d8a1": "2026-12-03",
@@ -1448,7 +1450,8 @@
   "75fb92984a19": "2026-12-13",
   "4de79a145ef7": "2026-12-13",
   "e18ad44e8247": "2026-12-13",
-  "7287b3767a59": "2026-12-13"
+  "7287b3767a59": "2026-12-13",
+  "3f7688389905": "2026-12-13"
  },
  "diag_cifrado": {
   "iv": "FeVkpH+7HZ45q7w9",
@@ -1945,20 +1948,20 @@
    }
   },
   "2026-12-13": {
-   "in": 29361,
-   "out": 39006,
-   "llamadas": 48,
-   "cache_w": 501485,
-   "cache_r": 227943,
-   "usd": 0.0874,
+   "in": 30601,
+   "out": 41355,
+   "llamadas": 50,
+   "cache_w": 516682,
+   "cache_r": 243139,
+   "usd": 0.0908,
    "por_tipo": {
     "dm": {
-     "llamadas": 27,
-     "usd": 0.0446
+     "llamadas": 28,
+     "usd": 0.0454
     },
     "recordatorio": {
-     "llamadas": 17,
-     "usd": 0.0366
+     "llamadas": 18,
+     "usd": 0.0392
     },
     "retomada": {
      "llamadas": 1,
@@ -1972,7 +1975,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 2.12
+  "2026-12": 2.124
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"
@@ -2020,7 +2023,7 @@
   "2026-12-10": 10,
   "2026-12-11": 8,
   "2026-12-12": 4,
-  "2026-12-13": 9
+  "2026-12-13": 10
  },
  "reintentos": {
   "399a92b34966": 3,

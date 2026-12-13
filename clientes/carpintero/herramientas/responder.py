@@ -78,6 +78,9 @@ def json_de(t):
 
 
 def main():
+    if os.path.exists(os.path.join(BASE, "PAUSADO")):  # Juan 13/12: frenar todo lo del carpintero
+        print("Carpintero agente: pausado")
+        return
     estado = json.load(open(MARCA)) if os.path.exists(MARCA) else {}
     hoy = ahora.strftime("%Y-%m-%d")
     if estado.get("dia") != hoy:

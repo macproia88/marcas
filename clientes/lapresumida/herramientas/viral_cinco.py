@@ -79,6 +79,17 @@ SERIE = {
 
 
 _FONDO_FIESTA = None
+TEMA = os.environ.get("LP_TEMA", "")
+if TEMA == "rosa":
+    ORO_F, CARTA_F, TIT_F, TERRA = (206, 146, 136), (255, 246, 244), (125, 40, 85), (168, 58, 98)
+    _GRAD = lambda k: (int(222 - 100 * k), int(150 - 105 * k), int(165 - 85 * k))
+    _LUCES = [(255, 220, 210), (255, 190, 200), (255, 240, 225), (240, 200, 150)]
+else:
+    ORO_F, CARTA_F, TIT_F = (214, 175, 92), (250, 243, 230), (240, 205, 130)
+    _GRAD = lambda k: (int(22 + 80 * k), int(52 - 30 * k), int(36 - 10 * k))
+    _LUCES = [(255, 200, 110), (255, 170, 80), (255, 230, 170), (230, 90, 70)]
+
+
 def fondo_fiesta():
     """Fondo de fiestas: degradé verde pino a bordó, luces doradas desenfocadas y destellos."""
     global _FONDO_FIESTA
@@ -88,16 +99,16 @@ def fondo_fiesta():
         r = random.Random(7)
         im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
         for y in range(H):
-            k = y / H; d.line((0, y, W, y), fill=(int(22 + 80 * k), int(52 - 30 * k), int(36 - 10 * k)))
+            k = y / H; d.line((0, y, W, y), fill=_GRAD(k))
         luz = Image.new("RGB", (W, H), (0, 0, 0)); dl = ImageDraw.Draw(luz)
         for _ in range(70):
             x, y, rr = r.randint(0, W), r.randint(0, H), r.randint(18, 70)
-            c = r.choice([(255, 200, 110), (255, 170, 80), (255, 230, 170), (230, 90, 70)])
+            c = r.choice(_LUCES)
             dl.ellipse((x - rr, y - rr, x + rr, y + rr), fill=c)
         luz = luz.filter(ImageFilter.GaussianBlur(14))
         im = Image.blend(im, Image.eval(Image.merge("RGB", [a.point(lambda v: v) for a in luz.split()]), lambda v: v), 0.0)
         from PIL import ImageChops
-        im = ImageChops.add(im, luz.point(lambda v: int(v * 0.55)))
+        im = ImageChops.add(im, luz.point(lambda v: int(v * (0.38 if TEMA == "rosa" else 0.55))))
         d = ImageDraw.Draw(im)
         for _ in range(120):
             x, y = r.randint(0, W), r.randint(0, H); d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=(255, 245, 220))
@@ -117,15 +128,15 @@ def tarjeta_fiesta(foto, label):
     sombra = Image.new("L", (W, H), 0); ImageDraw.Draw(sombra).rounded_rectangle((x0 - 10, y0 + 10, x0 + ph.width + 30, y0 + ph.height + 40), 40, fill=170)
     base.paste((10, 15, 10), mask=sombra.filter(ImageFilter.GaussianBlur(25)))
     dd = ImageDraw.Draw(base)
-    dd.rounded_rectangle((x0 - 18, y0 - 18, x0 + ph.width + 18, y0 + ph.height + 18), 40, fill=(250, 243, 230), outline=(214, 175, 92), width=8)
+    dd.rounded_rectangle((x0 - 18, y0 - 18, x0 + ph.width + 18, y0 + ph.height + 18), 40, fill=CARTA_F, outline=ORO_F, width=8)
     m = Image.new("L", ph.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, ph.width, ph.height), 28, fill=255)
     base.paste(ph, (x0, y0), m)
-    f = serif(76, 650, it=True); t = "Felices Fiestas"; w = dd.textlength(t, font=f); dd.text(((W - w) / 2, 150), t, font=f, fill=(240, 205, 130))
+    f = serif(76, 650, it=True); t = "Felices Fiestas"; w = dd.textlength(t, font=f); dd.text(((W - w) / 2, 150), t, font=f, fill=TIT_F)
     for cx in ((W - w) / 2 - 50, (W + w) / 2 + 50):
-        dd.ellipse((cx - 11, 192, cx + 11, 214), fill=(214, 175, 92))
+        dd.ellipse((cx - 11, 192, cx + 11, 214), fill=ORO_F)
     fl = serif(104, 700, it=True); w = dd.textlength(label, font=fl)
     yb = min(H - 260, y0 + ph.height + 70)
-    dd.rounded_rectangle(((W - w) / 2 - 50, yb - 10, (W + w) / 2 + 50, yb + 140), 70, fill=(250, 243, 230), outline=(214, 175, 92), width=6)
+    dd.rounded_rectangle(((W - w) / 2 - 50, yb - 10, (W + w) / 2 + 50, yb + 140), 70, fill=CARTA_F, outline=ORO_F, width=6)
     dd.text(((W - w) / 2, yb), label, font=fl, fill=TERRA)
     return base
 
@@ -137,30 +148,30 @@ def texto_fiesta(lineas, sub=None, grande=False):
     if grande:
         return titulo_fiesta(base, dd, lineas, sub)
     alto = len(lineas) * int(tam * 1.3); y = 960 - alto // 2 + 80
-    dd.rounded_rectangle((90, y - 70, W - 90, y + alto + (140 if sub else 40)), 50, fill=(250, 243, 230), outline=(214, 175, 92), width=8)
+    dd.rounded_rectangle((90, y - 70, W - 90, y + alto + (140 if sub else 40)), 50, fill=CARTA_F, outline=ORO_F, width=8)
     for k, t in enumerate(lineas):
         f = serif(min(tam, int(1650 / max(1, len(t)))), 700, it=(t.startswith("¡"))); w = dd.textlength(t, font=f)
         dd.text(((W - w) / 2, y + k * int(tam * 1.3)), t, font=f, fill=TERRA)
     if sub:
         f = sans(54, "Medium"); w = dd.textlength(sub, font=f); dd.text(((W - w) / 2, y + alto + 20), sub, font=f, fill=TX)
-    f = serif(76, 650, it=True); t = "Felices Fiestas"; w = dd.textlength(t, font=f); dd.text(((W - w) / 2, 150), t, font=f, fill=(240, 205, 130))
+    f = serif(76, 650, it=True); t = "Felices Fiestas"; w = dd.textlength(t, font=f); dd.text(((W - w) / 2, 150), t, font=f, fill=TIT_F)
     return base
 
 
 def titulo_fiesta(base, dd, lineas, sub):
-    ORO = (214, 175, 92)
+    ORO = ORO_F
     tams = [min(165, int(1800 / max(1, len(t)))) for t in lineas]
     tams = [92 if t == "con" else z for t, z in zip(lineas, tams)]
     alto = sum(int(z * 1.18) for z in tams); y = 1010 - alto // 2
-    dd.rounded_rectangle((70, y - 110, W - 70, y + alto + 190), 56, fill=(250, 243, 230), outline=ORO, width=10)
+    dd.rounded_rectangle((70, y - 110, W - 70, y + alto + 190), 56, fill=CARTA_F, outline=ORO, width=10)
     dd.rounded_rectangle((96, y - 84, W - 96, y + alto + 164), 42, outline=ORO, width=3)
     for k, t in enumerate(lineas):
         f = serif(tams[k], 700, it=(t == "con")); w = dd.textlength(t, font=f)
-        dd.text(((W - w) / 2, y), t, font=f, fill=TERRA if t != "con" else (150, 110, 50)); y += int(tams[k] * 1.18)
+        dd.text(((W - w) / 2, y), t, font=f, fill=TERRA if t != "con" else ((190, 120, 130) if TEMA == "rosa" else (150, 110, 50))); y += int(tams[k] * 1.18)
     dd.line((W // 2 - 170, y + 30, W // 2 + 170, y + 30), fill=ORO, width=5)
     if sub:
         f = sans(56, "Medium"); w = dd.textlength(sub, font=f); dd.text(((W - w) / 2, y + 62), sub, font=f, fill=TX)
-    f = serif(76, 650, it=True); t = "Felices Fiestas"; w = dd.textlength(t, font=f); dd.text(((W - w) / 2, 150), t, font=f, fill=(240, 205, 130))
+    f = serif(76, 650, it=True); t = "Felices Fiestas"; w = dd.textlength(t, font=f); dd.text(((W - w) / 2, 150), t, font=f, fill=TIT_F)
     return base
 
 
@@ -218,7 +229,7 @@ def cuadros(clave):
 
 
 def render(clave):
-    salida = os.path.join(B, "videos", f"viral-{clave}.mp4"); tmp = tempfile.mkdtemp(); v = f"{tmp}/v.mp4"
+    salida = os.path.join(B, "videos", f"viral-{clave}{'-' + TEMA if TEMA else ''}.mp4"); tmp = tempfile.mkdtemp(); v = f"{tmp}/v.mp4"
     pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", v], stdin=subprocess.PIPE)
     n = 0

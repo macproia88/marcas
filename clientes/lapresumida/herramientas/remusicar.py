@@ -10,7 +10,7 @@ ASIGNA = {  # video: (estilo, semilla)
  "fiestas-menu": ("vals", 1), "viral-dinero": ("disco", 1), "viral-otravez": ("folk", 1), "viral-calor": ("bossa", 9),
  "viral-domingo": ("tarantela", 5), "viral-mucha": ("polka", 6), "viral-diciembre": ("navidad", 8), "viral-bolsa": ("swing", 4),
  "viral-hambre": ("lofi", 7), "viral-liviano": ("concurso", 9), "club-corto-v1": ("vals", 2), "club-texto-v2": ("folk", 5),
- "tutorial-club-v1": ("disco", 6), "navidad-v1": ("navidad", 11), "viral-navidad": ("navidad", 3), "viral-faltan": ("navidad", 5), "viral-menu": ("navidad", 13), "viral-horario": ("navidad", 9),
+ "tutorial-club-v1": ("disco", 6), "navidad-v1": ("navidad", 11), "viral-navidad": ("navidad", 3), "viral-faltan": ("navidad", 5), "viral-menu": ("navidad", 13), "viral-horario": ("navidad", 9), "viral-menu-rosa": ("navidad", 15), "viral-horario-rosa": ("navidad", 17),
 }
 
 

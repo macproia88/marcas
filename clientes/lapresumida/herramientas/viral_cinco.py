@@ -40,12 +40,11 @@ SERIE = {
           ("foto", "plato-ravioles-tuco", [("3. Dejarlos de más", 640, 104, False), ("Cuando flotan, probalos\ny sacalos", 920, 80, True)], 2.8),
           ("foto", "raviolones-tres-masas", [("Guardalo para\nel domingo", 780, 120, False)], 2.0)],
  "navidad": [("tarjeta", ["Ya podés encargar", "tu mesa de Navidad"], 2.4),
-             ("foto", "../full/DVJPy50iG09", [("Matambre relleno", 1500, 110, True)], 1.8),
-             ("foto", "../fiestas/matambre", [("Matambre", 1500, 120, True)], 2.0),
-             ("foto", "../fiestas/vitel-tone", [("Vitel toné", 1500, 120, True)], 2.0),
-             ("foto", "../fiestas/arrollado", [("Arrollado", 1500, 120, True)], 1.8),
-             ("foto", "../fiestas/arrollado-atun", [("Arrollado de atún", 1500, 110, True)], 1.8),
-             ("tarjeta", ["Matambre", "Vitel toné", "Lengua", "Ensalada rusa", "Arrollado"], 3.0),
+             ("fiesta", "fiestas/matambre", "Matambre", 2.0),
+             ("fiesta", "fiestas/vitel-tone", "Vitel toné", 2.0),
+             ("fiesta", "fiestas/arrollado", "Arrollado", 1.8),
+             ("fiesta", "fiestas/arrollado-atun", "Arrollado de atún", 1.8),
+             ("tarjeta", ["Matambre", "Vitel toné", "Lengua", "Ensalada rusa", "Arrollado", "¡y más!"], 3.4),
              ("foto", "plato-ravioles-tuco-3", [("Y las pastas\npara el 24 y el 25", 760, 104, True)], 2.0),
              ("foto", "raviolones-tres-masas", [("Encargá con tiempo", 800, 110, False), ("En el local o por WhatsApp", 1000, 74, True)], 2.4)],
  "faltan": [("tarjeta", ["Faltan dos semanas", "para Navidad"], 2.2),
@@ -63,6 +62,58 @@ SERIE = {
 }
 
 
+_FONDO_FIESTA = None
+def fondo_fiesta():
+    """Fondo de fiestas: degradé verde pino a bordó, luces doradas desenfocadas y destellos."""
+    global _FONDO_FIESTA
+    if _FONDO_FIESTA is None:
+        import random
+        from PIL import ImageFilter
+        r = random.Random(7)
+        im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
+        for y in range(H):
+            k = y / H; d.line((0, y, W, y), fill=(int(22 + 80 * k), int(52 - 30 * k), int(36 - 10 * k)))
+        luz = Image.new("RGB", (W, H), (0, 0, 0)); dl = ImageDraw.Draw(luz)
+        for _ in range(70):
+            x, y, rr = r.randint(0, W), r.randint(0, H), r.randint(18, 70)
+            c = r.choice([(255, 200, 110), (255, 170, 80), (255, 230, 170), (230, 90, 70)])
+            dl.ellipse((x - rr, y - rr, x + rr, y + rr), fill=c)
+        luz = luz.filter(ImageFilter.GaussianBlur(14))
+        im = Image.blend(im, Image.eval(Image.merge("RGB", [a.point(lambda v: v) for a in luz.split()]), lambda v: v), 0.0)
+        from PIL import ImageChops
+        im = ImageChops.add(im, luz.point(lambda v: int(v * 0.55)))
+        d = ImageDraw.Draw(im)
+        for _ in range(120):
+            x, y = r.randint(0, W), r.randint(0, H); d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=(255, 245, 220))
+        _FONDO_FIESTA = im
+    return _FONDO_FIESTA.copy()
+
+
+def tarjeta_fiesta(foto, label):
+    from PIL import ImageFilter
+    base = fondo_fiesta(); dd = ImageDraw.Draw(base)
+    ph = Image.open(os.path.join(B, f"fotos/{foto}.jpg")).convert("RGB")
+    bb = ph.convert("L").point(lambda v: 255 if v < 228 else 0).getbbox()  # recorta el fondo blanco
+    if bb:
+        pad = 40; ph = ph.crop((max(0, bb[0] - pad), max(0, bb[1] - pad), min(ph.width, bb[2] + pad), min(ph.height, bb[3] + pad)))
+    k = min((W - 200) / ph.width, 1150 / ph.height); ph = ph.resize((int(ph.width * k), int(ph.height * k)), Image.LANCZOS)
+    x0, y0 = (W - ph.width) // 2, 300 + (1150 - ph.height) // 2
+    sombra = Image.new("L", (W, H), 0); ImageDraw.Draw(sombra).rounded_rectangle((x0 - 10, y0 + 10, x0 + ph.width + 30, y0 + ph.height + 40), 40, fill=170)
+    base.paste((10, 15, 10), mask=sombra.filter(ImageFilter.GaussianBlur(25)))
+    dd = ImageDraw.Draw(base)
+    dd.rounded_rectangle((x0 - 18, y0 - 18, x0 + ph.width + 18, y0 + ph.height + 18), 40, fill=(250, 243, 230), outline=(214, 175, 92), width=8)
+    m = Image.new("L", ph.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, ph.width, ph.height), 28, fill=255)
+    base.paste(ph, (x0, y0), m)
+    f = serif(76, 650, it=True); t = "Felices Fiestas"; w = dd.textlength(t, font=f); dd.text(((W - w) / 2, 150), t, font=f, fill=(240, 205, 130))
+    for cx in ((W - w) / 2 - 50, (W + w) / 2 + 50):
+        dd.ellipse((cx - 11, 192, cx + 11, 214), fill=(214, 175, 92))
+    fl = serif(104, 700, it=True); w = dd.textlength(label, font=fl)
+    yb = min(H - 260, y0 + ph.height + 70)
+    dd.rounded_rectangle(((W - w) / 2 - 50, yb - 10, (W + w) / 2 + 50, yb + 140), 70, fill=(250, 243, 230), outline=(214, 175, 92), width=6)
+    dd.text(((W - w) / 2, yb), label, font=fl, fill=TERRA)
+    return base
+
+
 def burbuja(im, lado, t, y):
     d = ImageDraw.Draw(im); f = sans(78, "Medium"); w = d.textlength(t, font=f)
     x0 = 90 if lado == "izq" else W - 90 - w - 80
@@ -73,9 +124,15 @@ def burbuja(im, lado, t, y):
 
 def cuadros(clave):
     for paso in SERIE[clave]:
+        if paso[0] == "fiesta":
+            _, foto, label, dur = paso; base = tarjeta_fiesta(foto, label); n = int(dur * FPS)
+            for i in range(n):
+                z = 1 + 0.04 * i / n; ox, oy = int(W * (z - 1) / 2), int(H * (z - 1) / 2)
+                yield base.resize((int(W * z), int(H * z))).crop((ox, oy, ox + W, oy + H))
+            continue
         if paso[0] == "tarjeta":
             _, lineas, dur = paso; base = fondo_club()[0]; n = int(dur * FPS); logo_club(base, W // 2, 560, 230)
-            y0 = 820 if len(lineas) < 4 else (760 if len(lineas) == 4 else 700)
+            y0 = 820 if len(lineas) < 4 else (760 if len(lineas) == 4 else (700 if len(lineas) == 5 else 630))
             for i in range(n):
                 im = base.copy(); dr = ImageDraw.Draw(im)
                 for k, t in enumerate(lineas):

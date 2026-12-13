@@ -45,7 +45,7 @@ SERIE = {
              ("foto", "../fiestas/vitel-tone", [("Vitel toné", 1500, 120, True)], 2.0),
              ("foto", "../fiestas/arrollado", [("Arrollado", 1500, 120, True)], 1.8),
              ("foto", "../fiestas/arrollado-atun", [("Arrollado de atún", 1500, 110, True)], 1.8),
-             ("tarjeta", ["Matambre", "Vitel toné", "Ensalada rusa", "Arrollado"], 2.8),
+             ("tarjeta", ["Matambre", "Vitel toné", "Lengua", "Ensalada rusa", "Arrollado"], 3.0),
              ("foto", "plato-ravioles-tuco-3", [("Y las pastas\npara el 24 y el 25", 760, 104, True)], 2.0),
              ("foto", "raviolones-tres-masas", [("Encargá con tiempo", 800, 110, False), ("En el local o por WhatsApp", 1000, 74, True)], 2.4)],
  "faltan": [("tarjeta", ["Faltan dos semanas", "para Navidad"], 2.2),
@@ -75,7 +75,7 @@ def cuadros(clave):
     for paso in SERIE[clave]:
         if paso[0] == "tarjeta":
             _, lineas, dur = paso; base = fondo_club()[0]; n = int(dur * FPS); logo_club(base, W // 2, 560, 230)
-            y0 = 820 if len(lineas) < 4 else 760
+            y0 = 820 if len(lineas) < 4 else (760 if len(lineas) == 4 else 700)
             for i in range(n):
                 im = base.copy(); dr = ImageDraw.Draw(im)
                 for k, t in enumerate(lineas):

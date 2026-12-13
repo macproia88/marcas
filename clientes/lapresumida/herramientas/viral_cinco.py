@@ -44,19 +44,25 @@ SERIE = {
              ("fiesta", "fiestas/matambre-pizza", "Matambre a la pizza", 2.0),
              ("fiesta", "fiestas/vitel-tone", "Vitel toné", 2.0),
              ("fiesta", "fiestas/lengua", "Lengua a la vinagreta", 2.0),
-             ("fiesta", "fiestas/arrollado", "Arrollado", 1.8),
+             ("fiesta", "fiestas/arrollado-plato", "Arrollado", 1.8),
              ("fiesta", "fiestas/arrollado-atun", "Arrollado de atún", 1.8),
              ("fiesta_txt", ["Matambre", "Vitel toné", "Lengua", "Ensalada rusa", "Arrollado", "¡y más!"], None, 3.2),
              ("fiesta_txt", ["Encargá", "con tiempo"], "En el local o por WhatsApp", 2.6)],
  "menu": [("fiesta_txt", ["Tu menú de fiestas,", "resuelto"], None, 2.2),
           ("fiesta", "fiestas/matambre", "Matambre", 1.7),
           ("fiesta", "fiestas/vitel-tone", "Vitel toné", 1.7),
-          ("fiesta", "fiestas/arrollado", "Arrollado primavera", 1.7),
+          ("fiesta", "fiestas/arrollado-plato", "Arrollado primavera", 1.7),
           ("fiesta", "fiestas/arrollado-atun", "Arrollado de atún", 1.7),
           ("fiesta", "fiestas/lengua", "Lengua a la vinagreta", 1.7),
           ("fiesta", "sesion/LaPresumida_Producto_008", "Lasaña para el 25", 1.7),
-          ("fiesta_txt", ["24 y 31 de diciembre", "abrimos hasta", "las 15:30"], "Florida · Beccar", 2.6),
+          ("fiesta_txt", ["24 y 31", "cerramos", "a las 15:30"], "Florida · Beccar", 2.6),
           ("fiesta_txt", ["Encargá", "con tiempo"], "En el local o por WhatsApp", 2.4)],
+ "horario": [("fiesta_big", ["Hacé tu pedido", "con", "anticipación"], "Fiestas en La Presumida", 3.2),
+             ("fiesta", "fiestas/matambre", "24 y 31 de diciembre", 1.8),
+             ("fiesta_txt", ["24 y 31", "cerramos", "a las 15:30"], "Florida · Beccar", 3.0),
+             ("fiesta", "fiestas/vitel-tone", "Encargá con tiempo", 1.8),
+             ("fiesta_txt", ["Pedí en el local", "o por WhatsApp"], None, 2.4),
+             ("fiesta_txt", ["¡Felices Fiestas!"], "Te esperamos en La Presumida", 2.2)],
  "faltan": [("tarjeta", ["Faltan dos semanas", "para Navidad"], 2.2),
             ("foto", "../sesion/LaPresumida_Producto_005", [("Vos: \"todavía\nhay tiempo\"", 760, 110, True)], 2.2),
             ("foto", "../sesion/LaPresumida_Producto_013", [("El 23 a la noche:", 800, 110, False)], 1.6),
@@ -124,10 +130,12 @@ def tarjeta_fiesta(foto, label):
     return base
 
 
-def texto_fiesta(lineas, sub=None):
+def texto_fiesta(lineas, sub=None, grande=False):
     base = fondo_fiesta(); dd = ImageDraw.Draw(base)
     logo_club(base, W // 2, 470, 260)
     tam = 118 if len(lineas) <= 3 else (96 if len(lineas) <= 5 else 88)
+    if grande:
+        return titulo_fiesta(base, dd, lineas, sub)
     alto = len(lineas) * int(tam * 1.3); y = 960 - alto // 2 + 80
     dd.rounded_rectangle((90, y - 70, W - 90, y + alto + (140 if sub else 40)), 50, fill=(250, 243, 230), outline=(214, 175, 92), width=8)
     for k, t in enumerate(lineas):
@@ -135,6 +143,23 @@ def texto_fiesta(lineas, sub=None):
         dd.text(((W - w) / 2, y + k * int(tam * 1.3)), t, font=f, fill=TERRA)
     if sub:
         f = sans(54, "Medium"); w = dd.textlength(sub, font=f); dd.text(((W - w) / 2, y + alto + 20), sub, font=f, fill=TX)
+    f = serif(76, 650, it=True); t = "Felices Fiestas"; w = dd.textlength(t, font=f); dd.text(((W - w) / 2, 150), t, font=f, fill=(240, 205, 130))
+    return base
+
+
+def titulo_fiesta(base, dd, lineas, sub):
+    ORO = (214, 175, 92)
+    tams = [min(165, int(1800 / max(1, len(t)))) for t in lineas]
+    tams = [92 if t == "con" else z for t, z in zip(lineas, tams)]
+    alto = sum(int(z * 1.18) for z in tams); y = 1010 - alto // 2
+    dd.rounded_rectangle((70, y - 110, W - 70, y + alto + 190), 56, fill=(250, 243, 230), outline=ORO, width=10)
+    dd.rounded_rectangle((96, y - 84, W - 96, y + alto + 164), 42, outline=ORO, width=3)
+    for k, t in enumerate(lineas):
+        f = serif(tams[k], 700, it=(t == "con")); w = dd.textlength(t, font=f)
+        dd.text(((W - w) / 2, y), t, font=f, fill=TERRA if t != "con" else (150, 110, 50)); y += int(tams[k] * 1.18)
+    dd.line((W // 2 - 170, y + 30, W // 2 + 170, y + 30), fill=ORO, width=5)
+    if sub:
+        f = sans(56, "Medium"); w = dd.textlength(sub, font=f); dd.text(((W - w) / 2, y + 62), sub, font=f, fill=TX)
     f = serif(76, 650, it=True); t = "Felices Fiestas"; w = dd.textlength(t, font=f); dd.text(((W - w) / 2, 150), t, font=f, fill=(240, 205, 130))
     return base
 
@@ -149,8 +174,8 @@ def burbuja(im, lado, t, y):
 
 def cuadros(clave):
     for paso in SERIE[clave]:
-        if paso[0] == "fiesta_txt":
-            _, lineas, sub, dur = paso; base = texto_fiesta(lineas, sub); n = int(dur * FPS)
+        if paso[0] in ("fiesta_txt", "fiesta_big"):
+            _, lineas, sub, dur = paso; base = texto_fiesta(lineas, sub, paso[0] == "fiesta_big"); n = int(dur * FPS)
             for i in range(n):
                 z = 1 + 0.03 * i / n; ox, oy = int(W * (z - 1) / 2), int(H * (z - 1) / 2)
                 yield base.resize((int(W * z), int(H * z))).crop((ox, oy, ox + W, oy + H))

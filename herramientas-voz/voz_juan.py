@@ -38,14 +38,29 @@ def main():
     import torch, torchaudio as ta
     _load = torch.load
     torch.load = lambda *a, **k: _load(*a, **{**k, "map_location": torch.device("cpu")})  # modelo guardado en GPU
-    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
-    modelo = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+    modo = pendientes[0].get("modo") or os.environ.get("VOZ_MODO", "clonada")
+    if modo == "argentina":
+        from chatterbox.vc import ChatterboxVC
+        modelo = ChatterboxVC.from_pretrained(device="cpu")
+    else:
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        modelo = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     for p in pendientes:
         print("procesando", p["salida"], flush=True)
         trozos = []
         for i, f in enumerate(frases(p["texto"])):
-            w = modelo.generate(f, language_id="es", audio_prompt_path="/tmp/ref-juan.wav",
-                                exaggeration=float(p.get("exageracion", 0.8)), cfg_weight=float(p.get("cfg", 0.3)))
+            if modo == "argentina":
+                # 1) voz porteña (Piper es_AR), 2) bajar el tono a voz de hombre, 3) pasarla al timbre de Juan
+                subprocess.run(["piper", "--model", "voces/es_AR-daniela-high.onnx", "--output_file", "/tmp/base.wav",
+                                "--length_scale", str(p.get("velocidad", 0.92))], input=f.encode(), check=True)
+                semi = float(p.get("semitonos", -5))
+                fac = 2 ** (semi / 12)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/base.wav", "-af",
+                                f"asetrate=22050*{fac:.4f},aresample=22050,atempo={1/fac:.4f}", "/tmp/base-grave.wav"], check=True)
+                w = modelo.generate("/tmp/base-grave.wav", target_voice_path="/tmp/ref-juan.wav")
+            else:
+                w = modelo.generate(f, language_id="es", audio_prompt_path="/tmp/ref-juan.wav",
+                                    exaggeration=float(p.get("exageracion", 0.8)), cfg_weight=float(p.get("cfg", 0.3)))
             ruta = f"/tmp/fr{i}.wav"; ta.save(ruta, w, modelo.sr); trozos.append(ruta)
             print("  frase", i, f[:50], f"{dur(ruta):.1f}s", flush=True)
         sil = "/tmp/sil.wav"

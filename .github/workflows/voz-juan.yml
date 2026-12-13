@@ -17,7 +17,10 @@ jobs:
       - name: Instalar
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
-          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts cryptography
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts cryptography piper-tts
+          mkdir -p voces
+          curl -sL -o voces/es_AR-daniela-high.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_AR/daniela/high/es_AR-daniela-high.onnx"
+          curl -sL -o voces/es_AR-daniela-high.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_AR/daniela/high/es_AR-daniela-high.onnx.json"
       - name: Generar
         env:
           IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}

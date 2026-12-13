@@ -45,19 +45,19 @@ def main():
         trozos = []
         for i, f in enumerate(frases(p["texto"])):
             w = modelo.generate(f, language_id="es", audio_prompt_path="/tmp/ref-juan.wav",
-                                exaggeration=float(p.get("exageracion", 0.55)), cfg_weight=float(p.get("cfg", 0.4)))
+                                exaggeration=float(p.get("exageracion", 0.8)), cfg_weight=float(p.get("cfg", 0.3)))
             ruta = f"/tmp/fr{i}.wav"; ta.save(ruta, w, modelo.sr); trozos.append(ruta)
             print("  frase", i, f[:50], f"{dur(ruta):.1f}s", flush=True)
         sil = "/tmp/sil.wav"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={modelo.sr}:cl=mono", "-t", str(p.get("pausa", 0.35)), sil], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={modelo.sr}:cl=mono", "-t", str(p.get("pausa", 0.2)), sil], check=True)
         open("/tmp/l.txt", "w").write("".join(f"file '{t}'\nfile '{sil}'\n" for t in trozos))
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "/tmp/l.txt", "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "44100", "/tmp/voz.wav"], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "/tmp/l.txt", "-af", "loudnorm=I=-13:TP=-1", "-ar", "44100", "/tmp/voz.wav"], check=True)
         dv, dvid = dur("/tmp/voz.wav"), dur(p["video"])
         total = max(dvid, dv + 1.0); extra = max(0, total - dvid)
         tiene_audio = bool(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", p["video"]]).strip())
         filtro = ((f"[0:v]tpad=stop_mode=clone:stop_duration={extra:.2f},trim=0:{total:.2f}[v];" if extra > 0.05 else f"[0:v]trim=0:{total:.2f},setpts=PTS-STARTPTS[v];")
-                  + (f"[0:a]apad,atrim=0:{total:.2f},volume={p.get('vol_musica', 0.22)}[m];" if tiene_audio else f"anullsrc=r=44100:cl=stereo,atrim=0:{total:.2f}[m];")
-                  + f"[1:a]adelay=400|400,volume=1.4,apad,atrim=0:{total:.2f}[vo];"
+                  + (f"[0:a]apad,atrim=0:{total:.2f},volume={p.get('vol_musica', 0.16)}[m];" if tiene_audio else f"anullsrc=r=44100:cl=stereo,atrim=0:{total:.2f}[m];")
+                  + f"[1:a]adelay=300|300,volume=1.9,apad,atrim=0:{total:.2f}[vo];"
                   f"[m][vo]amix=inputs=2:normalize=0,afade=t=out:st={total-1.2:.2f}:d=1.2[a]")
         os.makedirs(os.path.dirname(p["salida"]) or ".", exist_ok=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p["video"], "-i", "/tmp/voz.wav", "-filter_complex", filtro,

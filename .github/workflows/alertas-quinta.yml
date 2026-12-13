@@ -1,0 +1,26 @@
+name: Quinta - alerta de calor y fechas libres
+on:
+  workflow_dispatch:
+    inputs:
+      forzar_calendario: {description: "generar el calendario hoy aunque no sea lunes/jueves", required: false, default: ""}
+  schedule:
+    - cron: '17 11 * * *'   # 8:17 hora Argentina
+permissions:
+  contents: write
+concurrency: { group: alertas-quinta, cancel-in-progress: false }
+jobs:
+  alertas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - name: Alertas
+        env:
+          FORZAR_CALENDARIO: ${{ github.event.inputs.forzar_calendario }}
+        run: python3 quinta-ig/alertas/alertas.py
+      - name: Guardar
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add quinta-ig/alertas quinta-ig/publicador/cola.json
+          git commit -qm "Alertas de la quinta [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 6; done

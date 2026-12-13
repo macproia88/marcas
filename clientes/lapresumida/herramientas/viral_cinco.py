@@ -132,7 +132,7 @@ def cuadros(clave):
             continue
         if paso[0] == "tarjeta":
             _, lineas, dur = paso; base = fondo_club()[0]; n = int(dur * FPS); logo_club(base, W // 2, 560, 230)
-            y0 = 820 if len(lineas) < 4 else (760 if len(lineas) == 4 else (700 if len(lineas) == 5 else 630))
+            y0 = 820 if len(lineas) < 4 else (760 if len(lineas) == 4 else (700 if len(lineas) == 5 else 705))
             for i in range(n):
                 im = base.copy(); dr = ImageDraw.Draw(im)
                 for k, t in enumerate(lineas):

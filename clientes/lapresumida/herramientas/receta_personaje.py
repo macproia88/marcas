@@ -26,10 +26,19 @@ _BASE = None
 _CACHE = {}
 
 
-def chica(alto, ang=0.0, flip=False):
+_PLATO = None
+
+
+def chica(alto, ang=0.0, flip=False, plato=False):
     """El personaje del afiche (misma cara siempre) al alto pedido, inclinado ang grados y espejado si flip."""
-    global _BASE
+    global _BASE, _PLATO
     if _BASE is None: _BASE = Image.open(os.path.join(B, "personaje", "presumida.png")).convert("RGBA")
+    if plato:
+        if _PLATO is None: _PLATO = Image.open(os.path.join(B, "personaje", "presumida-plato.png")).convert("RGBA")
+        k = (alto, "plato")
+        if k not in _CACHE: _CACHE[k] = _PLATO.resize((int(_PLATO.width * alto / _PLATO.height), alto), Image.LANCZOS)
+        im = _CACHE[k]
+        return im.rotate(ang, resample=Image.BICUBIC, expand=True) if abs(ang) > 0.2 else im
     k = (alto, flip)
     if k not in _CACHE:
         b = _BASE
@@ -44,9 +53,11 @@ def chica(alto, ang=0.0, flip=False):
 def suave(t): t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
 
 
-def poner(L, alto, x, dy=0, ang=0.0, flip=False):
-    """Pega el personaje con el centro en x, apoyado abajo (dy negativo = salta)."""
-    c = chica(alto, ang, flip); L.paste(c, (int(x - c.width / 2), int(H - c.height + 70 + dy)), c)
+def poner(L, alto, x, dy=0, ang=0.0, flip=False, sx=1.0, plato=False, sy=1.0):
+    """Pega el personaje con el centro en x, apoyado abajo (dy negativo = salta). sx<1 = está girando; sy = aplasta/estira."""
+    c = chica(alto, ang, flip, plato)
+    if abs(sx - 1) > 0.01 or abs(sy - 1) > 0.01: c = c.resize((max(2, int(c.width * sx)), max(2, int(c.height * sy))), Image.LANCZOS)
+    L.paste(c, (int(x - c.width / 2), int(H - c.height + 70 + dy)), c)
     return c
 
 
@@ -125,13 +136,32 @@ def cuadros():
             for l in ls: centro(d, l, y, f, TERRA); y += 112
             k = suave(t / 0.45); destino = 300 if izq else W - 300
             x = (-250 + k * (destino + 250)) if izq else (W + 250 - k * (W + 250 - destino))
-            gesto = n % 3
-            dy = salto(t, 0.3, 30) if t < 0.45 else (-55 * abs(math.sin(math.pi * (t - 0.45) / 0.5)) if gesto == 0 and t < 1.45 else 0)
-            ang = (6 * math.sin((t - 0.45) * 6) if gesto == 1 else 2.5 * math.sin(t * 3)) if t >= 0.45 else (-7 if izq else 7)
-            poner(L, 660, x, dy=dy, ang=ang, flip=izq)
+            gesto = n % 3; sx, sy, fl = 1.0, 1.0, izq; dy, ang = 0, 0.0
+            if t < 0.45: dy = salto(t, 0.3, 30); ang = -7 if izq else 7
+            elif gesto == 0:  # salto con aplastada al caer
+                f = (t - 0.45) / 0.55
+                if f < 1: dy = -80 * math.sin(math.pi * f)
+                elif f < 1.25: sy = 1 - 0.08 * math.sin(math.pi * (f - 1) / 0.25); sx = 1 + 0.05 * math.sin(math.pi * (f - 1) / 0.25)
+                ang = 2 * math.sin(t * 3)
+            elif gesto == 1:  # bamboleo rápido, como diciendo "¡eso!"
+                ang = 9 * math.sin((t - 0.45) * 11) * max(0, 1 - (t - 0.45) / 1.6)
+            else:  # giro sobre sí misma
+                f = (t - 0.6) / 0.7
+                if 0 <= f <= 1:
+                    c_ = math.cos(2 * math.pi * f); sx = max(0.06, abs(c_)); fl = izq if c_ >= 0 else not izq
+                ang = 2 * math.sin(t * 3) if f > 1 else 0
+            poner(L, 660, x, dy=dy, ang=ang, flip=fl, sx=sx, sy=sy)
             if t > 0.6:
                 gx = 520 if izq else 80; globo(L, dice, gx, 1230, "izq" if izq else "der")
             yield L
+    # 3b) ¡y quedan así!: sube desde abajo con el plato en las manos y lo muestra
+    for i in range(int(3.4 * FPS)):
+        t = i / FPS; L = base0.copy(); d = ImageDraw.Draw(L)
+        centro(d, "¡Y quedan así!", 230, serif(120, 700), TERRA)
+        k = suave(t / 0.7); dy = (1 - k) * 900 - (45 * abs(math.sin(math.pi * (t - 0.7) / 0.5)) if 0.7 < t < 1.7 else 0)
+        poner(L, 1240, W / 2, dy=dy, ang=3 * math.sin(t * 3.5) if t > 0.7 else 0, plato=True)
+        if t > 1.0: globo(L, "¡Mirá qué pinta!", 80, 470)
+        yield L
     # 4) plato final: cruza corriendo y se planta señalando el plato
     ph = tenir(cargar(FOTO_FINAL, W, H), 0.25)
     for i in range(int(3.4 * FPS)):

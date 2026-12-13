@@ -39,14 +39,14 @@ SERIE = {
           ("foto", "raviolon-jamon-ricota", [("2. Revolver fuerte", 640, 104, False), ("Movelos suave,\ncon cuchara de madera", 920, 80, True)], 2.8),
           ("foto", "plato-ravioles-tuco", [("3. Dejarlos de más", 640, 104, False), ("Cuando flotan, probalos\ny sacalos", 920, 80, True)], 2.8),
           ("foto", "raviolones-tres-masas", [("Guardalo para\nel domingo", 780, 120, False)], 2.0)],
- "navidad": [("tarjeta", ["Ya podés encargar", "tu mesa de Navidad"], 2.4),
+ "navidad": [("fiesta_txt", ["Ya podés encargar", "tu mesa", "de Navidad"], None, 2.4),
              ("fiesta", "fiestas/matambre", "Matambre", 2.0),
              ("fiesta", "fiestas/vitel-tone", "Vitel toné", 2.0),
+             ("fiesta_txt", ["Lengua", "a la vinagreta"], None, 1.8),
              ("fiesta", "fiestas/arrollado", "Arrollado", 1.8),
              ("fiesta", "fiestas/arrollado-atun", "Arrollado de atún", 1.8),
-             ("tarjeta", ["Matambre", "Vitel toné", "Lengua", "Ensalada rusa", "Arrollado", "¡y más!"], 3.4),
-             ("foto", "plato-ravioles-tuco-3", [("Y las pastas\npara el 24 y el 25", 760, 104, True)], 2.0),
-             ("foto", "raviolones-tres-masas", [("Encargá con tiempo", 800, 110, False), ("En el local o por WhatsApp", 1000, 74, True)], 2.4)],
+             ("fiesta_txt", ["Matambre", "Vitel toné", "Lengua", "Ensalada rusa", "Arrollado", "¡y más!"], None, 3.2),
+             ("fiesta_txt", ["Encargá", "con tiempo"], "En el local o por WhatsApp", 2.6)],
  "faltan": [("tarjeta", ["Faltan dos semanas", "para Navidad"], 2.2),
             ("foto", "../sesion/LaPresumida_Producto_005", [("Vos: \"todavía\nhay tiempo\"", 760, 110, True)], 2.2),
             ("foto", "../sesion/LaPresumida_Producto_013", [("El 23 a la noche:", 800, 110, False)], 1.6),
@@ -114,6 +114,21 @@ def tarjeta_fiesta(foto, label):
     return base
 
 
+def texto_fiesta(lineas, sub=None):
+    base = fondo_fiesta(); dd = ImageDraw.Draw(base)
+    logo_club(base, W // 2, 470, 260)
+    tam = 118 if len(lineas) <= 3 else (96 if len(lineas) <= 5 else 88)
+    alto = len(lineas) * int(tam * 1.3); y = 960 - alto // 2 + 80
+    dd.rounded_rectangle((90, y - 70, W - 90, y + alto + (140 if sub else 40)), 50, fill=(250, 243, 230), outline=(214, 175, 92), width=8)
+    for k, t in enumerate(lineas):
+        f = serif(tam, 700, it=(t.startswith("¡"))); w = dd.textlength(t, font=f)
+        dd.text(((W - w) / 2, y + k * int(tam * 1.3)), t, font=f, fill=TERRA)
+    if sub:
+        f = sans(54, "Medium"); w = dd.textlength(sub, font=f); dd.text(((W - w) / 2, y + alto + 20), sub, font=f, fill=TX)
+    f = serif(76, 650, it=True); t = "Felices Fiestas"; w = dd.textlength(t, font=f); dd.text(((W - w) / 2, 150), t, font=f, fill=(240, 205, 130))
+    return base
+
+
 def burbuja(im, lado, t, y):
     d = ImageDraw.Draw(im); f = sans(78, "Medium"); w = d.textlength(t, font=f)
     x0 = 90 if lado == "izq" else W - 90 - w - 80
@@ -124,6 +139,12 @@ def burbuja(im, lado, t, y):
 
 def cuadros(clave):
     for paso in SERIE[clave]:
+        if paso[0] == "fiesta_txt":
+            _, lineas, sub, dur = paso; base = texto_fiesta(lineas, sub); n = int(dur * FPS)
+            for i in range(n):
+                z = 1 + 0.03 * i / n; ox, oy = int(W * (z - 1) / 2), int(H * (z - 1) / 2)
+                yield base.resize((int(W * z), int(H * z))).crop((ox, oy, ox + W, oy + H))
+            continue
         if paso[0] == "fiesta":
             _, foto, label, dur = paso; base = tarjeta_fiesta(foto, label); n = int(dur * FPS)
             for i in range(n):

@@ -17,13 +17,19 @@ BORDO, ROSA, DORADO, TX, MU = (122, 40, 46), (196, 140, 135), (176, 138, 72), (5
 
 
 def serif(s, w=500, it=False):
-    f = ImageFont.truetype(os.path.join(FU, "Cormorant-Italic.ttf" if it else "Cormorant.ttf"), s)
-    try: f.set_variation_by_axes([w])
+    # Tipografía tipo Instagram (sans geométrica, números normales) para todo La Presumida.
+    s = int(s * 0.82)
+    f = ImageFont.truetype(os.path.join(FU, "DMSans-Italic.ttf" if it else "DMSans.ttf"), s)
+    try: f.set_variation_by_axes([14, min(800, max(500, w))])
     except Exception: pass
     return f
 
 
-def sans(s, n="Medium"): return ImageFont.truetype(os.path.join(FU, f"Inter-{n}.otf"), s)
+def sans(s, n="Medium"):
+    f = ImageFont.truetype(os.path.join(FU, "DMSans.ttf"), s)
+    try: f.set_variation_by_axes([14, {"Light": 300, "Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}.get(n, 500)])
+    except Exception: pass
+    return f
 
 
 def foto(nombre, w, h, fx=0.5, fy=0.5, zoom=1.0):

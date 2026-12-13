@@ -540,6 +540,8 @@ def main():
         if not ult: salto("ya_respondida"); continue
         edad = (ahora - fecha(ult["created_time"])).total_seconds()
         if edad < ESPERA_SEG or edad > VENTANA_HS * 3600: salto("espera"); continue
+        # Si lo último es solo un saludo ("Buenas tardes!"), esperar más: casi siempre está escribiendo la consulta (13/12 Noelia).
+        if edad < 150 and re.fullmatch(r"\W*(hola+|buen[oa]s?( d[ií]as| tardes| noches)?|qu[eé] tal|holis)\W*", (ult.get("message") or "").strip().lower()): salto("espera_saludo"); continue
         if any(t in (m.get("message") or "") for m in msgs for t in NO_CLIENTE): salto("prospeccion"); continue   # prospección, no cliente
         cliente = next((p for p in (c.get("participants") or {}).get("data", []) if p.get("username") != YO), {})
         pid = cliente.get("id")
@@ -583,6 +585,14 @@ def main():
                 k = m.group(1).lower(); resp = resp[:m.start()].rstrip()
                 cuales = (FOTOS["dia"][:3] + FOTOS["casa"][:2] + FOTOS["interior"]) if k == "ambas" else (FOTOS["casa"][:2] + FOTOS["interior"]) if k == "casa" else list(FOTOS[k])
                 if k in ("dia", "ambas"): cuales.append("video-dia.mp4")   # video de la quinta de día (pedido de Juan 8/12)
+            # Antes de mandar: si el cliente escribió algo nuevo mientras pensábamos, no mandar; se rehace con todo en la próxima vuelta.
+            try:
+                _nuevo = next((m for m in (get(c["id"], fields="messages.limit(5){id,from}").get("messages") or {}).get("data", [])
+                               if (m.get("from") or {}).get("username") != YO), None)
+            except Exception:
+                _nuevo = None
+            if _nuevo and _nuevo.get("id") != ult.get("id"):
+                log["ultimo"].pop(clave, None); salto("mensaje_nuevo_rehacer"); continue
             post(f"{IG}/messages", recipient=json.dumps({"id": pid}), message=json.dumps({"text": resp[:950]}))
             enviados += 1
             for f in cuales:

@@ -64,6 +64,9 @@ def llamar(metodo, ruta, **params):
 PAGES = "https://macproia88.github.io/marcas/"
 
 
+COLABORADORES = []
+
+
 def url_de(m):
     if m.startswith("http"):
         return m
@@ -123,23 +126,29 @@ def contenedor(m, tipo, texto=None, en_carrusel=False):
         p["caption"] = texto
     if UBICACION and tipo != "STORY" and not en_carrusel:
         p["location_id"] = UBICACION
+    if COLABORADORES and tipo != "STORY" and not en_carrusel:
+        p["collaborators"] = json.dumps(COLABORADORES[:3])
     if ETIQUETAS and tipo == "POST" and not en_carrusel and not es_video(m):
         p["user_tags"] = json.dumps([{"username": u, "x": round(0.2 + 0.6 * i / max(1, len(ETIQUETAS) - 1), 2), "y": 0.9}
                                      for i, u in enumerate(ETIQUETAS)])
     try:
         cid = crear(p)
-    except Exception:
-        if "user_tags" not in p:
+    except Exception as e:
+        if "collaborators" not in p and "user_tags" not in p:
             raise
-        p.pop("user_tags")  # si una etiqueta falla, se publica igual sin etiquetas
+        if "collaborators" in p:
+            print(f"  Colaboradores rechazados ({str(e)[:80]}): se publica sin invitarlos")
+        p.pop("collaborators", None)
+        p.pop("user_tags", None)  # si una etiqueta falla, se publica igual sin etiquetas
         cid = crear(p)
     esperar(cid)  # siempre: si se publica antes de que esté listo da "Media ID is not available"
     return cid
 
 
 def publicar(item):
-    global ETIQUETAS, UBICACION
+    global ETIQUETAS, UBICACION, COLABORADORES
     ETIQUETAS = item.get("etiquetas") or []
+    COLABORADORES = item.get("colaboradores") or []
     UBICACION = str(item.get("ubicacion") or CUENTA.get("ubicacion") or "")
     tipo, media = item["tipo"].upper(), item["media"]
     if tipo == "CARRUSEL":

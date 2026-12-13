@@ -48,6 +48,15 @@ SERIE = {
              ("fiesta", "fiestas/arrollado-atun", "Arrollado de atún", 1.8),
              ("fiesta_txt", ["Matambre", "Vitel toné", "Lengua", "Ensalada rusa", "Arrollado", "¡y más!"], None, 3.2),
              ("fiesta_txt", ["Encargá", "con tiempo"], "En el local o por WhatsApp", 2.6)],
+ "menu": [("fiesta_txt", ["Tu menú de fiestas,", "resuelto"], None, 2.2),
+          ("fiesta", "fiestas/matambre", "Matambre", 1.7),
+          ("fiesta", "fiestas/vitel-tone", "Vitel toné", 1.7),
+          ("fiesta", "fiestas/arrollado", "Arrollado primavera", 1.7),
+          ("fiesta", "fiestas/arrollado-atun", "Arrollado de atún", 1.7),
+          ("fiesta", "fiestas/lengua", "Lengua a la vinagreta", 1.7),
+          ("fiesta", "sesion/LaPresumida_Producto_008", "Lasaña para el 25", 1.7),
+          ("fiesta_txt", ["24 y 31 de diciembre", "abrimos hasta", "las 15:30"], "Florida · Beccar", 2.6),
+          ("fiesta_txt", ["Encargá", "con tiempo"], "En el local o por WhatsApp", 2.4)],
  "faltan": [("tarjeta", ["Faltan dos semanas", "para Navidad"], 2.2),
             ("foto", "../sesion/LaPresumida_Producto_005", [("Vos: \"todavía\nhay tiempo\"", 760, 110, True)], 2.2),
             ("foto", "../sesion/LaPresumida_Producto_013", [("El 23 a la noche:", 800, 110, False)], 1.6),
@@ -122,7 +131,7 @@ def texto_fiesta(lineas, sub=None):
     alto = len(lineas) * int(tam * 1.3); y = 960 - alto // 2 + 80
     dd.rounded_rectangle((90, y - 70, W - 90, y + alto + (140 if sub else 40)), 50, fill=(250, 243, 230), outline=(214, 175, 92), width=8)
     for k, t in enumerate(lineas):
-        f = serif(tam, 700, it=(t.startswith("¡"))); w = dd.textlength(t, font=f)
+        f = serif(min(tam, int(1650 / max(1, len(t)))), 700, it=(t.startswith("¡"))); w = dd.textlength(t, font=f)
         dd.text(((W - w) / 2, y + k * int(tam * 1.3)), t, font=f, fill=TERRA)
     if sub:
         f = sans(54, "Medium"); w = dd.textlength(sub, font=f); dd.text(((W - w) / 2, y + alto + 20), sub, font=f, fill=TX)

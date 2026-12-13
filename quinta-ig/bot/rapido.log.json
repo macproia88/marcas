@@ -111,7 +111,7 @@
    "errores": 5
   },
   "2026-12-13": {
-   "enviados": 15,
+   "enviados": 16,
    "nada": 8,
    "errores": 0
   }
@@ -1200,16 +1200,19 @@
   "09b72813fbf0": "0e1d25efb6df9282",
   "6792b6bea6e7": "82df7d030aa820d6",
   "a9a047e01d4d": "9a2ece70fd754b4b",
-  "915e898a448d": "af2dca4ae699632b"
+  "915e898a448d": "af2dca4ae699632b",
+  "bd6f951b383d": "1eb667df3a9c0fa7"
  },
- "actualizado": "2026-12-13 14:43",
+ "actualizado": "2026-12-13 15:04",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 2,
   "ya_procesada": 15,
-  "ya_respondida": 33
+  "ya_respondida": 32,
+  "espera": 1,
+  "tibio": 1,
+  "comentario": 1
  },
- "revisado": "2026-12-13 15:02",
+ "revisado": "2026-12-13 15:04",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1442,7 +1445,8 @@
   "87a49c8e2f55": "2026-12-13",
   "280224cb413c": "2026-12-13",
   "e2997d8d2545": "2026-12-13",
-  "881328aaaf09": "2026-12-13"
+  "881328aaaf09": "2026-12-13",
+  "ab984f79adb1": "2026-12-13"
  },
  "diag_cifrado": {
   "iv": "FeVkpH+7HZ45q7w9",
@@ -1545,7 +1549,8 @@
   "18101964008679817": "2026-12-12",
   "18087995966538328": "2026-12-12",
   "18182109340449193": "2026-12-13",
-  "18191293618418615": "2026-12-13"
+  "18191293618418615": "2026-12-13",
+  "17919142995510569": "2026-12-13"
  },
  "crash": "13/12 06:59 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -1938,34 +1943,34 @@
    }
   },
   "2026-12-13": {
-   "in": 22856,
-   "out": 31863,
-   "llamadas": 38,
-   "cache_w": 395109,
-   "cache_r": 182353,
-   "usd": 0.0694,
+   "in": 24334,
+   "out": 33965,
+   "llamadas": 41,
+   "cache_w": 425502,
+   "cache_r": 197550,
+   "usd": 0.0746,
    "por_tipo": {
     "dm": {
-     "llamadas": 23,
-     "usd": 0.037
+     "llamadas": 24,
+     "usd": 0.0391
     },
     "recordatorio": {
-     "llamadas": 12,
-     "usd": 0.0267
+     "llamadas": 13,
+     "usd": 0.0291
     },
     "retomada": {
      "llamadas": 1,
      "usd": 0.0008
     },
     "comentario": {
-     "llamadas": 2,
-     "usd": 0.0051
+     "llamadas": 3,
+     "usd": 0.0058
     }
    }
   }
  },
  "costo_mes": {
-  "2026-12": 2.102
+  "2026-12": 2.108
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"
@@ -2013,7 +2018,7 @@
   "2026-12-10": 10,
   "2026-12-11": 8,
   "2026-12-12": 4,
-  "2026-12-13": 7
+  "2026-12-13": 8
  },
  "reintentos": {
   "399a92b34966": 3,

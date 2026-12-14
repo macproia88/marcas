@@ -13,7 +13,7 @@ if MARCA == "paz":
     SALIDA = os.path.join(B, "videos", "sorteo-paz.mp4"); CHICA = None
 else:
     TIT = "La Presumida"; HORAS = [("BECCAR", "9 h"), ("FLORIDA", "11 h")]; LOGO = None
-    SALIDA = os.path.join(B, "videos", "sorteo-presumida.mp4"); CHICA = os.path.join(B, "personaje", "presumida.png")
+    SALIDA = os.path.join(B, "videos", "sorteo-presumida.mp4"); CHICA = None
 
 
 def suave(t): t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)

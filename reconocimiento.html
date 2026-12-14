@@ -42,7 +42,7 @@
   document.addEventListener('DOMContentLoaded', () => Object.keys(DRAW).forEach(run));
 })();</script>
 </head><body>
-<div id="lp-upd" style="font:12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;color:#6b6b6b;text-align:right;padding:6px 16px">Última actualización: 14/12/2026 a las 10:16 (hora Argentina)</div>
+<div id="lp-upd" style="font:12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;color:#6b6b6b;text-align:right;padding:6px 16px">Última actualización: 14/12/2026 a las 10:21 (hora Argentina)</div>
 <div class="wrap"><div id="dash-root">
 <style>
 .rx{--rojo:#B5503F;--osc:#3B2E2A;--crema:#F5F2EC;--linea:#E4DDD3;--gris:#6B625C;--ok:#2F6B2F;--okf:#D4E6D0;--mal:#9A3F33;--malf:#F2D4CE;--neu:#F3EFEA;
@@ -57,7 +57,7 @@
 .rx .pills button[aria-pressed=true]{background:var(--osc);color:#fff;border-color:var(--osc)}
 .rx .top .pills button[aria-pressed=true]{background:#fff;color:var(--rojo);border-color:#fff}
 .rx .pills button:focus-visible{outline:2px solid var(--rojo);outline-offset:2px}
-.rx .prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.rx .prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .rx .prize{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--rojo);border-radius:10px;padding:14px 16px}
 .rx .prize .tag{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
 .rx .prize .win{font-size:1.35rem;font-weight:700;margin:4px 0;line-height:1.2}
@@ -87,32 +87,51 @@
 .rx .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
 .rx .empty{color:var(--gris);font-size:.85rem}
 @media (max-width:600px){.rx .top h1{font-size:1.3rem}}
+.rx .barra{position:sticky;top:0;z-index:5;background:#fff;border:1px solid var(--linea);border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px 28px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.rx .fil{display:flex;flex-direction:column;gap:6px}
+.rx .flab{font-size:.8rem;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.04em}
+.rx .pills.big button{font-size:1rem;padding:10px 18px;min-height:44px;border:2px solid var(--linea);font-weight:600}
+.rx .pills.big button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.rx .pills.big button[aria-pressed=true]::before{content:"✓ "}
+.rx .viendo{font-size:.95rem;margin:0;color:var(--osc);background:var(--crema);border-radius:8px;padding:8px 12px}
+.rx .podio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.rx .pcard{border:1px solid var(--linea);border-left:6px solid;border-radius:10px;padding:12px 14px}
+.rx .pcard h3{margin:0 0 8px;font-size:1rem}
+.rx .pcard ol{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.rx .pcard li span{color:var(--gris);font-size:.82rem;display:block}
+.rx #puntos-tabla td small{color:var(--gris);display:block;font-size:.75rem}
 .rx .lchip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
-.rx .filtros{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-@media (max-width:600px){.rx .filtros{align-items:flex-start}}
 </style>
 
 <div class="rx">
   <header class="top">
     <div><h1>Reconocimiento <span id="mes-nombre"></span></h1><p id="mes-periodo"></p></div>
-    <div class="filtros">
-      <div class="pills" id="mes-sel" role="group" aria-label="Elegir mes"></div>
-      <div class="pills" id="loc-sel" role="group" aria-label="Elegir local"></div>
-    </div>
   </header>
+
+  <nav class="barra" aria-label="Filtros">
+    <div class="fil"><span class="flab">1. Elegí el mes</span><div class="pills big" id="mes-sel" role="group" aria-label="Elegir mes"></div></div>
+    <div class="fil"><span class="flab">2. Elegí el local</span><div class="pills big" id="loc-sel" role="group" aria-label="Elegir local"></div></div>
+  </nav>
+  <p class="viendo" id="viendo"></p>
 
   <section class="prizes" id="premios"></section>
 
   <section class="card">
+    <h2>Cómo se calcula el puntaje</h2>
+    <p class="note" id="regla"></p>
+    <div class="scroll"><table id="puntos-tabla"></table></div>
+  </section>
+
+  <section class="card">
     <h2>Los 3 locales</h2>
-    <p class="note">Mismo criterio para los tres: clientes de mostrador, sin pedidos de apps. Sugestiva = todo lo que no es pasta ni comida (salsas, queso, postres, panadería, bebidas y almacén). Ratio sugestiva = unidades sugestivas vendidas ÷ clientes: 0,63 quiere decir 63 sugestivas cada 100 clientes. ★ = el mejor en ese indicador.</p>
+    <p class="note">Solo clientes de mostrador (sin pedidos de apps). <b>Sugestiva</b> = lo que se ofrece además de la pasta y la comida: salsas, queso, postres, pan, bebidas y almacén. <b>★</b> = el mejor.</p>
     <div class="legend" id="leyenda"></div>
     <div class="grid" style="margin-top:10px" id="loc-charts"></div>
   </section>
 
   <section class="card">
     <h2>Vendedoras</h2>
-    <p class="note">Gana una por local (★). Puntaje de 0 a 100 comparando con la mejor de su local: <span id="mes-pesos"></span> Las encargadas aparecen pero no compiten. Solo compiten las que atendieron <span id="mes-min"></span> tickets o más.</p>
+    <p class="note">Gana una por local (★), con la misma regla que los locales pero comparando contra la mejor de su local. Las encargadas aparecen pero no compiten. Compiten las que atendieron <span id="mes-min"></span> clientes o más. <span id="mes-pesos" hidden></span></p>
     <div class="grid" id="ven-charts"></div>
     <div class="scroll" style="margin-top:14px"><table id="ven-tabla"></table></div>
   </section>
@@ -124,7 +143,7 @@
   </section>
 
   <details>
-    <summary>Ver los 15 indicadores de cada local</summary>
+    <summary>Ver más datos de cada local (venta, reclamos, reseñas…)</summary>
     <div class="scroll" style="margin-top:10px"><table id="loc-tabla"></table></div>
     <p class="note" id="mes-nota" style="margin-top:10px"></p>
   </details>
@@ -132,10 +151,10 @@
   <details>
     <summary>Cómo se mide cada premio</summary>
     <ul>
-      <li><b>Local del mes:</b> hasta 15 indicadores; en cada uno el mejor local saca 3 puntos, el segundo 2 y el último 1. Venta y tickets contra 2025, sugestiva (ratio, % de la venta y cantidad), unidades por ticket, tickets, ticket promedio, unidades, clientes con DNI, club (altas cada 100 tickets y cantidad), reclamos y calidad en PedidosYa, reseñas de Google. Si un indicador todavía no tiene datos en el mes, no se cuenta.</li>
-      <li><b>Encargado del mes:</b> los puntos del local en sugestiva, unidades por ticket, altas al club, reclamos en apps y reseñas.</li>
-      <li><b>Ventas del mes:</b> una ganadora por local, con el puntaje de la sección Vendedoras.</li>
-      <li><b>Producción del mes:</b> provisorio, el local con menos reclamos de calidad cada 1.000 pedidos de PedidosYa.</li>
+      <li hidden><b>Local del mes:</b> hasta 15 indicadores; en cada uno el mejor local saca 3 puntos, el segundo 2 y el último 1. Venta y tickets contra 2025, sugestiva (ratio, % de la venta y cantidad), unidades por ticket, tickets, ticket promedio, unidades, clientes con DNI, club (altas cada 100 tickets y cantidad), reclamos y calidad en PedidosYa, reseñas de Google. Si un indicador todavía no tiene datos en el mes, no se cuenta.</li>
+      <li hidden><b>Encargado del mes:</b> los puntos del local en sugestiva, unidades por ticket, altas al club, reclamos en apps y reseñas.</li>
+      
+      <li><b>Una sola regla para locales y vendedoras:</b> sugestivas por cliente 50%, unidades por cliente 20%, kilos por cliente 15% y altas al club cada 100 clientes 15%. En cada indicador el mejor saca el 100% de ese peso y los demás, en proporción. El local compite contra los otros dos locales; cada vendedora, contra las de su local.</li><li>Octubre se premió con la regla anterior (15 indicadores del local) y queda así.</li>
     </ul>
   </details>
 </div>
@@ -181,6 +200,11 @@
         .sort((a, b) => b.puntaje - a.puntaje).map((v) => ({ ...v, posicion: compite(v) ? ++n : '—' }));
     });
   };
+  const W0 = { sug_100: 0.5, u_tk: 0.2, kg_tk: 0.15, altas_club_100: 0.15 };
+  const NOMW = { sug_100: 'Sugestivas por cliente', u_tk: 'Unidades por cliente', kg_tk: 'Kilos por cliente', altas_club_100: 'Altas al club cada 100 clientes' };
+  const FW = { sug_100: (x) => f2(x / 100), u_tk: f2, kg_tk: f2, altas_club_100: f1 };
+  const puntajeLocal = (L) => { const cols = Object.keys(W0); const mx = Object.fromEntries(cols.map((c) => [c, Math.max(...L.map((l) => Number(l[c])))]));
+    return L.map((l) => ({ local: l.local, det: Object.fromEntries(cols.map((c) => [c, W0[c] * Number(l[c]) / mx[c] * 100])), mx })).map((o) => ({ ...o, total: Math.round(Object.values(o.det).reduce((a, b) => a + b, 0) * 10) / 10 })); };
   const top = (P, k) => { const vs = P.filter((p) => ok(p[k])); if (!vs.length) return null; const m = Math.max(...vs.map((p) => p[k])); const w = vs.filter((p) => p[k] === m).map((p) => NOM[p.local]); return { quien: w.join(' y ') + (w.length > 1 ? ' (empate)' : ''), pts: m }; };
 
   // ---------- gráfico de barras horizontales ----------
@@ -216,18 +240,32 @@
     document.querySelectorAll('#mes-sel button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === MES)));
     document.querySelectorAll('#loc-sel button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === LOC)));
     const { P, maxT, maxE } = puntos(L), R = ranking(V, m.pesos, min);
+    document.getElementById('viendo').textContent = 'Estás viendo: ' + m.nombre + ' (' + (m.periodo || '') + ') · ' + (LOC ? NOM[LOC] : 'los 3 locales');
     const LS = LOC ? [LOC] : LOCS;
 
     // premios
     const pr = document.getElementById('premios'); pr.replaceChildren();
     const card = (tag, win, sub) => { const c = el('div', { class: 'prize' }); c.append(el('div', { class: 'tag' }, tag), el('div', { class: 'win' }, win), el('div', { class: 'sub' }, sub)); pr.append(c); };
-    const tl = top(P, 'total'), te = top(P, 'enc'), tc = top(P, 'cal');
-    card('Local del mes', tl.quien, tl.pts + ' puntos de ' + maxT);
-    card('Encargado del mes', te.quien, te.pts + ' puntos de ' + maxE);
+    const misma = L.every((l) => ok(l.kg_tk) && ok(l.u_tk));
+    const PL = misma ? puntajeLocal(L) : null;
+    if (misma) { const b = Math.max(...PL.map((p) => p.total)); const w = PL.filter((p) => p.total === b);
+      card('Local del mes', w.map((p) => NOM[p.local]).join(' y '), 'Puntaje ' + f1(b) + ' de 100. ' + PL.filter((p) => p.total !== b).sort((a, c) => c.total - a.total).map((p) => NOM[p.local] + ' ' + f1(p.total)).join(' · ') + '.'); }
+    else { const tl = top(P, 'total'); card('Local del mes', tl.quien, tl.pts + ' puntos de ' + maxT + ' (regla de octubre: 15 indicadores).'); }
     const g1 = R.filter((r) => r.posicion === 1);
-    card('Ventas del mes · una por local', g1.map((r) => r.vendedora).join(' · '), g1.map((r) => NOM[r.local] + ' ' + f1(r.puntaje)).join(' · ') + ' (puntaje de 100)');
-    if (tc) { const lc = L.find((l) => tc.quien.startsWith(NOM[l.local])); card('Producción del mes', tc.quien, (lc ? f1(lc.calidad_1000) : '—') + ' reclamos de calidad cada 1.000 pedidos (provisorio)'); }
-    else card('Producción del mes', 'Sin datos todavía', 'Falta cargar los reclamos de calidad de PedidosYa del mes.');
+    card('Vendedora del mes · una por local', g1.map((r) => r.vendedora.split(' ')[0]).join(' · '), g1.map((r) => NOM[r.local] + ': ' + r.vendedora.split(' ')[0] + ' ' + f1(r.puntaje) + ' de 100').join(' · '));
+    // tabla del puntaje
+    document.getElementById('regla').innerHTML = misma ? 'Una sola regla para los locales y para las vendedoras. Se miran 4 cosas: <b>sugestivas por cliente (50%)</b>, unidades por cliente (20%), kilos por cliente (15%) y altas al club cada 100 clientes (15%). En cada una, el mejor se lleva todos los puntos de ese peso y los demás, en proporción a lo que hicieron. Ejemplo: si el mejor vende 0,80 sugestivas por cliente y otro 0,64, el segundo saca 0,64 ÷ 0,80 = 80% de los 50 puntos = 40 puntos.' : 'En octubre el local del mes se eligió con 15 indicadores (3 puntos al mejor, 2 al segundo, 1 al tercero). Desde noviembre se usa la misma regla que para las vendedoras.';
+    const pt0 = document.getElementById('puntos-tabla'); pt0.replaceChildren();
+    if (misma) {
+      const hh = el('tr'); ['Qué se mide', 'Peso', ...LOCS.map((k) => NOM[k])].forEach((x) => hh.append(el('th', {}, x))); pt0.append(el('thead')); pt0.tHead.append(hh);
+      const bb = el('tbody'); pt0.append(bb);
+      Object.keys(W0).forEach((c) => { const r = el('tr'); r.append(el('td', {}, NOMW[c]), el('td', {}, Math.round(W0[c] * 100) + ' puntos'));
+        LOCS.forEach((k) => { const l = L.find((x) => x.local === k), p = PL.find((x) => x.local === k), td = el('td');
+          td.append(document.createTextNode(f1(p.det[c]) + ' puntos' + (Number(l[c]) === p.mx[c] ? ' ★' : ''))); td.append(el('small', {}, 'hizo ' + FW[c](Number(l[c])))); r.append(td); });
+        bb.append(r); });
+      const rt = el('tr', { class: 'loc' }); rt.append(el('td', {}, 'Total'), el('td', {}, '100 puntos'));
+      LOCS.forEach((k) => rt.append(el('td', {}, f1(PL.find((x) => x.local === k).total) + ' puntos'))); bb.append(rt);
+    }
 
     // leyenda
     const lg = document.getElementById('leyenda'); lg.replaceChildren();
@@ -241,14 +279,14 @@
       const vs = rows.map((l) => f(Number(l[k]))), b = dir > 0 ? Math.max(...vs) : Math.min(...vs);
       return rows.map((l, i) => ({ l: NOM[l.local], v: vs[i], c: COL[l.local], star: vs[i] === b, o: LOC && LOC !== l.local ? 0.3 : 1 }));
     };
-    const pts = LOCS.map((k) => P.find((p) => p.local === k)).filter(Boolean), mt = Math.max(...pts.map((p) => p.total));
-    mini(lcont, 'Puntos para local del mes (de ' + maxT + ')', null, pts.map((p) => ({ l: NOM[p.local], v: p.total, c: COL[p.local], star: p.total === mt, o: LOC && LOC !== p.local ? 0.3 : 1 })), num);
-    mini(lcont, 'Ratio sugestiva: unidades sugestivas ÷ clientes', ord.map((l) => NOM[l.local] + ': 1 cada ' + f2(100 / l.sug_100) + ' clientes').join(' · '), fl('sug_100', (x) => x / 100), f2);
+    const pts = LOCS.map((k) => (misma ? PL : P).find((p) => p.local === k)).filter(Boolean), mt = Math.max(...pts.map((p) => p.total));
+    mini(lcont, misma ? 'Puntaje del local (de 100)' : 'Puntos para local del mes (de ' + maxT + ')', null, pts.map((p) => ({ l: NOM[p.local], v: p.total, c: COL[p.local], star: p.total === mt, o: LOC && LOC !== p.local ? 0.3 : 1 })), misma ? f1 : num);
+    mini(lcont, 'Sugestivas por cliente', '0,63 = 63 sugestivas cada 100 clientes', fl('sug_100', (x) => x / 100), f2);
     mini(lcont, '% de la venta que es sugestiva', null, fl('sug_pct'), pc);
-    mini(lcont, 'Ticket promedio de mostrador', null, fl(nuevo ? 'tp_vend' : 'ticket_promedio'), pesos);
-    mini(lcont, 'Unidades por ticket', null, fl('unidades_100', (x) => x / 100), f2);
-    if (nuevo) mini(lcont, 'Kilos por ticket', null, fl('kg_tk'), f2);
-    mini(lcont, 'Venta contra 2025', 'Mismos días del año anterior', fl('crec_venta', (x) => x * 100), (x) => (x >= 0 ? '+' : '') + f1(x) + '%');
+    mini(lcont, 'Ticket promedio', null, fl(nuevo ? 'tp_vend' : 'ticket_promedio'), pesos);
+    mini(lcont, 'Unidades por cliente', null, fl('unidades_100', (x) => x / 100), f2);
+    if (nuevo) mini(lcont, 'Kilos por cliente', null, fl('kg_tk'), f2);
+    mini(lcont, 'Venta contra el año pasado', 'Mismos días de 2025', fl('crec_venta', (x) => x * 100), (x) => (x >= 0 ? '+' : '') + f1(x) + '%');
     mini(lcont, 'Altas al club cada 100 clientes', null, fl('altas_club_100'), f1);
 
     // vendedoras
@@ -257,11 +295,21 @@
     const lab = (r) => r.vendedora.split(' ')[0] + (!compite(r) ? ' *' : '');
     const fila = (r, v) => ({ l: lab(r), v, c: COL[r.local], star: r.posicion === 1, o: compite(r) ? 1 : 0.35 });
     const lo = LOC ? L.find((l) => l.local === LOC) : null;
+    if (!LOC) {
+      vc.className = 'podio';
+      LOCS.forEach((k) => { const c = el('div', { class: 'pcard' }); c.style.borderLeftColor = COL[k]; c.append(el('h3', {}, NOM[k] + ': las 3 mejores'));
+        const ol = el('ol'); R.filter((r) => r.local === k && compite(r)).slice(0, 3).forEach((r, i) => { const li = el('li'); li.append(document.createTextNode((i === 0 ? '★ ' : '') + r.vendedora + ' · ' + f1(r.puntaje) + ' de 100'));
+          li.append(el('span', {}, f2(r.sug_100 / 100) + ' sugestivas por cliente · ticket ' + (ok(r.tp_vend) ? pesos(r.tp_vend) : '—'))); ol.append(li); });
+        c.append(ol); vc.append(c); });
+      const hn = el('div', { class: 'hint' }, 'Elegí un local arriba para ver los gráficos de cada vendedora.'); hn.style.gridColumn = '1/-1'; vc.append(hn);
+    } else {
+    vc.className = 'grid';
     mini(vc, 'Puntaje (de 100)', '★ ganadora del local · * no compite', [...rs].sort((a, b) => b.puntaje - a.puntaje).map((r) => fila(r, r.puntaje)), f1, { lw: 110 });
-    mini(vc, 'Ratio sugestiva: unidades sugestivas ÷ clientes', lo ? 'Línea: el ratio del local' : null, [...rs].sort((a, b) => b.sug_100 - a.sug_100).map((r) => fila(r, Number(r.sug_100) / 100)), f2, { lw: 110, ref: lo && nuevo ? lo.sug_100 / 100 : null });
+    mini(vc, 'Sugestivas por cliente', lo ? 'Línea: el promedio del local' : null, [...rs].sort((a, b) => b.sug_100 - a.sug_100).map((r) => fila(r, Number(r.sug_100) / 100)), f2, { lw: 110, ref: lo && nuevo ? lo.sug_100 / 100 : null });
     if (nuevo) mini(vc, 'Ticket promedio', lo ? 'Línea: el promedio del local' : null, [...rs].sort((a, b) => b.tp_vend - a.tp_vend).map((r) => fila(r, Number(r.tp_vend))), pesos, { lw: 110, ref: lo ? lo.tp_vend : null });
+    }
     const t = document.getElementById('ven-tabla'); t.replaceChildren();
-    const hd = ['#', 'Vendedora', 'Puntaje', 'Ratio sugestiva (unidades ÷ clientes)', '1 sugestiva cada', 'Unidades por ticket', 'Kilos por ticket', 'Ticket promedio', '% venta sugestiva', 'Altas club cada 100', 'Tickets'];
+    const hd = ['Puesto', 'Vendedora', 'Puntaje', 'Sugestivas por cliente', '1 sugestiva cada', 'Unidades por cliente', 'Kilos por cliente', 'Ticket promedio', '% venta sugestiva', 'Altas club cada 100', 'Clientes'];
     const th = el('tr'); hd.forEach((h) => th.append(el('th', {}, h))); t.append(el('thead')); t.tHead.append(th);
     const tb = el('tbody'); t.append(tb);
     const tr = (cls, cells, color) => { const x = el('tr', cls ? { class: cls } : {}); cells.forEach((c, i) => { const td = el('td', {}, c); if (i === 1 && color) { const ch = el('span', { class: 'lchip' }); ch.style.background = color; td.prepend(ch); } x.append(td); }); tb.append(x); };

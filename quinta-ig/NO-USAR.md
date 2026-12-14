@@ -25,3 +25,5 @@ El publicador los saltea solo (lista NO_USAR en publicador/publicar.py).
 - Si Juan pide explícitamente una promo con precio (ej. "domingo 6 a 250", "día de locos 120"), se publica con ese precio. Sin pedido de Juan, sigue la regla de no poner precios.
 
 - 8/12/2026: Juan pidió no usar más las fotos de la quinta de día del carrusel '2 opciones' (pasto con manguera/balde, quincho de paja visto desde atrás): movidas a quinta-ig/no-usar/. Usar solo las mejores fotos.
+
+- 13/12/2026: Juan pidió sacar de la base la foto del quincho de paja con la media sombra verde y cielo nublado (limpia-04). Movida a quinta-ig/no-usar/.

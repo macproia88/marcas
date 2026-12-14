@@ -192,7 +192,7 @@ def main():
         procesar_cuenta()
 
 
-NO_USAR = ["110k", "120k", "110.000", "120.000", "reel-chicas-voz"]
+NO_USAR = ["110k", "120k", "110.000", "120.000", "reel-chicas-voz", "limpia-04"]
 
 def procesar_cuenta():
     # El reloj NO toca cola.json (lo editamos nosotros): anota lo hecho en <cola>.hechos.json.

@@ -81,6 +81,9 @@
     <p class="note">Solo clientes de mostrador (sin pedidos de apps). <b>Sugestiva</b> = lo que se ofrece además de la pasta y la comida: salsas, queso, postres, pan, bebidas y almacén. <b>★</b> = el mejor.</p>
     <div class="legend" id="leyenda"></div>
     <div class="grid" style="margin-top:10px" id="loc-charts"></div>
+    <h3 style="margin:22px 0 4px;font-size:1.05rem">El club en cada local</h3>
+    <p class="note" id="club-nota">Solo para los locales. Datos del club (ALAX) contra los clientes y la venta de mostrador.</p>
+    <div class="grid" id="club-charts"></div>
   </section>
 
   <section class="card">
@@ -243,6 +246,14 @@
     if (nuevo) mini(lcont, 'Kilos por cliente', null, fl('kg_tk'), f2);
     mini(lcont, 'Venta contra el año pasado', 'Mismos días de 2025', fl('crec_venta', (x) => x * 100), (x) => (x >= 0 ? '+' : '') + f1(x) + '%');
     mini(lcont, 'Altas al club cada 100 clientes', null, fl('altas_club_100'), f1);
+
+    // club
+    const cc = document.getElementById('club-charts'); cc.replaceChildren();
+    const per = ord[0] && ord[0].club_periodo;
+    document.getElementById('club-nota').textContent = 'Solo para los locales. Datos del club (ALAX) contra los clientes y la venta de mostrador' + (per ? ', ' + per : '') + '.';
+    mini(cc, 'Altas nuevas al club', 'Socios nuevos que usaron el kilo de bienvenida', fl('club_altas'), num);
+    mini(cc, '% de los clientes que compran con el club', 'Compraron con su DNI', fl('club_clientes_pct'), pc);
+    mini(cc, '% de la venta que es del club', 'Lo que gastaron los socios', fl('club_venta_pct'), pc);
 
     // vendedoras
     const vc = document.getElementById('ven-charts'); vc.replaceChildren();

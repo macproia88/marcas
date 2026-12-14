@@ -117,7 +117,7 @@
   },
   "2026-12-14": {
    "enviados": 15,
-   "nada": 2,
+   "nada": 3,
    "errores": 0
   }
  },
@@ -1241,18 +1241,18 @@
   "623ebd829fd8": "a8a85a02a8970bef",
   "b0d4d32eb8f1": "193f9e3e0b957c23",
   "574f0c64039a": "402fcc1538829f85",
-  "b9750a384305": "27b122195a4010ac",
+  "b9750a384305": "097d7120ace69ded",
   "5ae7a01532b2": "ef14058fb80c2d82"
  },
- "actualizado": "2026-12-14 12:22",
+ "actualizado": "2026-12-14 13:35",
  "ultimo_error": "foto 400",
  "motivos": {
-  "espera": 2,
   "ya_respondida": 33,
   "ya_procesada": 14,
+  "espera": 1,
   "vieja": 1
  },
- "revisado": "2026-12-14 13:34",
+ "revisado": "2026-12-14 13:35",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2006,16 +2006,16 @@
    }
   },
   "2026-12-14": {
-   "in": 12197,
-   "out": 20459,
-   "llamadas": 24,
-   "cache_w": 301127,
+   "in": 12439,
+   "out": 20556,
+   "llamadas": 25,
+   "cache_w": 316183,
    "cache_r": 60224,
-   "usd": 0.0497,
+   "usd": 0.0516,
    "por_tipo": {
     "dm": {
-     "llamadas": 17,
-     "usd": 0.0335
+     "llamadas": 18,
+     "usd": 0.0355
     },
     "recordatorio": {
      "llamadas": 7,
@@ -2025,7 +2025,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 2.27
+  "2026-12": 2.272
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"

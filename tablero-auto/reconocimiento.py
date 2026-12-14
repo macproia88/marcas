@@ -44,7 +44,7 @@ def main():
     D = {'meses': meta, 'meses_orden': sorted(meta, reverse=True), 'datos': datos}
     css = (SRC / 'standalone.css').read_text(encoding='utf-8')
     d3 = (SRC / 'd3.min.js').read_text(encoding='utf-8')
-    page = (SRC / 'reconocimiento_page.html').read_text(encoding='utf-8').replace('<meta name="dash-one-writer">', '')
+    page = (SRC / 'reconocimiento_simple.html').read_text(encoding='utf-8').replace('<meta name="dash-one-writer">', '')
     out = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agenda de reconocimiento</title>
@@ -52,7 +52,7 @@ def main():
 <script>{d3}</script>
 <script>window.__REC__={json.dumps(D, ensure_ascii=False, separators=(',', ':'))};</script>
 <script>{SHIM}</script>
-</head><body><div class="wrap"><p class="note" style="text-align:right">Actualizado: {dt.datetime.now(AR).strftime("%d/%m/%Y %H:%M")}</p><div id="dash-root">
+</head><body><div class="wrap"><div id="dash-root">
 {page}
 </div></div></body></html>"""
     SALIDA.write_text(out, encoding='utf-8')

@@ -22,6 +22,7 @@
 #dash-root .rc tr.top td { font-weight: var(--cds-font-weight-medium); }
 #dash-root .rc .bar { display: inline-block; height: .5rem; border-radius: var(--cds-radius); background: var(--cds-chart-muted); vertical-align: middle; margin-right: var(--cds-gap-xs); }
 #dash-root .rc tr.top .bar { background: var(--color-ok); }
+#dash-root .rc tr.loc td { font-weight: var(--cds-font-weight-medium); background: var(--color-bg-soft, rgba(0,0,0,.04)); border-top: 2px solid var(--color-border-line); }
 #dash-root .rc tr.enc td { color: var(--cds-color-text-secondary, #777); font-style: italic; }
 #dash-root .rc .filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); margin-bottom: var(--cds-gap-md); }
 #dash-root .rc .filters button { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-md); border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); cursor: pointer; }
@@ -71,13 +72,13 @@
 
   <section class="card" id="leer">
     <h2>Cómo leer los números de venta sugestiva</h2>
-    <p class="note">Sugestiva = lo que se ofrece además de la pasta: salsas, quesos, postres, Freddo, bebidas. Se mide de dos maneras, y los dos números salen de la misma venta del mes (por eso se pueden cruzar):</p>
+    <p class="note">Sugestiva = todo lo que no es pasta ni comida: salsas, queso, postres, panadería, bebidas y almacén. Se mide igual para el local y para cada vendedora, siempre sobre los clientes de mostrador (sin pedidos de apps):</p>
     <ul class="leer">
-      <li><b>Sugestivas cada 100 clientes</b> (ej.: Yesica, Florida, <b>42,3</b>): de cada 100 clientes que atendió, les vendió 42 productos sugestivos. Mira a los <b>clientes</b>: ¿a cuántos les ofreció y les vendió algo más?</li>
-      <li><b>Sugestivas cada 100 unidades vendidas</b> (ej.: Yesica, <b>18</b>): de cada 100 productos que vendió (contando todo: pastas, tartas, salsas…), 18 fueron sugestivos. Esos mismos 100 clientes le compraron 239 productos en total (2,39 por ticket), y 42 ÷ 239 = 18%. Siempre se cumple: sugestivas cada 100 clientes ÷ (unidades por ticket × 100) = sugestivas cada 100 unidades vendidas. Mira <b>todo lo que vendió</b>: ¿qué parte de su venta es sugestiva?</li>
-      <li><b>% de la plata que es sugestiva</b> (solo en la tabla de locales; ej.: Beccar, <b>12,8%</b>): de cada $100 que vendió el local en mostrador, $12,80 fueron de productos sugestivos.</li>
+      <li><b>Sugestivas cada 100 clientes</b> (ej.: Yesica, Florida, <b>60,3</b>): de cada 100 clientes que atendió, les vendió 60 productos sugestivos, o sea 1 cada 1,66 clientes. Mira a los <b>clientes</b>: ¿a cuántos les ofreció y les vendió algo más?</li>
+      <li><b>Sugestivas cada 100 unidades vendidas</b> (ej.: Yesica, <b>25</b>): de cada 100 productos por unidad que vendió, 25 fueron sugestivos. Esos mismos 100 clientes le compraron 237 productos (2,37 por ticket), y 60 ÷ 237 = 25%. Queda como referencia y no suma puntos.</li>
+      <li><b>% de la venta que es sugestiva</b> (ej.: Beccar, <b>18,9%</b>): de cada $100 que se vendió en mostrador, $18,85 fueron de productos sugestivos. Está para el local y para cada vendedora.</li>
     </ul>
-    <p class="note">Para decirlo en el local: "Yesica vendió 42 sugestivas cada 100 clientes, y casi 1 de cada 5 productos que vendió fue sugestivo (18%)". Las dos cosas son buenas y suman puntos por separado.</p>
+    <p class="note">Para decirlo en el local: "Yesica vendió 60 sugestivas cada 100 clientes: 1 cada 1,7 clientes". El detalle por producto (queso, salsas, flan…) está en la tabla "Mismo criterio".</p>
   </section>
 
   <section class="card" id="locales">
@@ -127,7 +128,7 @@
 
   <section class="card" id="vendedoras">
     <h2>Ranking de vendedoras</h2>
-    <p class="note">Ranking parejo, una ganadora por local: todo está en proporción a los clientes que atendió cada una, así no gana la que más clientes atiende. Índice principal: <b>unidades sugestivas que vendió ÷ tickets de los clientes que atendió</b> (cuántas salsas, quesos, postres, Freddo y bebidas le vende a cada cliente; se muestra cada 100 clientes). Puntaje de 0 a 100: en cada indicador se compara contra la mejor de SU local (la mejor saca 100) y se suman con estos pesos: <b>sugestivas por cliente 50%</b>, unidades por ticket 20%, kilos por ticket 15% y altas al club 15% (el club pesa menos porque el alta la puede haber impulsado la cajera). "Sugestivas cada 100 unidades vendidas" queda en la tabla como referencia pero ya no suma: castigaba a la que vende más unidades en total. Esta fórmula rige desde noviembre; octubre queda con la que se usó para premiar ese mes (30% sugestivas por cliente, 30% sugestivas cada 100 unidades, 15% unidades, 10% kilos, 15% club). Unidades = productos por unidad; kilos = productos por peso; no se suman entre sí. Solo personas con 200 tickets o más. Las encargadas (Miriam en Florida, Pamela en Paz) figuran en la tabla pero no compiten: gana la primera que no es encargada.</p>
+    <p class="note">Ranking parejo, una ganadora por local: todo está en proporción a los clientes que atendió cada una, así no gana la que más clientes atiende. Índice principal: <b>unidades sugestivas que vendió ÷ tickets de los clientes que atendió</b> (todo lo que no es pasta ni comida: salsas, queso, postres, panadería, bebidas y almacén; se muestra cada 100 clientes de mostrador, sin pedidos de apps). Puntaje de 0 a 100: en cada indicador se compara contra la mejor de SU local (la mejor saca 100) y se suman con estos pesos: <b>sugestivas por cliente 50%</b>, unidades por ticket 20%, kilos por ticket 15% y altas al club 15% (el club pesa menos porque el alta la puede haber impulsado la cajera). "Sugestivas cada 100 unidades vendidas" queda en la tabla como referencia pero ya no suma: castigaba a la que vende más unidades en total. Esta fórmula rige desde noviembre; octubre queda con la que se usó para premiar ese mes (30% sugestivas por cliente, 30% sugestivas cada 100 unidades, 15% unidades, 10% kilos, 15% club). Unidades = productos por unidad; kilos = productos por peso; no se suman entre sí. Solo personas con 200 tickets o más. Las encargadas (Miriam en Florida, Pamela en Paz) figuran en la tabla pero no compiten: gana la primera que no es encargada.</p>
     <div class="filters" role="group" aria-label="Filtrar por local">
       <button type="button" data-loc="" aria-pressed="true">Los 3 locales</button>
       <button type="button" data-loc="Florida" aria-pressed="false">Florida</button>
@@ -146,6 +147,7 @@
           <th data-field="u_tk">Unidades por ticket</th>
           <th data-field="kg_tk">Kilos por ticket</th>
           <th data-field="puntaje">Puntaje (en su local)</th>
+          <th data-field="tp_vend">Ticket promedio (no suma)</th>
           <th data-field="tickets">Tickets (no suma)</th>
           <th data-field="unidades_mes">Unidades del mes</th>
           <th data-field="kilos_mes">Kilos</th>
@@ -155,11 +157,33 @@
     </div>
   </section>
 
+  <section class="card" id="criterio">
+    <h2>Mismo criterio para el local y cada vendedora</h2>
+    <p class="note">Todo cada 100 clientes de mostrador (tickets), sin los pedidos de apps. Sugestiva = todo lo que no es pasta ni comida: salsas, queso, postres, panadería, bebidas y almacén (crema, Freddo, alfajores); se cuentan unidades, no kilos. "1 cada" = cada cuántos clientes se vende una unidad sugestiva. Ticket promedio: venta de mostrador con los descuentos del club ya restados ÷ tickets. % sugestiva: sobre la venta de mostrador de cada una. En verde la mejor de cada local en esa columna.</p>
+    <div class="filters" id="crit-filtro" role="group" aria-label="Elegir local">
+      <button type="button" data-loc="" aria-pressed="true">Los 3 locales</button>
+      <button type="button" data-loc="Florida" aria-pressed="false">Florida</button>
+      <button type="button" data-loc="Beccar" aria-pressed="false">Beccar</button>
+      <button type="button" data-loc="Paz" aria-pressed="false">Paz</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>Local / vendedora</th><th>Tickets</th><th>Ticket promedio</th><th>Unidades por ticket</th><th>Kilos por ticket</th>
+          <th>Sugestivas cada 100 clientes</th><th>1 sugestiva cada</th><th>% de la venta que es sugestiva</th>
+          <th>Queso</th><th>Salsas</th><th>Postres</th><th>de eso, flan</th><th>Panadería</th><th>Bebidas</th><th>Almacén</th>
+        </tr></thead>
+        <tbody data-draw="t-crit"></tbody>
+      </table>
+    </div>
+    <p class="note">Queso, salsas, postres, flan, panadería, bebidas y almacén: unidades cada 100 clientes. Ejemplo: flan 8,0 = se vende un flan cada 12,5 clientes.</p>
+  </section>
+
   <section class="card" id="como">
     <h2>Cómo se mide cada premio</h2>
     <p class="note">Una sola regla para todos, así nadie discute el resultado.</p>
     <div class="how">
-      <div><h3>Local del mes</h3><ul><li>Crecimiento de la venta contra 2025</li><li>Crecimiento de tickets de mostrador contra 2025</li><li>Sugestivas cada 100 clientes (salsas, quesos, postres, Freddo, bebidas; son productos por unidad)</li><li>Sugestiva como % de la venta de mostrador</li><li>Cantidad de unidades sugestivas vendidas</li><li>Unidades por ticket (sin productos por peso: los kilos no se suman con las unidades)</li><li>Tickets de mostrador del mes (más clientes atendidos)</li><li>Ticket promedio de mostrador</li><li>Unidades vendidas en el mes (sin productos por peso)</li><li>Clientes con DNI en caja (cantidad del mes)</li><li>Altas al club cada 100 tickets</li><li>Altas al club (cantidad del mes)</li><li>Reclamos en PedidosYa cada 100 pedidos (menos es mejor)</li><li>Reseñas nuevas en Google</li><li>Reclamos de calidad cada 1.000 pedidos (menos es mejor)</li></ul></div>
+      <div><h3>Local del mes</h3><ul><li>Crecimiento de la venta contra 2025</li><li>Crecimiento de tickets de mostrador contra 2025</li><li>Sugestivas cada 100 clientes (todo lo que no es pasta ni comida: salsas, queso, postres, panadería, bebidas y almacén; productos por unidad)</li><li>Sugestiva como % de la venta de mostrador</li><li>Cantidad de unidades sugestivas vendidas</li><li>Unidades por ticket (sin productos por peso: los kilos no se suman con las unidades)</li><li>Tickets de mostrador del mes (más clientes atendidos)</li><li>Ticket promedio de mostrador</li><li>Unidades vendidas en el mes (sin productos por peso)</li><li>Clientes con DNI en caja (cantidad del mes)</li><li>Altas al club cada 100 tickets</li><li>Altas al club (cantidad del mes)</li><li>Reclamos en PedidosYa cada 100 pedidos (menos es mejor)</li><li>Reseñas nuevas en Google</li><li>Reclamos de calidad cada 1.000 pedidos (menos es mejor)</li></ul></div>
       <div><h3>Encargado del mes</h3><ul><li>Sugestivas cada 100 clientes del equipo</li><li>Unidades cada 100 clientes</li><li>Altas al club del equipo</li><li>Reclamos en apps (armado y faltantes)</li><li>Reseñas nuevas en Google</li></ul></div>
       <div><h3>Ventas del mes</h3><ul><li>Sugestivas vendidas ÷ tickets que atendió (pesa la mitad del puntaje)</li><li>Unidades por ticket (20%) y kilos por ticket (15%)</li><li>Altas al club cada 100 tickets (15%)</li><li>Se compara con las de su mismo local y gana una por local</li></ul></div>
       <div><h3>Producción del mes (a completar)</h3><ul><li>Hoy: reclamos por calidad de la comida en PedidosYa</li><li>Para premiar a una persona hace falta la planilla de producción con kilos producidos, mermas y faltantes por pastero y cocinera</li><li>Sumar asistencia y puntualidad cuando Beccar tenga reloj</li></ul></div>
@@ -330,8 +354,41 @@ dash.calc('premios', {
       const bar = document.createElement('span'); bar.className = 'bar'; bar.style.width = (r.puntaje * 0.6) + 'px';
       const t = document.createElement('span'); t.textContent = one(Number(r.puntaje));
       td.append(bar, t); tr.appendChild(td);
-      [num(Number(r.tickets)), r.unidades_mes == null ? '—' : num(Number(r.unidades_mes)), r.kilos_mes == null ? '—' : one(Number(r.kilos_mes))].forEach((t) => { const c = document.createElement('td'); c.textContent = t; tr.appendChild(c); });
+      [r.tp_vend == null ? '—' : '$' + num(Number(r.tp_vend)), num(Number(r.tickets)), r.unidades_mes == null ? '—' : num(Number(r.unidades_mes)), r.kilos_mes == null ? '—' : one(Number(r.kilos_mes))].forEach((t) => { const c = document.createElement('td'); c.textContent = t; tr.appendChild(c); });
       tb.appendChild(tr);
+    });
+  });
+  let critLoc = '';
+  document.querySelectorAll('#crit-filtro button').forEach((b) => b.addEventListener('click', () => {
+    critLoc = b.dataset.loc;
+    document.querySelectorAll('#crit-filtro button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    dash.draw('t-crit');
+  }));
+  dash.draw('t-crit', (tb) => {
+    tb.replaceChildren();
+    const V = dash.data('vendedoras'), L = dash.data('locales');
+    if (V.status !== 'ok' || L.status !== 'ok' || !L.data.length || L.data[0].queso_100 == null) {
+      const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 15;
+      td.textContent = 'Este mes no tiene el detalle con este criterio (arranca en noviembre).'; tr.appendChild(td); tb.appendChild(tr); return; }
+    const two = (x) => d3.format('.2f')(x).replace('.', ',');
+    const cols = [['tickets', (r) => num(Number(r.tickets_mostrador_rk))], ['tp_vend', (r) => '$' + num(Number(r.tp_vend))], ['u_tk', (r) => two(r.u_tk)], ['kg_tk', (r) => two(r.kg_tk)],
+      ['sug_100', (r) => one(r.sug_100)], ['cada', (r) => r.sug_100 > 0 ? two(100 / r.sug_100) + ' clientes' : '—'], ['sug_pct', (r) => es(pct(r.sug_pct))],
+      ...['queso', 'salsas', 'postres', 'flan', 'pan', 'bebidas', 'almacen'].map((g) => [g + '_100', (r) => one(r[g + '_100'])])];
+    const better = { cada: 'sug_100', tickets: null };
+    ['Florida', 'Beccar', 'Paz'].filter((x) => !critLoc || x === critLoc).forEach((loc) => {
+      const l = L.data.find((x) => x.local === loc); if (!l) return;
+      const vs = V.data.filter((v) => v.local === loc && v.tp_vend != null).sort((a, b) => b.sug_100 - a.sug_100);
+      const comp = vs.filter((v) => Number(v.tickets) >= 200);
+      const add = (r, name, cls) => {
+        const tr = document.createElement('tr'); if (cls) tr.className = cls;
+        const td0 = document.createElement('td'); td0.textContent = name; tr.appendChild(td0);
+        cols.forEach(([k, f]) => { const td = document.createElement('td'); td.textContent = f(r);
+          const key = k in better ? better[k] : k;
+          if (cls !== 'loc' && key && comp.length > 1 && Number(r.tickets) >= 200 && r[key] === Math.max(...comp.map((v) => v[key]))) td.className = 'best';
+          tr.appendChild(td); });
+        tb.appendChild(tr); };
+      add(l, loc + ' (local)', 'loc');
+      vs.forEach((v) => add(v, v.vendedora + (v.rol === 'encargada' ? ' (encargada)' : '') + (Number(v.tickets) < 200 ? ' (menos de 200 tickets)' : ''), ''));
     });
   });
 })();

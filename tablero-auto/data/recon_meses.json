@@ -5,13 +5,13 @@
   "nota": "En verde el mejor de cada columna, en rojo el último. Venta y tickets: del 1 al 29/11 contra los mismos días de 2025. Club: kilos de bienvenida cada 100 tickets de mostrador, 1 al 29/11. Sugestivas, unidades y kilos por cliente: mismo criterio para el local y cada vendedora, 1 al 29/11, informe de venta por empleado de Maxi Rest sin pedidos de apps (código 202) ni descuentos (4000), dividido por los tickets de mostrador de la venta detallada. Sugestiva = todo lo que no es pasta ni comida. Reclamos y calidad: PedidosYa, 1 al 29/11. Reseñas: Google, nuevas en noviembre (Google Maps al 30/11; las de “hace 4 semanas” pueden ser de fines de octubre). Tickets de mostrador y ticket promedio: cierres de caja y venta de Maxi Rest, 1 al 29/11, sin apps. Unidades vendidas: venta por artículo, sin productos por peso. Clientes con DNI: compras con DNI del reporte de ventas de ALAX, 1 al 29/11. Sugestiva % de la venta: plata de sugestiva ÷ venta de mostrador del mismo informe. Altas al club: kilos de bienvenida entregados del 1 al 29/11 (ALAX); por vendedora, cruzando cada alta con su ticket de Maxi Rest.",
   "periodo": "1 al 29/11 (el informe de Maxi por empleado llega al 29)",
   "pesos": {
-   "sug_100": 0.5,
-   "tp_vend": 0.15,
+   "sug_100": 0.4,
+   "tp_vend": 0.2,
    "u_tk": 0.15,
    "kg_tk": 0.1,
-   "altas_club_100": 0.1
+   "altas_club_100": 0.15
   },
-  "texto_pesos": "Sugestivas por cliente 50%, ticket promedio 15%, unidades por cliente 15%, kilos por cliente 10% y altas al club 10%.",
+  "texto_pesos": "Sugestivas por cliente 40%, ticket promedio 20%, unidades por cliente 15%, kilos por cliente 10% y altas al club 15%.",
   "min_tickets": 200
  },
  "2026-10": {
@@ -20,13 +20,13 @@
   "nota": "Octubre recalculado con la regla única. Sugestivas, unidades, kilos y ticket promedio: informes de venta por empleado y venta detallada de Maxi Rest del 1 al 25/10, mostrador sin pedidos de apps (código 202) ni descuentos (4000). En Paz, los usuarios \"LARA\" (57) y \"Paula Vanesa\" (64) se toman como Paula, como en el cálculo original de octubre. Altas al club cada 100 clientes: las del cálculo original de octubre (por vendedora) y del mes completo (por local). Venta y tickets contra 2025, reclamos y reseñas: los datos originales de octubre (no suman puntos).",
   "periodo": "1 al 25/10 (informes de Maxi por empleado)",
   "pesos": {
-   "sug_100": 0.5,
-   "tp_vend": 0.15,
+   "sug_100": 0.4,
+   "tp_vend": 0.2,
    "u_tk": 0.15,
    "kg_tk": 0.1,
-   "altas_club_100": 0.1
+   "altas_club_100": 0.15
   },
-  "texto_pesos": "Sugestivas por cliente 50%, ticket promedio 15%, unidades por cliente 15%, kilos por cliente 10% y altas al club 10%.",
+  "texto_pesos": "Sugestivas por cliente 40%, ticket promedio 20%, unidades por cliente 15%, kilos por cliente 10% y altas al club 15%.",
   "min_tickets": 200
  },
  "2026-12": {
@@ -35,13 +35,13 @@
   "lead": "",
   "min_tickets": 50,
   "pesos": {
-   "sug_100": 0.5,
-   "tp_vend": 0.15,
+   "sug_100": 0.4,
+   "tp_vend": 0.2,
    "u_tk": 0.15,
    "kg_tk": 0.1,
-   "altas_club_100": 0.1
+   "altas_club_100": 0.15
   },
-  "texto_pesos": "Sugestivas por cliente 50%, ticket promedio 15%, unidades por cliente 15%, kilos por cliente 10% y altas al club 10%.",
+  "texto_pesos": "Sugestivas por cliente 40%, ticket promedio 20%, unidades por cliente 15%, kilos por cliente 10% y altas al club 15%.",
   "nota": "Diciembre parcial, del 1 al 7/12. Sugestivas, unidades, kilos y ticket promedio: informe de venta por empleado y venta detallada de Maxi Rest, mostrador sin pedidos de apps (código 202) ni descuentos (4000). Venta y tickets contra 2025: cierres de Maxi, mismos días de la semana de 2025. Clientes con DNI y altas al club: reportes de ventas y cupones de ALAX del 1 al 7/12 (alta = kilo de bienvenida usado); por vendedora, cruzando el ticket de ALAX con el comprobante de Maxi. Reclamos, calidad y reseñas: todavía sin datos de diciembre, no suman puntos. Compiten las que atendieron 50 tickets o más en la semana. El usuario \"Mozo\" de Florida no tiene nombre y no compite."
  }
 }

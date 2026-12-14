@@ -108,7 +108,7 @@
       <li hidden><b>Local del mes:</b> hasta 15 indicadores; en cada uno el mejor local saca 3 puntos, el segundo 2 y el último 1. Venta y tickets contra 2025, sugestiva (ratio, % de la venta y cantidad), unidades por ticket, tickets, ticket promedio, unidades, clientes con DNI, club (altas cada 100 tickets y cantidad), reclamos y calidad en PedidosYa, reseñas de Google. Si un indicador todavía no tiene datos en el mes, no se cuenta.</li>
       <li hidden><b>Encargado del mes:</b> los puntos del local en sugestiva, unidades por ticket, altas al club, reclamos en apps y reseñas.</li>
       
-      <li><b>Una sola regla para locales y vendedoras:</b> sugestivas por cliente 50%, ticket promedio 15%, unidades por cliente 15%, kilos por cliente 10% y altas al club cada 100 clientes 10%. En cada indicador el mejor saca el 100% de ese peso y los demás, en proporción. El local compite contra los otros dos locales; cada vendedora, contra las de su local.</li><li>Octubre, noviembre y diciembre están calculados con esta misma regla.</li>
+      <li><b>Una sola regla para locales y vendedoras:</b> sugestivas por cliente 40%, ticket promedio 20%, unidades por cliente 15%, kilos por cliente 10% y altas al club cada 100 clientes 15%. En cada indicador el mejor saca el 100% de ese peso y los demás, en proporción. El local compite contra los otros dos locales; cada vendedora, contra las de su local.</li><li>Octubre, noviembre y diciembre están calculados con esta misma regla.</li>
     </ul>
   </details>
 </div>
@@ -209,7 +209,7 @@
     const g1 = R.filter((r) => r.posicion === 1);
     card('Vendedora del mes · una por local', g1.map((r) => r.vendedora.split(' ')[0]).join(' · '), g1.map((r) => NOM[r.local] + ': ' + r.vendedora.split(' ')[0] + ' ' + f1(r.puntaje) + ' de 100').join(' · '));
     // tabla del puntaje
-    document.getElementById('regla').innerHTML = misma ? 'Una sola regla para los locales y para las vendedoras. Se miran ' + Object.keys(W0).length + ' cosas: ' + Object.keys(W0).map((c, i) => (i === 0 ? '<b>' : '') + NOMW[c].toLowerCase() + ' (' + Math.round(W0[c] * 100) + '%)' + (i === 0 ? '</b>' : '')).join(', ') + '. En cada una, el mejor se lleva todos los puntos de ese peso y los demás, en proporción a lo que hicieron. Ejemplo: si el mejor vende 0,80 sugestivas por cliente y otro 0,64, el segundo saca 0,64 ÷ 0,80 = 80% de los 50 puntos = 40 puntos.' : 'En octubre el local del mes se eligió con 15 indicadores (3 puntos al mejor, 2 al segundo, 1 al tercero). Desde noviembre se usa la misma regla que para las vendedoras.';
+    document.getElementById('regla').innerHTML = misma ? 'Una sola regla para los locales y para las vendedoras. Se miran ' + Object.keys(W0).length + ' cosas: ' + Object.keys(W0).map((c, i) => (i === 0 ? '<b>' : '') + NOMW[c].toLowerCase() + ' (' + Math.round(W0[c] * 100) + '%)' + (i === 0 ? '</b>' : '')).join(', ') + '. En cada una, el mejor se lleva todos los puntos de ese peso y los demás, en proporción a lo que hicieron. Ejemplo: si el mejor vende 0,80 sugestivas por cliente y otro 0,64, el segundo saca 0,64 ÷ 0,80 = 80% de los 40 puntos = 32 puntos.' : 'En octubre el local del mes se eligió con 15 indicadores (3 puntos al mejor, 2 al segundo, 1 al tercero). Desde noviembre se usa la misma regla que para las vendedoras.';
     const pt0 = document.getElementById('puntos-tabla'); pt0.replaceChildren();
     if (misma) {
       const hh = el('tr'); ['Qué se mide', 'Peso', ...LOCS.map((k) => NOM[k])].forEach((x) => hh.append(el('th', {}, x))); pt0.append(el('thead')); pt0.tHead.append(hh);

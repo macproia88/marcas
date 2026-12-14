@@ -6,11 +6,16 @@ from semana import B, sans
 W, H, FPS = 1080, 1920, 30
 MARCA = sys.argv[1] if len(sys.argv) > 1 else "presumida"
 ROJO, BLANCO, AMAR, NAVY, NAVY2, GRIS = (214, 24, 36), (255, 255, 255), (255, 206, 40), (10, 20, 48), (22, 40, 86), (200, 208, 225)
+VIVO = (214, 24, 36)
+LUCES = ((40, 90, 200), (200, 40, 60), (30, 70, 160), (230, 200, 120), (60, 120, 230))
+if MARCA != "paz":  # La Presumida: amarillos y verdes
+    ROJO, AMAR, NAVY, NAVY2, GRIS = (52, 104, 44), (252, 206, 44), (44, 64, 18), (92, 112, 28), (232, 236, 200)
+    LUCES = ((240, 200, 40), (120, 170, 50), (250, 220, 90), (200, 160, 20), (90, 150, 60))
 if MARCA == "paz":
-    LUGAR = "Olivos"; HORAS = [("OLIVOS", "13 H")]; CINTA = "SORTEO NAVIDEÑO EN PASTAS PAZ · 24/12 · 13 H · GUTIÉRREZ 1186, OLIVOS · HAY QUE ESTAR PRESENTE · "
+    TITULAR = ["Confirman sorteo", "navideño en", "Pastas Paz"]; LUGAR = "Olivos"; HORAS = [("OLIVOS", "13 H")]; CINTA = "SORTEO NAVIDEÑO EN PASTAS PAZ · 24/12 · 13 H · GUTIÉRREZ 1186, OLIVOS · HAY QUE ESTAR PRESENTE · "
     LOGO = ("img", os.path.join(B, "herramientas", "logo_paz_club.png")); SALIDA = os.path.join(B, "videos", "sorteo-noticia-paz.mp4")
 else:
-    LUGAR = "zona norte"; HORAS = [("BECCAR", "9 H"), ("FLORIDA", "11 H")]; CINTA = "SORTEO NAVIDEÑO EN LA PRESUMIDA · 24/12 · BECCAR 9 H · FLORIDA 11 H · HAY QUE ESTAR PRESENTE · "
+    TITULAR = ["Confirman sorteo", "navideño en", "La Presumida"]; LUGAR = "zona norte"; HORAS = [("BECCAR", "9 H"), ("FLORIDA", "11 H")]; CINTA = "SORTEO NAVIDEÑO EN LA PRESUMIDA · 24/12 · BECCAR 9 H · FLORIDA 11 H · HAY QUE ESTAR PRESENTE · "
     LOGO = ("club", None); SALIDA = os.path.join(B, "videos", "sorteo-noticia-presumida.mp4")
 
 
@@ -22,7 +27,7 @@ def _estudio():
     for y in range(H):
         k = y / H; d.line((0, y, W, y), fill=tuple(int(NAVY[i] * (1 - k) + NAVY2[i] * k) for i in range(3)))
     luz = Image.new("RGB", (W, H), (0, 0, 0)); ld = ImageDraw.Draw(luz)
-    for x, y, r, c in ((180, 300, 160, (40, 90, 200)), (900, 420, 200, (200, 40, 60)), (540, 1500, 260, (30, 70, 160)), (120, 1200, 120, (230, 200, 120)), (960, 1150, 140, (60, 120, 230))):
+    for (x, y, r), c in zip(((180, 300, 160), (900, 420, 200), (540, 1500, 260), (120, 1200, 120), (960, 1150, 140)), LUCES):
         ld.ellipse((x - r, y - r, x + r, y + r), fill=c)
     luz = luz.filter(ImageFilter.GaussianBlur(90))
     g = Image.blend(g, Image.eval(luz, lambda v: v), 0.35)
@@ -44,7 +49,7 @@ def logo(L, cx, cy, d):
 def marco(L, t):
     d = ImageDraw.Draw(L)
     # EN VIVO + hora
-    if int(t * 2) % 2 == 0: d.ellipse((60, 92, 96, 128), fill=ROJO)
+    if int(t * 2) % 2 == 0: d.ellipse((60, 92, 96, 128), fill=VIVO)
     d.text((112, 84), "EN VIVO", font=sans(46, "Bold"), fill=BLANCO)
     hora = (datetime.datetime(2026, 12, 14, 12, 0) + datetime.timedelta(seconds=int(t))).strftime("%H:%M")
     f = sans(46, "SemiBold"); w = d.textlength(hora, font=f); d.text((W - 60 - w, 84), hora, font=f, fill=BLANCO)
@@ -98,7 +103,7 @@ def cuadros():
         s = 1 + 0.25 * (1 - suave(t / 0.35)); f = sans(int(150 * s), "Bold"); tt = "ÚLTIMO"; w = d.textlength(tt, font=f)
         d.rectangle((0, 360, W, 760), fill=ROJO)
         d.text(((W - w) / 2, 380), tt, font=f, fill=BLANCO); tt = "MOMENTO"; w = d.textlength(tt, font=f); d.text(((W - w) / 2, 560), tt, font=f, fill=AMAR)
-        titular(L, ["Confirman sorteo", "navideño en", "pastería de", LUGAR], 880, (t - 0.8) / 1.0, 96)
+        titular(L, TITULAR, 880, (t - 0.8) / 1.0, 96)
         marco(L, T + t); yield flash(L, t, 0.0, 0.2)
     T += 3.6
     # 2) requisitos con sello CONFIRMADO (3.6-11.6)

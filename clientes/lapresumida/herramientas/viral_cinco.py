@@ -97,6 +97,20 @@ SERIE = {
                ("fiesta_txt", ["Quedá como", "un genio", "estas fiestas"], None, 2.4),
                ("fiesta_txt", ["Encargá", "con tiempo"], "En el local o por WhatsApp", 2.2),
                ("fiesta_txt", ["24 y 31", "cerramos", "a las 15:30"], "Florida · Beccar", 2.8)],
+ "sorteo": [("fiesta_big", ["¡Sorteo", "navideño!"], "La Presumida · Florida · Beccar", 3.0),
+            ("fiesta_txt", ["Paso 1", "Comprá"], "en el local", 2.2),
+            ("fiesta", "fiestas/matambre", "Comprá en el local", 1.6),
+            ("fiesta_txt", ["Paso 2", "Completá", "tus datos"], "en el local", 2.4),
+            ("fiesta_txt", ["Paso 3", "Vení el 24"], "Tenés que estar presente", 2.6),
+            ("fiesta_txt", ["Sorteo 24/12", "Beccar 9 h", "Florida 11 h"], "¡Hay que estar en el local!", 3.4),
+            ("fiesta_txt", ["¡Te esperamos!"], "Felices Fiestas", 2.4)],
+ "sorteopaz": [("fiesta_big", ["¡Sorteo", "navideño!"], "Pastas Paz · Olivos", 3.0),
+            ("fiesta_txt", ["Paso 1", "Comprá"], "en el local", 2.2),
+            ("fiesta", "fiestas/matambre", "Comprá en el local", 1.6),
+            ("fiesta_txt", ["Paso 2", "Completá", "tus datos"], "en el local", 2.4),
+            ("fiesta_txt", ["Paso 3", "Vení el 24"], "Tenés que estar presente", 2.6),
+            ("fiesta_txt", ["Sorteo 24/12", "13 h", "en Olivos"], "Gutiérrez 1186 · ¡hay que estar!", 3.4),
+            ("fiesta_txt", ["¡Te esperamos!"], "Felices Fiestas", 2.4)],
  "faltan": [("tarjeta", ["Faltan dos semanas", "para Navidad"], 2.2),
             ("foto", "../sesion/LaPresumida_Producto_005", [("Vos: \"todavía\nhay tiempo\"", 760, 110, True)], 2.2),
             ("foto", "../sesion/LaPresumida_Producto_013", [("El 23 a la noche:", 800, 110, False)], 1.6),
@@ -258,7 +272,7 @@ def cuadros(clave):
                 for k, (t, y, s, it) in enumerate(textos):
                     if k == 0 or i > 0.35 * FPS: texto(im, t, y, serif(s, 650, it=it), TERRA)
                 yield im
-    if clave in ("menu", "mesa", "pasos", "el25", "quientrae"): return
+    if clave in ("menu", "mesa", "pasos", "el25", "quientrae", "sorteo", "sorteopaz"): return
     c = cierre()
     for i in range(int(2.2 * FPS)): yield Image.blend(Image.new("RGB", (W, H), CREMA), c, min(1, i / 8))
 

@@ -1229,9 +1229,10 @@
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
   "ya_respondida": 36,
-  "ya_procesada": 14
+  "ya_procesada": 14,
+  "espera": 1
  },
- "revisado": "2026-12-13 21:11",
+ "revisado": "2026-12-13 21:13",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2036,7 +2037,7 @@
   "2026-12-10": 5,
   "2026-12-11": 20,
   "2026-12-12": 6,
-  "2026-12-13": 5
+  "2026-12-13": 6
  },
  "solicitudes_error": "other: TimeoutError ",
  "recordatorios": {

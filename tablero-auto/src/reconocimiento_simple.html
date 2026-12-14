@@ -158,8 +158,8 @@
     });
   };
   let W0 = { sug_100: 0.5, u_tk: 0.2, kg_tk: 0.15, altas_club_100: 0.15 };
-  const NOMW = { tp_vend: 'Ticket promedio', sug_100: 'Sugestivas por cliente', u_tk: 'Unidades por cliente', kg_tk: 'Kilos por cliente', altas_club_100: 'Altas al club cada 100 clientes' };
-  const FW = { tp_vend: pesos, sug_100: (x) => f2(x / 100), u_tk: f2, kg_tk: f2, altas_club_100: f1 };
+  const NOMW = { club_clientes_pct: '% de clientes con club', club_venta_pct: '% de la venta con club', tp_vend: 'Ticket promedio', sug_100: 'Sugestivas por cliente', u_tk: 'Unidades por cliente', kg_tk: 'Kilos por cliente', altas_club_100: 'Altas al club cada 100 clientes' };
+  const FW = { club_clientes_pct: pc, club_venta_pct: pc, tp_vend: pesos, sug_100: (x) => f2(x / 100), u_tk: f2, kg_tk: f2, altas_club_100: f1 };
   const puntajeLocal = (L) => { const cols = Object.keys(W0); const mx = Object.fromEntries(cols.map((c) => [c, Math.max(...L.map((l) => Number(l[c])))]));
     return L.map((l) => ({ local: l.local, det: Object.fromEntries(cols.map((c) => [c, W0[c] * Number(l[c]) / mx[c] * 100])), mx })).map((o) => ({ ...o, total: Math.round(Object.values(o.det).reduce((a, b) => a + b, 0) * 10) / 10 })); };
   const top = (P, k) => { const vs = P.filter((p) => ok(p[k])); if (!vs.length) return null; const m = Math.max(...vs.map((p) => p[k])); const w = vs.filter((p) => p[k] === m).map((p) => NOM[p.local]); return { quien: w.join(' y ') + (w.length > 1 ? ' (empate)' : ''), pts: m }; };
@@ -203,7 +203,7 @@
     // premios
     const pr = document.getElementById('premios'); pr.replaceChildren();
     const card = (tag, win, sub) => { const c = el('div', { class: 'prize' }); c.append(el('div', { class: 'tag' }, tag), el('div', { class: 'win' }, win), el('div', { class: 'sub' }, sub)); pr.append(c); };
-    W0 = m.pesos;
+    W0 = m.pesos_local || m.pesos;
     const misma = L.every((l) => Object.keys(W0).every((c) => ok(l[c])));
     const PL = misma ? puntajeLocal(L) : null;
     if (misma) { const b = Math.max(...PL.map((p) => p.total)); const w = PL.filter((p) => p.total === b);
@@ -212,7 +212,7 @@
     const g1 = R.filter((r) => r.posicion === 1);
     card('Vendedora del mes · una por local', g1.map((r) => r.vendedora.split(' ')[0]).join(' · '), g1.map((r) => NOM[r.local] + ': ' + r.vendedora.split(' ')[0] + ' ' + f1(r.puntaje) + ' de 100').join(' · '));
     // tabla del puntaje
-    document.getElementById('regla').innerHTML = misma ? 'Una sola regla para los locales y para las vendedoras. Se miran ' + Object.keys(W0).length + ' cosas: ' + Object.keys(W0).map((c, i) => (i === 0 ? '<b>' : '') + NOMW[c].toLowerCase() + ' (' + Math.round(W0[c] * 100) + '%)' + (i === 0 ? '</b>' : '')).join(', ') + '. En cada una, el mejor se lleva todos los puntos de ese peso y los demás, en proporción a lo que hicieron. Ejemplo: si el mejor vende 0,80 sugestivas por cliente y otro 0,64, el segundo saca 0,64 ÷ 0,80 = 80% de los 40 puntos = 32 puntos.' : 'En octubre el local del mes se eligió con 15 indicadores (3 puntos al mejor, 2 al segundo, 1 al tercero). Desde noviembre se usa la misma regla que para las vendedoras.';
+    document.getElementById('regla').innerHTML = misma ? 'Los locales se miden con lo mismo que las vendedoras y además con el club. Para el local se miran ' + Object.keys(W0).length + ' cosas: ' + Object.keys(W0).map((c, i) => (i === 0 ? '<b>' : '') + NOMW[c].toLowerCase() + ' (' + Math.round(W0[c] * 100) + '%)' + (i === 0 ? '</b>' : '')).join(', ') + '. Las vendedoras se miden con las 5 primeras: ' + Object.keys(m.pesos).map((c) => NOMW[c].toLowerCase() + ' ' + Math.round(m.pesos[c] * 100) + '%').join(', ') + '. En cada una, el mejor se lleva todos los puntos de ese peso y los demás, en proporción a lo que hicieron. Ejemplo: si el mejor vende 0,80 sugestivas por cliente y otro 0,64, el segundo saca 0,64 ÷ 0,80 = 80% de esos puntos.' : 'En octubre el local del mes se eligió con 15 indicadores (3 puntos al mejor, 2 al segundo, 1 al tercero). Desde noviembre se usa la misma regla que para las vendedoras.';
     const pt0 = document.getElementById('puntos-tabla'); pt0.replaceChildren();
     if (misma) {
       const hh = el('tr'); ['Qué se mide', 'Peso', ...LOCS.map((k) => NOM[k])].forEach((x) => hh.append(el('th', {}, x))); pt0.append(el('thead')); pt0.tHead.append(hh);

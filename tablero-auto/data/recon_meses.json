@@ -12,7 +12,16 @@
    "altas_club_100": 0.15
   },
   "texto_pesos": "Sugestivas por cliente 40%, ticket promedio 20%, unidades por cliente 15%, kilos por cliente 10% y altas al club 15%.",
-  "min_tickets": 200
+  "min_tickets": 200,
+  "pesos_local": {
+   "sug_100": 0.32,
+   "tp_vend": 0.16,
+   "u_tk": 0.12,
+   "kg_tk": 0.08,
+   "altas_club_100": 0.12,
+   "club_clientes_pct": 0.1,
+   "club_venta_pct": 0.1
+  }
  },
  "2026-10": {
   "nombre": "Octubre",
@@ -27,7 +36,16 @@
    "altas_club_100": 0.15
   },
   "texto_pesos": "Sugestivas por cliente 40%, ticket promedio 20%, unidades por cliente 15%, kilos por cliente 10% y altas al club 15%.",
-  "min_tickets": 200
+  "min_tickets": 200,
+  "pesos_local": {
+   "sug_100": 0.32,
+   "tp_vend": 0.16,
+   "u_tk": 0.12,
+   "kg_tk": 0.08,
+   "altas_club_100": 0.12,
+   "club_clientes_pct": 0.1,
+   "club_venta_pct": 0.1
+  }
  },
  "2026-12": {
   "nombre": "Diciembre",
@@ -42,6 +60,15 @@
    "altas_club_100": 0.15
   },
   "texto_pesos": "Sugestivas por cliente 40%, ticket promedio 20%, unidades por cliente 15%, kilos por cliente 10% y altas al club 15%.",
-  "nota": "Diciembre parcial, del 1 al 13/12. Sugestivas, unidades, kilos y ticket promedio: informe de venta por empleado y venta detallada de Maxi Rest, mostrador sin pedidos de apps (código 202) ni descuentos (4000). Venta y tickets contra 2025: cierres de Maxi, mismos días de la semana de 2025. Clientes con DNI y altas al club: reportes de ventas y cupones de ALAX del 1 al 13/12 (alta = kilo de bienvenida usado); por vendedora, cruzando el ticket de ALAX con el comprobante de Maxi. Reclamos, calidad y reseñas: todavía sin datos de diciembre, no suman puntos. Compiten las que atendieron 90 clientes o más (200 en el mes completo, en proporción a 13 días). El usuario \"Mozo\" de Florida no tiene nombre y no compite."
+  "nota": "Diciembre parcial, del 1 al 13/12. Sugestivas, unidades, kilos y ticket promedio: informe de venta por empleado y venta detallada de Maxi Rest, mostrador sin pedidos de apps (código 202) ni descuentos (4000). Venta y tickets contra 2025: cierres de Maxi, mismos días de la semana de 2025. Clientes con DNI y altas al club: reportes de ventas y cupones de ALAX del 1 al 13/12 (alta = kilo de bienvenida usado); por vendedora, cruzando el ticket de ALAX con el comprobante de Maxi. Reclamos, calidad y reseñas: todavía sin datos de diciembre, no suman puntos. Compiten las que atendieron 90 clientes o más (200 en el mes completo, en proporción a 13 días). El usuario \"Mozo\" de Florida no tiene nombre y no compite.",
+  "pesos_local": {
+   "sug_100": 0.32,
+   "tp_vend": 0.16,
+   "u_tk": 0.12,
+   "kg_tk": 0.08,
+   "altas_club_100": 0.12,
+   "club_clientes_pct": 0.1,
+   "club_venta_pct": 0.1
+  }
  }
 }

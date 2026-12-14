@@ -41,33 +41,39 @@
 .rx .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
 .rx .empty{color:var(--gris);font-size:.85rem}
 @media (max-width:600px){.rx .top h1{font-size:1.3rem}}
+.rx .lchip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.rx .filtros{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+@media (max-width:600px){.rx .filtros{align-items:flex-start}}
 </style>
 
 <div class="rx">
   <header class="top">
     <div><h1>Reconocimiento <span id="mes-nombre"></span></h1><p id="mes-periodo"></p></div>
-    <div class="pills" id="mes-sel" role="group" aria-label="Elegir mes"></div>
+    <div class="filtros">
+      <div class="pills" id="mes-sel" role="group" aria-label="Elegir mes"></div>
+      <div class="pills" id="loc-sel" role="group" aria-label="Elegir local"></div>
+    </div>
   </header>
 
   <section class="prizes" id="premios"></section>
 
   <section class="card">
     <h2>Los 3 locales</h2>
-    <p class="note">Mismo criterio para los tres: clientes de mostrador, sin pedidos de apps. Sugestiva = todo lo que no es pasta ni comida (salsas, queso, postres, panadería, bebidas y almacén). Ratio sugestiva = unidades sugestivas vendidas ÷ clientes: 0,63 quiere decir 63 sugestivas cada 100 clientes.</p>
-    <div class="grid" id="loc-charts"></div>
+    <p class="note">Mismo criterio para los tres: clientes de mostrador, sin pedidos de apps. Sugestiva = todo lo que no es pasta ni comida (salsas, queso, postres, panadería, bebidas y almacén). Ratio sugestiva = unidades sugestivas vendidas ÷ clientes: 0,63 quiere decir 63 sugestivas cada 100 clientes. ★ = el mejor en ese indicador.</p>
+    <div class="legend" id="leyenda"></div>
+    <div class="grid" style="margin-top:10px" id="loc-charts"></div>
   </section>
 
   <section class="card">
     <h2>Vendedoras</h2>
-    <p class="note">Gana una por local. Puntaje de 0 a 100 comparando con la mejor de su local: <span id="mes-pesos"></span> Las encargadas aparecen pero no compiten. Solo cuentan las que atendieron 200 tickets o más.</p>
-    <div class="pills" id="loc-sel" role="group" aria-label="Elegir local"></div>
-    <div class="grid" style="margin-top:12px" id="ven-charts"></div>
+    <p class="note">Gana una por local (★). Puntaje de 0 a 100 comparando con la mejor de su local: <span id="mes-pesos"></span> Las encargadas aparecen pero no compiten. Solo compiten las que atendieron <span id="mes-min"></span> tickets o más.</p>
+    <div class="grid" id="ven-charts"></div>
     <div class="scroll" style="margin-top:14px"><table id="ven-tabla"></table></div>
   </section>
 
   <section class="card">
     <h2>Qué le vende cada una a cada 100 clientes</h2>
-    <p class="note">Unidades cada 100 clientes. Ejemplo: flan 8 = se vende un flan cada 12 o 13 clientes. Cuanto más oscuro, mejor dentro del local.</p>
+    <p class="note">Unidades cada 100 clientes. Ejemplo: flan 8 = se vende un flan cada 12 o 13 clientes. Cuanto más oscuro, mejor dentro de su local.</p>
     <div class="scroll"><table id="prod-tabla"></table></div>
   </section>
 
@@ -80,8 +86,8 @@
   <details>
     <summary>Cómo se mide cada premio</summary>
     <ul>
-      <li><b>Local del mes:</b> 15 indicadores; en cada uno el mejor local saca 3 puntos, el segundo 2 y el último 1 (máximo 45). Venta y tickets contra 2025, sugestiva (cada 100 clientes, % de la venta y cantidad), unidades por ticket, tickets, ticket promedio, unidades, clientes con DNI, club (altas cada 100 tickets y cantidad), reclamos y calidad en PedidosYa, reseñas de Google.</li>
-      <li><b>Encargado del mes:</b> los puntos del local en sugestiva por cliente, unidades por ticket, altas al club, reclamos en apps y reseñas (máximo 15).</li>
+      <li><b>Local del mes:</b> hasta 15 indicadores; en cada uno el mejor local saca 3 puntos, el segundo 2 y el último 1. Venta y tickets contra 2025, sugestiva (ratio, % de la venta y cantidad), unidades por ticket, tickets, ticket promedio, unidades, clientes con DNI, club (altas cada 100 tickets y cantidad), reclamos y calidad en PedidosYa, reseñas de Google. Si un indicador todavía no tiene datos en el mes, no se cuenta.</li>
+      <li><b>Encargado del mes:</b> los puntos del local en sugestiva, unidades por ticket, altas al club, reclamos en apps y reseñas.</li>
       <li><b>Ventas del mes:</b> una ganadora por local, con el puntaje de la sección Vendedoras.</li>
       <li><b>Producción del mes:</b> provisorio, el local con menos reclamos de calidad cada 1.000 pedidos de PedidosYa.</li>
     </ul>
@@ -91,87 +97,107 @@
 <script>
 (() => {
   const A = window.__REC__, LOCS = ['Florida', 'Beccar', 'Paz'], NOM = { Florida: 'Florida', Beccar: 'Beccar', Paz: 'Paz / Olivos' };
-  const C = { rojo: '#B5503F', osc: '#3B2E2A', ok: '#2F6B2F', gris: '#B9AFA6', crema: '#EFE7DC' };
+  const COL = { Florida: '#B5503F', Beccar: '#2E6F8E', Paz: '#C8902A' };
   const num = (x) => d3.format(',')(Math.round(x)).replace(/,/g, '.');
   const f1 = (x) => d3.format('.1f')(x).replace('.', ',');
   const f2 = (x) => d3.format('.2f')(x).replace('.', ',');
   const pc = (x) => f1(x * 100) + '%';
   const sg = (x) => (x >= 0 ? '+' : '') + f1(x * 100) + '%';
   const pesos = (x) => '$' + num(x);
+  const ok = (x) => x !== null && x !== undefined && !Number.isNaN(Number(x));
   let MES = (() => { try { const m = new URLSearchParams(location.search).get('mes') || localStorage.getItem('recon_mes'); if (A.datos[m]) return m; } catch (e) {} return A.meses_orden[0]; })();
-  let LOC = 'Florida';
+  let LOC = '';
   const el = (t, a = {}, txt) => { const e = document.createElement(t); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); if (txt != null) e.textContent = txt; return e; };
+  const compite = (v) => !v.rol;
+  const rolTxt = (v) => v.rol === 'encargada' ? 'encargada' : v.rol === 'generico' ? 'usuario sin nombre' : '';
 
   // ---------- cálculos (mismas reglas que se usaron para premiar) ----------
+  const KP = [['crec_venta', 1], ['crec_tickets', 1], ['sug_100', 1], ['sug_pct', 1], ['sugestivas', 1], ['unidades_100', 1], ['tickets_mostrador', 1], ['ticket_promedio', 1], ['unidades', 1], ['clientes_dni', 1], ['altas_club_100', 1], ['altas_club', 1], ['reclamos_100', -1], ['resenas_google', 1], ['calidad_1000', -1]];
+  const ENC = ['sug_100', 'unidades_100', 'altas_club_100', 'reclamos_100', 'resenas_google'];
   const puntos = (L) => {
-    const kpis = [['crec_venta', 1], ['crec_tickets', 1], ['sug_100', 1], ['sug_pct', 1], ['sugestivas', 1], ['unidades_100', 1], ['tickets_mostrador', 1], ['ticket_promedio', 1], ['unidades', 1], ['clientes_dni', 1], ['altas_club_100', 1], ['altas_club', 1], ['reclamos_100', -1], ['resenas_google', 1], ['calidad_1000', -1]];
-    const enc = ['sug_100', 'unidades_100', 'altas_club_100', 'reclamos_100', 'resenas_google'];
-    const out = Object.fromEntries(L.map((r) => [r.local, { local: r.local, total: 0, enc: 0, cal: 0 }]));
-    kpis.forEach(([c, dir]) => [...L].sort((a, b) => dir * (Number(b[c]) - Number(a[c]))).forEach((r, i) => {
-      const p = L.length - i; out[r.local].total += p; if (enc.includes(c)) out[r.local].enc += p; if (c === 'calidad_1000') out[r.local].cal = p; }));
-    return Object.values(out);
+    const out = Object.fromEntries(L.map((r) => [r.local, { local: r.local, total: 0, enc: 0, cal: null }]));
+    let nT = 0, nE = 0;
+    KP.forEach(([c, dir]) => {
+      if (!L.every((r) => ok(r[c]))) return;
+      nT += 1; if (ENC.includes(c)) nE += 1;
+      [...L].sort((a, b) => dir * (Number(b[c]) - Number(a[c]))).forEach((r, i) => {
+        const p = L.length - i; out[r.local].total += p; if (ENC.includes(c)) out[r.local].enc += p; if (c === 'calidad_1000') out[r.local].cal = p; });
+    });
+    return { P: Object.values(out), maxT: nT * L.length, maxE: nE * L.length };
   };
-  const ranking = (V, W) => {
+  const ranking = (V, W, min) => {
     const cols = Object.keys(W);
     return LOCS.flatMap((L) => {
-      const xs = V.filter((v) => v.local === L && Number(v.tickets) >= 200);
+      const xs = V.filter((v) => v.local === L && Number(v.tickets) >= min);
       const mx = Object.fromEntries(cols.map((c) => [c, Math.max(...xs.map((v) => Number(v[c])))]));
       let n = 0;
       return xs.map((v) => ({ ...v, puntaje: Math.round(cols.reduce((s, c) => s + W[c] * Number(v[c]) / mx[c] * 100, 0) * 10) / 10 }))
-        .sort((a, b) => b.puntaje - a.puntaje).map((v) => ({ ...v, posicion: v.rol === 'encargada' ? 'Enc.' : ++n }));
+        .sort((a, b) => b.puntaje - a.puntaje).map((v) => ({ ...v, posicion: compite(v) ? ++n : '—' }));
     });
   };
-  const top = (P, k) => { const m = Math.max(...P.map((p) => p[k])); const w = P.filter((p) => p[k] === m).map((p) => NOM[p.local]); return { quien: w.join(' y ') + (w.length > 1 ? ' (empate)' : ''), pts: m }; };
+  const top = (P, k) => { const vs = P.filter((p) => ok(p[k])); if (!vs.length) return null; const m = Math.max(...vs.map((p) => p[k])); const w = vs.filter((p) => p[k] === m).map((p) => NOM[p.local]); return { quien: w.join(' y ') + (w.length > 1 ? ' (empate)' : ''), pts: m }; };
 
   // ---------- gráfico de barras horizontales ----------
   const barras = (box, filas, fmt, opt = {}) => {
     const W = 360, bh = 28, gap = 8, lw = opt.lw || 100, H = filas.length * (bh + gap) + (opt.ref != null ? 18 : 0);
     const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('role', 'img').attr('aria-label', opt.titulo || '');
-    const mx = d3.max(filas, (d) => d.v) || 1, x = d3.scaleLinear().domain([0, mx]).range([0, W - lw - 78]);
+    const mx = d3.max(filas, (d) => d.v) || 1, x = d3.scaleLinear().domain([0, mx]).range([0, W - lw - 86]);
     const g = svg.selectAll('g').data(filas).join('g').attr('transform', (d, i) => `translate(0,${i * (bh + gap)})`);
-    g.append('text').attr('x', 0).attr('y', bh / 2 + 4).text((d) => d.l.length > 12 ? d.l.slice(0, 11) + '…' : d.l);
-    g.append('rect').attr('x', lw).attr('y', 2).attr('height', bh - 4).attr('rx', 3).attr('width', (d) => Math.max(2, x(d.v))).attr('fill', (d) => d.c || C.osc);
-    g.append('text').attr('class', 'val').attr('x', (d) => lw + x(d.v) + 5).attr('y', bh / 2 + 4).text((d) => fmt(d.v));
+    g.append('text').attr('x', 0).attr('y', bh / 2 + 5).text((d) => d.l.length > 12 ? d.l.slice(0, 11) + '…' : d.l);
+    g.append('rect').attr('x', lw).attr('y', 2).attr('height', bh - 4).attr('rx', 3).attr('width', (d) => Math.max(2, x(Math.max(0, d.v)))).attr('fill', (d) => d.c).attr('opacity', (d) => d.o ?? 1);
+    g.append('text').attr('class', 'val').attr('x', (d) => lw + x(Math.max(0, d.v)) + 5).attr('y', bh / 2 + 5).text((d) => fmt(d.v) + (d.star ? ' ★' : ''));
     if (opt.ref != null) {
       const rx = lw + x(opt.ref), y2 = filas.length * (bh + gap);
-      svg.append('line').attr('x1', rx).attr('x2', rx).attr('y1', 0).attr('y2', y2).attr('stroke', C.rojo).attr('stroke-dasharray', '4 3').attr('stroke-width', 1.5);
-      svg.append('text').attr('x', Math.min(rx, W - 110)).attr('y', y2 + 13).attr('fill', C.rojo).style('fill', C.rojo).style('font-size', '11px').text('local: ' + fmt(opt.ref));
+      svg.append('line').attr('x1', rx).attr('x2', rx).attr('y1', 0).attr('y2', y2).attr('stroke', '#3B2E2A').attr('stroke-dasharray', '4 3').attr('stroke-width', 1.5);
+      svg.append('text').attr('x', Math.min(rx, W - 120)).attr('y', y2 + 14).style('font-size', '12px').text('local: ' + fmt(opt.ref));
     }
   };
   const mini = (cont, titulo, hint, filas, fmt, opt) => {
-    const d = el('div', { class: 'mini' }); d.append(el('h3', {}, titulo)); cont.append(d); barras(d, filas, fmt, { ...opt, titulo });
+    const d = el('div', { class: 'mini' }); d.append(el('h3', {}, titulo)); cont.append(d);
+    if (!filas.length) { d.append(el('div', { class: 'empty' }, 'Sin datos este mes.')); return; }
+    barras(d, filas, fmt, { ...opt, titulo });
     if (hint) d.append(el('div', { class: 'hint' }, hint));
   };
 
   // ---------- pintar ----------
   const pinta = () => {
-    const m = A.meses[MES], D = A.datos[MES], L = D.locales, V = D.vendedoras, nuevo = L[0] && L[0].queso_100 != null;
+    const m = A.meses[MES], D = A.datos[MES], L = D.locales, V = D.vendedoras, nuevo = L[0] && L[0].queso_100 != null, min = m.min_tickets || 200;
     document.getElementById('mes-nombre').textContent = m.nombre;
     document.getElementById('mes-periodo').textContent = 'Período: ' + (m.periodo || m.nombre);
     document.getElementById('mes-nota').innerHTML = m.nota;
     document.getElementById('mes-pesos').textContent = m.texto_pesos;
+    document.getElementById('mes-min').textContent = String(min);
     document.querySelectorAll('#mes-sel button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === MES)));
     document.querySelectorAll('#loc-sel button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === LOC)));
-    const P = puntos(L), R = ranking(V, m.pesos);
+    const { P, maxT, maxE } = puntos(L), R = ranking(V, m.pesos, min);
+    const LS = LOC ? [LOC] : LOCS;
 
     // premios
     const pr = document.getElementById('premios'); pr.replaceChildren();
     const card = (tag, win, sub) => { const c = el('div', { class: 'prize' }); c.append(el('div', { class: 'tag' }, tag), el('div', { class: 'win' }, win), el('div', { class: 'sub' }, sub)); pr.append(c); };
     const tl = top(P, 'total'), te = top(P, 'enc'), tc = top(P, 'cal');
-    card('Local del mes', tl.quien, tl.pts + ' puntos de 45');
-    card('Encargado del mes', te.quien, te.pts + ' puntos de 15');
+    card('Local del mes', tl.quien, tl.pts + ' puntos de ' + maxT);
+    card('Encargado del mes', te.quien, te.pts + ' puntos de ' + maxE);
     const g1 = R.filter((r) => r.posicion === 1);
     card('Ventas del mes · una por local', g1.map((r) => r.vendedora).join(' · '), g1.map((r) => NOM[r.local] + ' ' + f1(r.puntaje)).join(' · ') + ' (puntaje de 100)');
-    const lc = L.find((l) => tc.quien.startsWith(NOM[l.local]));
-    card('Producción del mes', tc.quien, (lc ? f1(lc.calidad_1000) : '—') + ' reclamos de calidad cada 1.000 pedidos (provisorio)');
+    if (tc) { const lc = L.find((l) => tc.quien.startsWith(NOM[l.local])); card('Producción del mes', tc.quien, (lc ? f1(lc.calidad_1000) : '—') + ' reclamos de calidad cada 1.000 pedidos (provisorio)'); }
+    else card('Producción del mes', 'Sin datos todavía', 'Falta cargar los reclamos de calidad de PedidosYa del mes.');
+
+    // leyenda
+    const lg = document.getElementById('leyenda'); lg.replaceChildren();
+    LOCS.forEach((k) => { const s = el('span'); const i = el('i'); i.style.background = COL[k]; s.append(i, document.createTextNode(NOM[k])); lg.append(s); });
 
     // locales
     const lcont = document.getElementById('loc-charts'); lcont.replaceChildren();
     const ord = LOCS.map((k) => L.find((l) => l.local === k)).filter(Boolean);
-    const best = (k, dir = 1) => { const vs = ord.map((l) => Number(l[k])); const b = dir > 0 ? Math.max(...vs) : Math.min(...vs); return (l) => Number(l[k]) === b ? C.ok : C.osc; };
-    const fl = (k, f = (x) => x, dir) => { const cb = best(k, dir); return ord.map((l) => ({ l: NOM[l.local], v: f(Number(l[k])), c: cb(l) })); };
-    mini(lcont, 'Puntos para local del mes (de 45)', null, P.map((p) => ({ l: NOM[p.local], v: p.total, c: p.total === Math.max(...P.map((q) => q.total)) ? C.ok : C.osc })).sort((a, b) => LOCS.findIndex((k) => NOM[k] === a.l) - LOCS.findIndex((k) => NOM[k] === b.l)), num);
-    mini(lcont, 'Ratio sugestiva: unidades sugestivas ÷ clientes', ord.map((l) => NOM[l.local] + ': ' + f1(l.sug_100) + '% · 1 cada ' + f2(100 / l.sug_100)).join(' · '), fl('sug_100', (x) => x / 100), f2);
+    const fl = (k, f = (x) => x, dir = 1) => {
+      const rows = ord.filter((l) => ok(l[k])); if (rows.length < ord.length) return [];
+      const vs = rows.map((l) => f(Number(l[k]))), b = dir > 0 ? Math.max(...vs) : Math.min(...vs);
+      return rows.map((l, i) => ({ l: NOM[l.local], v: vs[i], c: COL[l.local], star: vs[i] === b, o: LOC && LOC !== l.local ? 0.3 : 1 }));
+    };
+    const pts = LOCS.map((k) => P.find((p) => p.local === k)).filter(Boolean), mt = Math.max(...pts.map((p) => p.total));
+    mini(lcont, 'Puntos para local del mes (de ' + maxT + ')', null, pts.map((p) => ({ l: NOM[p.local], v: p.total, c: COL[p.local], star: p.total === mt, o: LOC && LOC !== p.local ? 0.3 : 1 })), num);
+    mini(lcont, 'Ratio sugestiva: unidades sugestivas ÷ clientes', ord.map((l) => NOM[l.local] + ': 1 cada ' + f2(100 / l.sug_100) + ' clientes').join(' · '), fl('sug_100', (x) => x / 100), f2);
     mini(lcont, '% de la venta que es sugestiva', null, fl('sug_pct'), pc);
     mini(lcont, 'Ticket promedio de mostrador', null, fl(nuevo ? 'tp_vend' : 'ticket_promedio'), pesos);
     mini(lcont, 'Unidades por ticket', null, fl('unidades_100', (x) => x / 100), f2);
@@ -179,53 +205,58 @@
     mini(lcont, 'Venta contra 2025', 'Mismos días del año anterior', fl('crec_venta', (x) => x * 100), (x) => (x >= 0 ? '+' : '') + f1(x) + '%');
     mini(lcont, 'Altas al club cada 100 clientes', null, fl('altas_club_100'), f1);
 
-    // vendedoras del local elegido
+    // vendedoras
     const vc = document.getElementById('ven-charts'); vc.replaceChildren();
-    const rs = R.filter((r) => r.local === LOC), lo = L.find((l) => l.local === LOC);
-    const color = (r) => r.posicion === 1 ? C.ok : r.posicion === 'Enc.' ? C.gris : C.osc;
-    const lab = (r) => r.vendedora.split(' ')[0] + (r.posicion === 'Enc.' ? ' (enc.)' : '');
-    mini(vc, 'Puntaje (de 100)', 'En verde, la ganadora del local', rs.map((r) => ({ l: lab(r), v: r.puntaje, c: color(r) })), f1, { lw: 110 });
-    const byS = [...rs].sort((a, b) => b.sug_100 - a.sug_100);
-    mini(vc, 'Ratio sugestiva: unidades sugestivas ÷ clientes', 'Línea roja: el ratio del local', byS.map((r) => ({ l: lab(r), v: Number(r.sug_100) / 100, c: color(r) })), f2, { lw: 110, ref: nuevo && lo ? lo.sug_100 / 100 : null });
-    if (nuevo) {
-      const byT = [...rs].sort((a, b) => b.tp_vend - a.tp_vend);
-      mini(vc, 'Ticket promedio', 'Línea roja: el promedio del local', byT.map((r) => ({ l: lab(r), v: Number(r.tp_vend), c: color(r) })), pesos, { lw: 110, ref: lo ? lo.tp_vend : null });
-    }
+    const rs = R.filter((r) => LS.includes(r.local));
+    const lab = (r) => r.vendedora.split(' ')[0] + (!compite(r) ? ' *' : '');
+    const fila = (r, v) => ({ l: lab(r), v, c: COL[r.local], star: r.posicion === 1, o: compite(r) ? 1 : 0.35 });
+    const lo = LOC ? L.find((l) => l.local === LOC) : null;
+    mini(vc, 'Puntaje (de 100)', '★ ganadora del local · * no compite', [...rs].sort((a, b) => b.puntaje - a.puntaje).map((r) => fila(r, r.puntaje)), f1, { lw: 110 });
+    mini(vc, 'Ratio sugestiva: unidades sugestivas ÷ clientes', lo ? 'Línea: el ratio del local' : null, [...rs].sort((a, b) => b.sug_100 - a.sug_100).map((r) => fila(r, Number(r.sug_100) / 100)), f2, { lw: 110, ref: lo && nuevo ? lo.sug_100 / 100 : null });
+    if (nuevo) mini(vc, 'Ticket promedio', lo ? 'Línea: el promedio del local' : null, [...rs].sort((a, b) => b.tp_vend - a.tp_vend).map((r) => fila(r, Number(r.tp_vend))), pesos, { lw: 110, ref: lo ? lo.tp_vend : null });
     const t = document.getElementById('ven-tabla'); t.replaceChildren();
     const hd = ['#', 'Vendedora', 'Puntaje', 'Ratio sugestiva (unidades ÷ clientes)', '1 sugestiva cada', 'Unidades por ticket', 'Kilos por ticket', 'Ticket promedio', '% venta sugestiva', 'Altas club cada 100', 'Tickets'];
     const th = el('tr'); hd.forEach((h) => th.append(el('th', {}, h))); t.append(el('thead')); t.tHead.append(th);
     const tb = el('tbody'); t.append(tb);
-    const fila = (cls, cells) => { const tr = el('tr', cls ? { class: cls } : {}); cells.forEach((c) => tr.append(el('td', {}, c))); tb.append(tr); };
-    if (lo && nuevo) fila('loc', ['', NOM[LOC] + ' (local)', '', f2(lo.sug_100 / 100) + ' (' + f1(lo.sug_100) + '%)', f2(100 / lo.sug_100) + ' clientes', f2(lo.u_tk), f2(lo.kg_tk), pesos(lo.tp_vend), pc(lo.sug_pct), f1(lo.altas_club_100), num(lo.tickets_mostrador_rk)]);
-    rs.forEach((r) => fila(r.posicion === 1 ? 'win' : r.posicion === 'Enc.' ? 'enc' : '', [String(r.posicion), r.vendedora + (r.posicion === 'Enc.' ? ' (encargada)' : ''), f1(r.puntaje), f2(r.sug_100 / 100) + ' (' + f1(r.sug_100) + '%)', f2(100 / r.sug_100) + ' clientes', f2(r.u_tk), f2(r.kg_tk), r.tp_vend ? pesos(r.tp_vend) : '—', r.sug_pct != null ? pc(r.sug_pct) : '—', f1(r.altas_club_100), num(r.tickets)]));
+    const tr = (cls, cells, color) => { const x = el('tr', cls ? { class: cls } : {}); cells.forEach((c, i) => { const td = el('td', {}, c); if (i === 1 && color) { const ch = el('span', { class: 'lchip' }); ch.style.background = color; td.prepend(ch); } x.append(td); }); tb.append(x); };
+    LS.forEach((k) => {
+      const l = L.find((x) => x.local === k);
+      if (l && nuevo) tr('loc', ['', NOM[k] + ' (local)', '', f2(l.sug_100 / 100), f2(100 / l.sug_100) + ' clientes', f2(l.u_tk), f2(l.kg_tk), pesos(l.tp_vend), pc(l.sug_pct), f1(l.altas_club_100), num(l.tickets_mostrador_rk)], COL[k]);
+      R.filter((r) => r.local === k).forEach((r) => tr(r.posicion === 1 ? 'win' : !compite(r) ? 'enc' : '', [r.posicion === 1 ? '★ 1' : String(r.posicion), r.vendedora + (rolTxt(r) ? ' (' + rolTxt(r) + ')' : ''), f1(r.puntaje), f2(r.sug_100 / 100), f2(100 / r.sug_100) + ' clientes', f2(r.u_tk), f2(r.kg_tk), ok(r.tp_vend) ? pesos(r.tp_vend) : '—', ok(r.sug_pct) ? pc(r.sug_pct) : '—', f1(r.altas_club_100), num(r.tickets)], COL[k]));
+    });
 
-    // productos cada 100 clientes
+    // productos
     const pt = document.getElementById('prod-tabla'); pt.replaceChildren();
-    if (!nuevo) { pt.append(el('caption', { class: 'empty' }, 'Este mes no tiene el detalle por producto (arranca en noviembre).')); }
+    if (!nuevo) pt.append(el('caption', { class: 'empty' }, 'Este mes no tiene el detalle por producto (arranca en noviembre).'));
     else {
       const G = [['queso', 'Queso rallado'], ['salsas', 'Salsas'], ['postres', 'Postres'], ['flan', 'de eso, flan'], ['pan', 'Panadería'], ['bebidas', 'Bebidas'], ['almacen', 'Almacén']];
       const h2 = el('tr'); ['', ...G.map((g) => g[1])].forEach((h) => h2.append(el('th', {}, h))); pt.append(el('thead')); pt.tHead.append(h2);
       const b2 = el('tbody'); pt.append(b2);
-      const gente = V.filter((v) => v.local === LOC && Number(v.tickets) >= 200).sort((a, b) => b.sug_100 - a.sug_100);
-      const mx = Object.fromEntries(G.map(([k]) => [k, Math.max(...gente.map((v) => v[k + '_100']), lo[k + '_100'])]));
-      const tr0 = el('tr', { class: 'loc' }); tr0.append(el('td', {}, NOM[LOC] + ' (local)')); G.forEach(([k]) => tr0.append(el('td', {}, f1(lo[k + '_100'])))); b2.append(tr0);
-      gente.forEach((v) => { const tr = el('tr'); tr.append(el('td', {}, v.vendedora));
-        G.forEach(([k]) => { const x = v[k + '_100'], a = mx[k] ? x / mx[k] : 0, td = el('td', { class: 'heat' }, f1(x));
-          td.style.background = `rgba(181,80,63,${(0.08 + a * 0.55).toFixed(2)})`; if (a > 0.75) td.style.color = '#fff'; tr.append(td); });
-        b2.append(tr); });
+      LS.forEach((k) => {
+        const l = L.find((x) => x.local === k), gente = V.filter((v) => v.local === k && Number(v.tickets) >= min).sort((a, b) => b.sug_100 - a.sug_100);
+        const mx = Object.fromEntries(G.map(([g]) => [g, Math.max(...gente.map((v) => v[g + '_100']), l[g + '_100'])]));
+        const r0 = el('tr', { class: 'loc' }); const c0 = el('td', {}, NOM[k] + ' (local)'); const ch = el('span', { class: 'lchip' }); ch.style.background = COL[k]; c0.prepend(ch); r0.append(c0);
+        G.forEach(([g]) => r0.append(el('td', {}, f1(l[g + '_100'])))); b2.append(r0);
+        const rgb = d3.rgb(COL[k]);
+        gente.forEach((v) => { const r = el('tr'); r.append(el('td', {}, v.vendedora));
+          G.forEach(([g]) => { const x = v[g + '_100'], a = mx[g] ? x / mx[g] : 0, td = el('td', { class: 'heat' }, f1(x));
+            td.style.background = `rgba(${rgb.r},${rgb.g},${rgb.b},${(0.08 + a * 0.6).toFixed(2)})`; if (a > 0.75) td.style.color = '#fff'; r.append(td); });
+          b2.append(r); });
+      });
     }
 
     // 15 indicadores
     const lt = document.getElementById('loc-tabla'); lt.replaceChildren();
-    const IND = [['Venta vs 2025', (l) => sg(l.crec_venta)], ['Tickets vs 2025', (l) => sg(l.crec_tickets)], ['Ratio sugestiva (unidades ÷ clientes)', (l) => f2(l.sug_100 / 100)], ['% de la venta sugestiva', (l) => pc(l.sug_pct)], ['Unidades sugestivas', (l) => num(l.sugestivas)], ['Unidades por ticket', (l) => f2(l.unidades_100 / 100)], ['Tickets de mostrador', (l) => num(l.tickets_mostrador)], ['Ticket promedio', (l) => pesos(l.ticket_promedio)], ['Unidades vendidas', (l) => num(l.unidades)], ['Clientes con DNI', (l) => num(l.clientes_dni)], ['Altas al club cada 100', (l) => f1(l.altas_club_100)], ['Altas al club', (l) => num(l.altas_club)], ['Reclamos cada 100 pedidos (menos es mejor)', (l) => f1(l.reclamos_100)], ['Reseñas Google', (l) => num(l.resenas_google)], ['Calidad: reclamos cada 1.000 (menos es mejor)', (l) => f1(l.calidad_1000)]];
+    const sv = (f) => (l, k) => ok(l[k]) ? f(Number(l[k])) : 'sin datos';
+    const IND = [['Venta vs 2025', 'crec_venta', sg], ['Tickets vs 2025', 'crec_tickets', sg], ['Ratio sugestiva (unidades ÷ clientes)', 'sug_100', (x) => f2(x / 100)], ['% de la venta sugestiva', 'sug_pct', pc], ['Unidades sugestivas', 'sugestivas', num], ['Unidades por ticket', 'unidades_100', (x) => f2(x / 100)], ['Tickets de mostrador', 'tickets_mostrador', num], ['Ticket promedio', 'ticket_promedio', pesos], ['Unidades vendidas', 'unidades', num], ['Clientes con DNI', 'clientes_dni', num], ['Altas al club cada 100', 'altas_club_100', f1], ['Altas al club', 'altas_club', num], ['Reclamos cada 100 pedidos (menos es mejor)', 'reclamos_100', f1], ['Reseñas Google', 'resenas_google', num], ['Calidad: reclamos cada 1.000 (menos es mejor)', 'calidad_1000', f1]];
     const h3 = el('tr'); ['Indicador', ...ord.map((l) => NOM[l.local])].forEach((h) => h3.append(el('th', {}, h))); lt.append(el('thead')); lt.tHead.append(h3);
     const b3 = el('tbody'); lt.append(b3);
-    IND.forEach(([n, f]) => { const tr = el('tr'); tr.append(el('td', {}, n)); ord.forEach((l) => tr.append(el('td', {}, f(l)))); b3.append(tr); });
+    IND.forEach(([n, k, f]) => { const r = el('tr'); r.append(el('td', {}, n)); ord.forEach((l) => r.append(el('td', {}, sv(f)(l, k)))); b3.append(r); });
   };
 
   A.meses_orden.forEach((k) => { const b = el('button', { type: 'button' }, A.meses[k].nombre); b.dataset.k = k;
     b.addEventListener('click', () => { MES = k; try { localStorage.setItem('recon_mes', k); } catch (e) {} pinta(); }); document.getElementById('mes-sel').append(b); });
-  LOCS.forEach((k) => { const b = el('button', { type: 'button' }, NOM[k]); b.dataset.k = k;
+  [['', 'Los 3 locales'], ...LOCS.map((k) => [k, NOM[k]])].forEach(([k, n]) => { const b = el('button', { type: 'button' }, n); b.dataset.k = k;
     b.addEventListener('click', () => { LOC = k; pinta(); }); document.getElementById('loc-sel').append(b); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pinta); else pinta();
 })();

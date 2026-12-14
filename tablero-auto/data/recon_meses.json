@@ -3,14 +3,15 @@
   "nombre": "Noviembre",
   "lead": "Noviembre del 1 al 29: venta, club, reclamos, reseñas, sugestiva y unidades por cliente; el ranking de vendedoras es parejo: todo en proporción a los clientes que atendió cada una, y gana una por local.",
   "nota": "En verde el mejor de cada columna, en rojo el último. Venta y tickets: del 1 al 29/11 contra los mismos días de 2025. Club: kilos de bienvenida cada 100 tickets de mostrador, 1 al 29/11. Sugestivas, unidades y kilos por cliente: mismo criterio para el local y cada vendedora, 1 al 29/11, informe de venta por empleado de Maxi Rest sin pedidos de apps (código 202) ni descuentos (4000), dividido por los tickets de mostrador de la venta detallada. Sugestiva = todo lo que no es pasta ni comida. Reclamos y calidad: PedidosYa, 1 al 29/11. Reseñas: Google, nuevas en noviembre (Google Maps al 30/11; las de “hace 4 semanas” pueden ser de fines de octubre). Tickets de mostrador y ticket promedio: cierres de caja y venta de Maxi Rest, 1 al 29/11, sin apps. Unidades vendidas: venta por artículo, sin productos por peso. Clientes con DNI: compras con DNI del reporte de ventas de ALAX, 1 al 29/11. Sugestiva % de la venta: plata de sugestiva ÷ venta de mostrador del mismo informe. Altas al club: kilos de bienvenida entregados del 1 al 29/11 (ALAX); por vendedora, cruzando cada alta con su ticket de Maxi Rest.",
-  "periodo": "1 al 29/11",
+  "periodo": "1 al 29/11 (el informe de Maxi por empleado llega al 29)",
   "pesos": {
    "sug_100": 0.5,
    "u_tk": 0.2,
    "kg_tk": 0.15,
    "altas_club_100": 0.15
   },
-  "texto_pesos": "Todo en proporción: sugestivas vendidas ÷ tickets atendidos (50%), unidades por ticket (20%), kilos por ticket (15%) y altas al club (15%). No cuenta cuántos clientes atendió."
+  "texto_pesos": "Todo en proporción: sugestivas vendidas ÷ tickets atendidos (50%), unidades por ticket (20%), kilos por ticket (15%) y altas al club (15%). No cuenta cuántos clientes atendió.",
+  "min_tickets": 200
  },
  "2026-10": {
   "nombre": "Octubre",
@@ -24,6 +25,21 @@
    "kg_tk": 0.1,
    "altas_club_100": 0.15
   },
-  "texto_pesos": "Todo en proporción: sugestivas cada 100 clientes (30%), sugestivas cada 100 unidades (30%), unidades por ticket (15%), kilos por ticket (10%) y altas al club (15%). No cuenta cuántos clientes atendió."
+  "texto_pesos": "Todo en proporción: sugestivas cada 100 clientes (30%), sugestivas cada 100 unidades (30%), unidades por ticket (15%), kilos por ticket (10%) y altas al club (15%). No cuenta cuántos clientes atendió.",
+  "min_tickets": 200
+ },
+ "2026-12": {
+  "nombre": "Diciembre",
+  "periodo": "1 al 7/12 (parcial, último informe de Maxi cargado)",
+  "lead": "",
+  "min_tickets": 50,
+  "pesos": {
+   "sug_100": 0.5,
+   "u_tk": 0.2,
+   "kg_tk": 0.15,
+   "altas_club_100": 0.15
+  },
+  "texto_pesos": "Todo en proporción: sugestivas vendidas ÷ tickets atendidos (50%), unidades por ticket (20%), kilos por ticket (15%) y altas al club (15%). No cuenta cuántos clientes atendió.",
+  "nota": "Diciembre parcial, del 1 al 7/12. Sugestivas, unidades, kilos y ticket promedio: informe de venta por empleado y venta detallada de Maxi Rest, mostrador sin pedidos de apps (código 202) ni descuentos (4000). Venta y tickets contra 2025: cierres de Maxi, mismos días de la semana de 2025. Clientes con DNI y altas al club: reportes de ventas y cupones de ALAX del 1 al 7/12 (alta = kilo de bienvenida usado); por vendedora, cruzando el ticket de ALAX con el comprobante de Maxi. Reclamos, calidad y reseñas: todavía sin datos de diciembre, no suman puntos. Compiten las que atendieron 50 tickets o más en la semana. El usuario \"Mozo\" de Florida no tiene nombre y no compite."
  }
 }

@@ -116,7 +116,7 @@
    "errores": 0
   },
   "2026-12-14": {
-   "enviados": 38,
+   "enviados": 39,
    "nada": 7,
    "errores": 0
   }
@@ -1253,17 +1253,19 @@
   "46bb3e311e5b": "abebdb4ab814a438",
   "3f5f67d735de": "70d07002942fb327",
   "65b8e14e8a8c": "e6126c247583760e",
-  "30f596edf758": "9ed7b6274f3969ea"
+  "30f596edf758": "9ed7b6274f3969ea",
+  "a9ebedfeb2dc": "a32002d004475603"
  },
- "actualizado": "2026-12-14 21:23",
+ "actualizado": "2026-12-14 21:25",
  "ultimo_error": "foto 400",
  "motivos": {
-  "ya_respondida": 29,
+  "espera": 2,
+  "ya_respondida": 28,
   "ya_procesada": 8,
-  "vieja": 11,
-  "espera": 1
+  "tibio": 1,
+  "vieja": 10
  },
- "revisado": "2026-12-14 21:23",
+ "revisado": "2026-12-14 21:25",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1508,7 +1510,8 @@
   "a6f438e72b41": "2026-12-14",
   "8fb8ba79b18d": "2026-12-14",
   "bff5a6b2d1c0": "2026-12-14",
-  "4e978e5982aa": "2026-12-14"
+  "4e978e5982aa": "2026-12-14",
+  "a9a047e01d4d": "2026-12-14"
  },
  "diag_cifrado": {
   "iv": "FeVkpH+7HZ45q7w9",
@@ -2034,26 +2037,26 @@
    }
   },
   "2026-12-14": {
-   "in": 38741,
-   "out": 57046,
-   "llamadas": 69,
-   "cache_w": 829051,
-   "cache_r": 210977,
-   "usd": 0.1381,
+   "in": 39958,
+   "out": 58298,
+   "llamadas": 71,
+   "cache_w": 844298,
+   "cache_r": 226223,
+   "usd": 0.1409,
    "por_tipo": {
     "dm": {
-     "llamadas": 45,
-     "usd": 0.0871
+     "llamadas": 46,
+     "usd": 0.0874
     },
     "recordatorio": {
-     "llamadas": 24,
-     "usd": 0.051
+     "llamadas": 25,
+     "usd": 0.0535
     }
    }
   }
  },
  "costo_mes": {
-  "2026-12": 2.358
+  "2026-12": 2.361
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"
@@ -2086,7 +2089,7 @@
   "2026-12-11": 20,
   "2026-12-12": 6,
   "2026-12-13": 6,
-  "2026-12-14": 2
+  "2026-12-14": 3
  },
  "solicitudes_error": "other: TimeoutError ",
  "recordatorios": {
@@ -2103,7 +2106,7 @@
   "2026-12-11": 8,
   "2026-12-12": 4,
   "2026-12-13": 12,
-  "2026-12-14": 12
+  "2026-12-14": 13
  },
  "reintentos": {
   "399a92b34966": 3,

@@ -206,7 +206,7 @@ def procesar_cuenta():
         if item.get("estado") != "pendiente" or item.get("id") in hechos:
             continue
         # Material con precios viejos ($110.000 / $120.000): no se publica nunca más (pedido de Juan 21/11)
-        if any(t in json.dumps(item, ensure_ascii=False) for t in NO_USAR):
+        if not item.get("ok_juan") and any(t in json.dumps(item, ensure_ascii=False) for t in NO_USAR):
             print(f"Salteado {item['id']}: tiene material con precios viejos")
             continue
         cuando = datetime.datetime.strptime(item["fecha"], "%Y-%m-%d %H:%M").replace(tzinfo=ART)

@@ -42,7 +42,8 @@ for h in hist:
 
 ahora = datetime.datetime.now(AR)
 viene = ""
-for x in sorted([x for x in cola if x["estado"] == "pendiente"], key=lambda x: x["fecha"]):
+hechos = json.load(open(os.path.join(B, "cola.hechos.json"))) if os.path.exists(os.path.join(B, "cola.hechos.json")) else {}
+for x in sorted([x for x in cola if x["estado"] == "pendiente" and x["id"] not in hechos and x["fecha"] >= ahora.strftime("%Y-%m-%d %H:%M")], key=lambda x: x["fecha"]):
     t = datetime.datetime.strptime(x["fecha"], "%Y-%m-%d %H:%M")
     rel = os.path.relpath(os.path.join(RAIZ, x["media"][0]), os.path.join(B, "propuesta"))
     es_img = rel.endswith(".jpg")

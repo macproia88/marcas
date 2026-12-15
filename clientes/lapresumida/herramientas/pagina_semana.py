@@ -91,6 +91,9 @@ Desde el 11/12 publicamos seguido y el alcance pasó a <b>{prom(desp,'reach')} p
 El video del Club fue el mejor: lo compartieron 58 personas. La gente que nos ve es de nuestra zona: Beccar, Olivos, San Isidro, Florida.</div>
 <h2>Lo que ya salió</h2>
 <table><tr><th>Cuándo</th><th>Tipo</th><th>Qué</th><th>Vistas</th><th>Alcance</th><th>Interacciones</th><th>Compartidos</th></tr>{salio}</table>
+<h2>Publicidad: a quién le llega</h2>
+<p>Público guardado en Instagram para los anuncios: <b>"Vecinos La Presumida"</b>. 8 km alrededor de Av. Maipú 3500 (en el medio de Florida y Beccar), 25 a 65 años, intereses de pasta y cocina. Entre 644.000 y 758.000 personas.</p>
+<img src="../img/publico-instagram.png" alt="Zona del público de publicidad" style="width:100%;max-width:640px;border-radius:12px;display:block">
 <h2>Lo que se va a publicar</h2>
 {viene or '<p>No hay publicaciones programadas.</p>'}
 </main>

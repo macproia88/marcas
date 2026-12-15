@@ -289,7 +289,7 @@
     const pt = document.getElementById('prod-tabla'); pt.replaceChildren();
     if (!nuevo) pt.append(el('caption', { class: 'empty' }, 'Este mes no tiene el detalle por producto (arranca en noviembre).'));
     else {
-      const G = [['queso', 'Queso rallado'], ['salsas', 'Salsas'], ['postres', 'Postres'], ['flan', 'de eso, flan'], ['pan', 'Panadería'], ['bebidas', 'Bebidas'], ['almacen', 'Almacén']];
+      const G = [['salsas', 'Salsas'], ['queso', 'Queso rallado'], ['freddo', 'Freddo'], ['postres', 'Postres'], ['flan', 'de eso, flan'], ['bebidas', 'Bebidas']];
       const h2 = el('tr'); ['', ...G.map((g) => g[1])].forEach((h) => h2.append(el('th', {}, h))); pt.append(el('thead')); pt.tHead.append(h2);
       const b2 = el('tbody'); pt.append(b2);
       LS.forEach((k) => {

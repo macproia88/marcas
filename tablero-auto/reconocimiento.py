@@ -45,6 +45,7 @@ def main():
     css = (SRC / 'standalone.css').read_text(encoding='utf-8')
     d3 = (SRC / 'd3.min.js').read_text(encoding='utf-8')
     page = (SRC / 'reconocimiento_simple.html').read_text(encoding='utf-8').replace('<meta name="dash-one-writer">', '')
+    page = page.replace('<p id="mes-periodo"></p>', '<p id="mes-periodo"></p><p class="note">Actualizado ' + dt.datetime.now(AR).strftime('%d/%m/%Y %H:%M') + '</p>', 1)
     out = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agenda de reconocimiento</title>

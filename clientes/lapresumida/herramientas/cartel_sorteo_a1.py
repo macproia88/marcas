@@ -3,12 +3,14 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from PIL import Image, ImageDraw
 import viral_cinco as v
-from reel_club import logo_club
+PAZ = v.MARCA == "paz"
+if PAZ: logo_club = v.logo_club
+else: from reel_club import logo_club
 
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PX_W, PX_H, DPI = 3508, 4967, 150          # A1 a 150 dpi
 S = PX_W / 1080; UH = PX_H / S              # diseño en "unidades" de 1080 de ancho
-ORO, BORDO, TX = v.ORO_F, (128, 30, 40), v.TX
+ORO, BORDO, TX = v.ORO_F, ((210, 50, 45) if PAZ else (128, 30, 40)), v.TX
 def u(x): return int(round(x * S))
 
 base = v.fondo_fiesta()
@@ -23,8 +25,8 @@ logo_club(fondo, PX_W // 2, u(245), u(210))
 items = [("Gran sorteo navideño", v.serif(u(62), 650, it=True), v.TERRA, 100),
          ("Jueves 24 de diciembre", v.serif(u(76), 650), v.TERRA, 108),
          ("-", None, None, 38),
-         ("Beccar · 9 h", v.serif(u(118), 700), BORDO, 135),
-         ("Florida · 11 h", v.serif(u(118), 700), BORDO, 135),
+         *([("Pastas Paz", v.serif(u(96), 700), BORDO, 125), ("a las 13 h", v.serif(u(140), 700), BORDO, 145)] if PAZ else
+           [("Beccar · 9 h", v.serif(u(118), 700), BORDO, 135), ("Florida · 11 h", v.serif(u(118), 700), BORDO, 135)]),
          ("-", None, None, 38),
          ("Se sortean", v.sans(u(56), "Medium"), TX, 74),
          ("3 cajas navideñas", v.serif(u(92), 700), v.TERRA, 120),
@@ -42,10 +44,10 @@ for t, f, col, h in items:
         d.text(((PX_W - w) / 2, u(y + 18)), pill, font=f, fill=(255, 250, 240))
     else: c(t, y, f, col)
     y += h
-c("Comprá en el local, dejá tus datos y participá", bot + 22, v.sans(u(38), "Medium"), (255, 240, 220))
+c("Gutiérrez 1186, Olivos · Comprá, dejá tus datos y participá" if PAZ else "Comprá en el local, dejá tus datos y participá", bot + 22, v.sans(u(38), "Medium"), (255, 240, 220))
 print("unidades alto", round(UH), "bot", bot)
 fondo = fondo.convert("RGB")
-out = os.path.join(B, "img", "sorteo-cartel-A1")
+out = os.path.join(B, "img", ("paz-" if PAZ else "") + "sorteo-cartel-A1")
 fondo.save(out + ".pdf", resolution=DPI); fondo.save(out + ".jpg", quality=92, dpi=(DPI, DPI))
 fondo.resize((540, int(540 * PX_H / PX_W))).save("/tmp/a1_prev.jpg", quality=85)
 print(out)

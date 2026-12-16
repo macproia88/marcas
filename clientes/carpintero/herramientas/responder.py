@@ -160,8 +160,8 @@ def main():
 
     # 2) Mensajes directos
     try:
-        convs = llamar("GET", f"{ig}/conversations", platform="instagram", limit=40,
-                       fields="id,updated_time,participants,messages.limit(12){id,from,message,created_time}").get("data", [])
+        convs = llamar("GET", f"{ig}/conversations", platform="instagram", limit=15,
+                       fields="id,updated_time,participants,messages.limit(8){id,from,message,created_time}").get("data", [])
     except Exception as e:
         convs = []
         res["errores"].append("mensajes: " + str(e)[:150])

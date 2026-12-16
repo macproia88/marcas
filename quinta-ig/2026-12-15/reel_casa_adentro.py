@@ -52,7 +52,7 @@ def seg_video(src, ini, dur, ov, out):
 if __name__ == "__main__":
     P = lambda n: os.path.join(TMP, n)
     cartel(["Así es la casa", "por dentro 🏡".replace(" 🏡", "")], 230, P("o1.png"), "Quinta El Florido · General Rodríguez")
-    cartel(["Cocina comedor"], 1500, P("o2.png"), "Cocina con horno, heladera y mesa")
+    cartel(["Cocina comedor"], 1500, P("o2.png"), "Heladera, mesa y cocina")
     cartel(["Amplia y luminosa"], 1500, P("o3.png"), "Todo a mano para cocinar y comer")
     cartel(["La habitación"], 1500, P("o4.png"), "Camas grandes · duermen hasta 5")
     cartel(["Duermen hasta 5"], 1500, P("o4b.png"), "Camas grandes y espacio de sobra")
@@ -61,8 +61,7 @@ if __name__ == "__main__":
     C = lambda n: os.path.join(SRC, n)
     segs = []
     seg_video(C("video-interior.mp4"), 0, 6.6, P("o1.png"), P("s1.mp4")); segs.append(P("s1.mp4"))
-    seg_pan(C("cocina-frente-editada-luz.jpg"), 4.0, P("o2.png"), P("s2.mp4"), 300, 2576, 1); segs.append(P("s2.mp4"))
-    seg_pan(C("comedor-editada-luz.jpg"), 3.5, P("o3.png"), P("s3.mp4"), 400, 2300, -1); segs.append(P("s3.mp4"))
+    seg_pan(C("comedor-editada-luz.jpg"), 4.0, P("o2.png"), P("s3.mp4"), 400, 2300, -1); segs.append(P("s3.mp4"))
     # Habitación: solo la parte de las camas (a la derecha quedaba borroso el piso donde estaba el futón). Pedido de Juan 15/12.
     seg_pan(C("habitacion-a-alfombra.jpg"), 4.5, P("o4.png"), P("s4.mp4"), 350, 2576, 1); segs.append(P("s4.mp4"))
     seg_video(C("video-salida-pileta.mp4"), 0, 5.5, P("o5.png"), P("s5.mp4")); segs.append(P("s5.mp4"))

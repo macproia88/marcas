@@ -14,10 +14,10 @@ W, H, FPS = 1080, 1920, 30
 ROJO, BLANCO, AMAR, NAVY, NAVY2, GRIS = (255, 106, 19), (255, 255, 255), (255, 176, 59), (16, 16, 18), (46, 40, 36), (205, 200, 195)
 VIVO = (230, 30, 40)
 LUCES = ((255, 106, 19), (255, 150, 60), (120, 60, 20), (255, 190, 120), (200, 80, 10))
-TITULAR = ["Confirman sorteo", "de un flete gratis", "en Delpa"]
+TITULAR = ["Delpa lanza su", "PRIMER SORTEO:", "¡un flete gratis!"]
 REQ = [("1", "Seguí a @delpahome_"), ("2", "Dale me gusta al reel"), ("3", "Etiquetá a 2 amigos")]
-ZONAS = ["CABA", "3 de Febrero", "San Martín", "Vicente López", "Ramos Mejía", "San Justo", "Morón", "Hurlingham"]
-CINTA = "SORTEO DE UN FLETE GRATIS · 3 HORAS DE CAMIONETA SIN PEONES · SORTEO MARTES 30/12 · SEGUÍ A @DELPAHOME_ · "
+ZONAS = ["CABA", "3 de Febrero", "San Martín", "Vicente López", "Ramos Mejía", "San Justo", "Morón", "Hurlingham", "Castelar", "Ituzaingó", "Lomas del Mirador"]
+CINTA = "PRIMER SORTEO DE DELPA · UN FLETE GRATIS · 3 HORAS DE CAMIONETA SIN PEONES · SORTEO MARTES 30/12 · SEGUÍ A @DELPAHOME_ · "
 SALIDA = os.path.join(B, "videos", "sorteo-noticia-delpa.mp4")
 
 
@@ -135,14 +135,32 @@ def cuadros():
         if t > 1.4:
             d.text((60, 830), "VÁLIDO EN:", font=sans(60, "Bold"), fill=ROJO)
         for j, z in enumerate(ZONAS):
-            kk = suave((t - 1.6 - j * 0.18) / 0.3)
+            kk = suave((t - 1.5 - j * 0.14) / 0.3)
             if kk <= 0: continue
             col, fila = j % 2, j // 2
-            x = 60 + col * 490 + (1 - kk) * 600; y = 920 + fila * 140
-            d.rounded_rectangle((x, y, x + 470, y + 115), 20, fill=BLANCO)
-            f = sans(52 if len(z) < 12 else 46, "Bold"); d.text((x + 28, y + 28), z, font=f, fill=NAVY)
+            x = 60 + col * 490 + (1 - kk) * 600; y = 910 + fila * 118
+            d.rounded_rectangle((x, y, x + 470, y + 100), 18, fill=BLANCO)
+            f = sans(48 if len(z) < 12 else 40, "Bold"); d.text((x + 26, y + 24), z, font=f, fill=NAVY)
         marco(L, T + t); yield L
     T += 5.4
+    # 3b) impacto: ¿te mudás en 2027? (3.6 s)
+    for i in range(int(3.6 * FPS)):
+        t = i / FPS; L = ESTUDIO.copy(); d = ImageDraw.Draw(L)
+        placa(L, 230, "ATENCIÓN", t / 0.3, ROJO, 84)
+        k = suave((t - 0.2) / 0.35)
+        if k > 0:
+            f = sans(int(118 + 30 * (1 - k)), "Bold")
+            for j, l in enumerate(["¿TE MUDÁS", "EN 2027?"]):
+                w = d.textlength(l, font=f); d.text(((W - w) / 2, 480 + j * 150), l, font=f, fill=BLANCO if j == 0 else AMAR)
+        if t > 1.0:
+            tt = "Tenés que participar"; f = sans(76, "Bold"); w = d.textlength(tt, font=f)
+            d.rounded_rectangle(((W - w) / 2 - 30, 860, (W + w) / 2 + 30, 970), 20, fill=ROJO); d.text(((W - w) / 2, 872), tt, font=f, fill=BLANCO)
+        if t > 1.9:
+            tt = "Contá con nosotros"; f = sans(90, "Bold"); w = d.textlength(tt, font=f)
+            d.text(((W - w) / 2, 1060), tt, font=f, fill=BLANCO if int(t * 4) % 2 else AMAR)
+            tt = "para empezar el año tranquilo"; f = sans(54, "SemiBold"); w = d.textlength(tt, font=f); d.text(((W - w) / 2, 1190), tt, font=f, fill=GRIS)
+        marco(L, T + t); yield flash(L, t, 0.0, 0.15)
+    T += 3.6
     # 4) seguiremos informando (16-19.4)
     for i in range(int(3.4 * FPS)):
         t = i / FPS; L = ESTUDIO.copy(); d = ImageDraw.Draw(L)

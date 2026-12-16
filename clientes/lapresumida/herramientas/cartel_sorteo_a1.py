@@ -27,7 +27,7 @@ items = [("Gran sorteo navideño", v.serif(u(62), 650, it=True), v.TERRA, 100),
          ("Florida · 11 h", v.serif(u(118), 700), BORDO, 135),
          ("-", None, None, 38),
          ("Se sortean", v.sans(u(56), "Medium"), TX, 74),
-         ("3 canastas navideñas", v.serif(u(92), 700), v.TERRA, 120),
+         ("3 cajas navideñas", v.serif(u(92), 700), v.TERRA, 120),
          ("¡y muchos premios más!", v.serif(u(60), 600, it=True), (150, 110, 50), 96),
          ("pill", None, None, 96)]
 top = 375; bot = top + sum(i[3] for i in items) + 125

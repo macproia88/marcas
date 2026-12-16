@@ -1,4 +1,4 @@
-"""Reel del sorteo: notificaciones en el celular + tragamonedas que frena en las canastas. Amarillo y verde (La Presumida)."""
+"""Reel del sorteo: notificaciones en el celular + tragamonedas que frena en las cajas navideñas. Amarillo y verde (La Presumida)."""
 import os, sys, math, random, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -26,16 +26,17 @@ FONDO = _fondo()
 # ---------- símbolos (dibujados 2x y achicados) ----------
 def _simbolo(tipo, s=240):
     S = s * 2; im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    if tipo == "canasta":
-        d.arc((110, 40, 370, 330), 180, 360, fill=MARRON, width=26)
-        d.ellipse((150, 120, 250, 230), fill=(230, 180, 70)); d.ellipse((170, 110, 230, 160), fill=(140, 80, 30))  # pan dulce
-        d.rounded_rectangle((260, 70, 310, 230), 16, fill=(40, 90, 40)); d.rectangle((275, 40, 295, 80), fill=(40, 90, 40))  # botella
-        d.ellipse((215, 150, 285, 220), fill=ROJO)
-        d.polygon([(70, 200), (410, 200), (370, 420), (110, 420)], fill=(196, 132, 60))
-        for k in range(5): d.line((90 + k * 10, 240 + k * 36, 390 - k * 10, 240 + k * 36), fill=MARRON, width=8)
-        for x in range(120, 380, 52): d.line((x, 205, x + (240 - x) * 0.12, 415), fill=MARRON, width=7)
-        d.rectangle((60, 190, 420, 225), fill=(170, 110, 45))
-        d.polygon([(200, 190), (240, 170), (280, 190), (240, 215)], fill=ROJO)
+    if tipo == "canasta":  # caja navideña con productos asomando
+        d.rounded_rectangle((268, 40, 318, 220), 14, fill=(40, 90, 40)); d.rectangle((283, 15, 303, 50), fill=AMAR)  # botella
+        d.ellipse((120, 100, 250, 230), fill=(230, 180, 70)); d.ellipse((145, 92, 225, 150), fill=(140, 80, 30))  # pan dulce
+        d.rectangle((330, 120, 390, 230), fill=ROJO)  # turrón
+        d.polygon([(70, 170), (20, 110), (150, 150)], fill=(176, 120, 60)); d.polygon([(410, 170), (460, 110), (330, 150)], fill=(176, 120, 60))  # solapas
+        d.rectangle((60, 190, 420, 430), fill=(196, 140, 70)); d.rectangle((60, 190, 420, 225), fill=(170, 112, 50))
+        d.rectangle((215, 190, 265, 430), fill=ROJO); d.rectangle((60, 290, 420, 330), fill=ROJO)
+        for x, y in ((120, 255), (350, 255), (120, 375), (350, 375)):
+            pts = [(x + 26 * __import__("math").cos(__import__("math").radians(-90 + i * 36)) * (1 if i % 2 == 0 else 0.45), y + 26 * __import__("math").sin(__import__("math").radians(-90 + i * 36)) * (1 if i % 2 == 0 else 0.45)) for i in range(10)]
+            d.polygon(pts, fill=AMAR)
+        d.ellipse((220, 285, 260, 335), fill=AMAR)
     elif tipo == "regalo":
         d.rectangle((90, 190, 390, 420), fill=ROJO); d.rectangle((70, 140, 410, 200), fill=(225, 60, 55))
         d.rectangle((215, 140, 265, 420), fill=AMAR)
@@ -86,7 +87,7 @@ def confeti(L, t):
             d.polygon([(xx - 10, y - a), (xx + 10, y - a), (xx + 10, y + a + 4), (xx - 10, y + a + 4)], fill=c)
 
 # ---------- escenas ----------
-NOTIS = [("Sorteo navideño confirmado", "Jueves 24 en La Presumida"), ("Se sortean 3 canastas navideñas", "¡y muchos premios más!"),
+NOTIS = [("Sorteo navideño confirmado", "Jueves 24 en La Presumida"), ("Se sortean 3 cajas navideñas", "¡y muchos premios más!"),
          ("Ana", "¿Vamos juntas al sorteo?"), ("Mamá", "Comprá en La Presumida y anotate")]
 def noti(L, x, y, titulo, cuerpo, app=True):
     card = Image.new("RGBA", (W - 2 * x, 200), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
@@ -136,7 +137,7 @@ def escena_maquina(t):
     d.line((110, y0 + 310, W - 110, y0 + 310), fill=(255, 255, 255), width=0)
     if t > 3.4:
         k = rebote((t - 3.4) / 0.4); f = sans(int(118 * k) + 1, "Bold")
-        tt = "¡3 CANASTAS"; w = d.textlength(tt, font=f)
+        tt = "¡3 CAJAS"; w = d.textlength(tt, font=f)
         d.rounded_rectangle((60, 1200, W - 60, 1560), 40, fill=AMAR)
         d.text(((W - w) / 2, 1225), tt, font=f, fill=VERO); tt = "NAVIDEÑAS!"; w = d.textlength(tt, font=f); d.text(((W - w) / 2, 1370), tt, font=f, fill=VERO)
         confeti(L, t - 3.4)

@@ -19,7 +19,7 @@ def placa(local, hora):
              ("a las " + hora, v.serif(165, 700), BORDO, 200),
              ("-", None, None, 45),
              ("Se sortean", v.sans(56, "Medium"), TX, 82),
-             ("3 canastas", v.serif(140, 700), v.TERRA, 165),
+             ("3 cajas", v.serif(150, 700), v.TERRA, 165),
              ("navideñas", v.serif(84, 650), v.TERRA, 112),
              ("¡y muchos premios más!", v.serif(58, 600, it=True), (150, 110, 50), 100),
              ("pill", None, None, 96)]

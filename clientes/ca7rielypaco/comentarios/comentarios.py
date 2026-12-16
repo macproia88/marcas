@@ -19,8 +19,13 @@ if modo == "leer":
     media = get(f"{IG}/media", fields="id,caption,timestamp,permalink,comments_count", limit=int(os.environ.get("N_POSTS", "6")))["data"]
     out = {"actualizado": ahora, "posts": []}
     for m in media:
-        cs = get(f"{m['id']}/comments", fields="id,text,username,timestamp,like_count,replies{id,text,username,timestamp}", limit=100).get("data", [])
-        out["posts"].append({"id": m["id"], "fecha": m["timestamp"], "link": m.get("permalink"), "caption": (m.get("caption") or "")[:80],
+        r = get(f"{m['id']}/comments", fields="id,text,username,timestamp,like_count,replies{id,text,username,timestamp}", limit=100)
+        cs = r.get("data", [])
+        for _ in range(int(os.environ.get("MAX_PAGINAS", "15"))):  # seguir paginando (antes cortaba en 100)
+            nxt = (r.get("paging") or {}).get("next")
+            if not nxt: break
+            r = json.load(urllib.request.urlopen(nxt, timeout=30)); cs += r.get("data", [])
+        out["posts"].append({"id": m["id"], "fecha": m["timestamp"], "link": m.get("permalink"), "caption": (m.get("caption") or "")[:80], "comments_count": m.get("comments_count"),
                              "comentarios": [{"id": c["id"], "usuario": c.get("username"), "texto": c.get("text"), "fecha": c.get("timestamp"),
                                               "respuestas": [{"usuario": r.get("username"), "texto": r.get("text")} for r in (c.get("replies") or {}).get("data", [])]} for c in cs]})
     json.dump(out, open(os.path.join(AQUI, "datos.json"), "w"), ensure_ascii=False, indent=1)

@@ -64,7 +64,7 @@ if __name__ == "__main__":
     seg_pan(C("cocina-frente-editada-luz.jpg"), 4.0, P("o2.png"), P("s2.mp4"), 300, 2576, 1); segs.append(P("s2.mp4"))
     seg_pan(C("comedor-editada-luz.jpg"), 3.5, P("o3.png"), P("s3.mp4"), 400, 2300, -1); segs.append(P("s3.mp4"))
     # Habitación: solo la parte de las camas (a la derecha quedaba borroso el piso donde estaba el futón). Pedido de Juan 15/12.
-    seg_pan(C("habitacion-a-editada-luz.jpg"), 4.5, P("o4.png"), P("s4.mp4"), 362, 1405, 1, alto=1240); segs.append(P("s4.mp4"))
+    seg_pan(C("habitacion-a-logo.jpg"), 4.5, P("o4.png"), P("s4.mp4"), 350, 2576, 1); segs.append(P("s4.mp4"))
     seg_video(C("video-salida-pileta.mp4"), 0, 5.5, P("o5.png"), P("s5.mp4")); segs.append(P("s5.mp4"))
     seg_foto(C("casa-pileta.jpg"), 3.8, P("o6.png"), P("s6.mp4")); segs.append(P("s6.mp4"))
     open(P("lista.txt"), "w").write("".join(f"file '{s}'\n" for s in segs))

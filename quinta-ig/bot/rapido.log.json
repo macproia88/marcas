@@ -126,7 +126,7 @@
    "errores": 0
   },
   "2026-12-16": {
-   "enviados": 16,
+   "enviados": 17,
    "nada": 4,
    "errores": 0
   }
@@ -1333,16 +1333,17 @@
   "5f4e1f493ee3": "f6f1b213c7761608",
   "07dcee135cc2": "582151caf0b5beb1",
   "d1ba2cbcdd40": "4818c52ed1be05bc",
-  "1bf5a2a65958": "aa93c82460e3fdc3"
+  "1bf5a2a65958": "f405c00c6846af79"
  },
- "actualizado": "2026-12-16 11:52",
+ "actualizado": "2026-12-16 12:01",
  "ultimo_error": "foto 400",
  "motivos": {
-  "espera": 1,
   "ya_procesada": 9,
-  "ya_respondida": 40
+  "ya_respondida": 39,
+  "tibio": 1,
+  "comentario": 1
  },
- "revisado": "2026-12-16 12:00",
+ "revisado": "2026-12-16 12:01",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1581,7 +1582,8 @@
   "6f64cbe66a58": "2026-12-16",
   "548d0e609694": "2026-12-16",
   "4d434d7918a2": "2026-12-16",
-  "9bcf15625440": "2026-12-16"
+  "9bcf15625440": "2026-12-16",
+  "da0fc673c1e3": "2026-12-16"
  },
  "diag_cifrado": {
   "iv": "FeVkpH+7HZ45q7w9",
@@ -1691,7 +1693,8 @@
   "18125289710280885": "2026-12-15",
   "18060724568584563": "2026-12-15",
   "18116822180215116": "2026-12-15",
-  "18119300036179293": "2026-12-16"
+  "18119300036179293": "2026-12-16",
+  "18040899065662160": "2026-12-16"
  },
  "crash": "16/12 04:34 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -2158,30 +2161,30 @@
    }
   },
   "2026-12-16": {
-   "in": 17937,
-   "out": 29384,
-   "llamadas": 30,
-   "cache_w": 289700,
-   "cache_r": 167720,
-   "usd": 0.0544,
+   "in": 19644,
+   "out": 31842,
+   "llamadas": 33,
+   "cache_w": 320195,
+   "cache_r": 182968,
+   "usd": 0.0597,
    "por_tipo": {
     "dm": {
-     "llamadas": 20,
-     "usd": 0.035
+     "llamadas": 21,
+     "usd": 0.0373
     },
     "recordatorio": {
-     "llamadas": 9,
-     "usd": 0.0166
+     "llamadas": 10,
+     "usd": 0.019
     },
     "comentario": {
-     "llamadas": 1,
-     "usd": 0.0025
+     "llamadas": 2,
+     "usd": 0.0031
     }
    }
   }
  },
  "costo_mes": {
-  "2026-12": 2.647
+  "2026-12": 2.652
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b"
@@ -2234,7 +2237,7 @@
   "2026-12-13": 12,
   "2026-12-14": 13,
   "2026-12-15": 7,
-  "2026-12-16": 8
+  "2026-12-16": 9
  },
  "reintentos": {
   "399a92b34966": 3,

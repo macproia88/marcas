@@ -21,6 +21,7 @@ body{margin:0;background:#fff;color:#222;font:16px/1.4 system-ui,-apple-system,"
 .wrap{max-width:640px;margin:0 auto;padding:0 12px 24px}
 header{background:var(--rojo);color:#fff;padding:18px 16px 16px}
 header h1{margin:0;font-size:22px} header p{margin:4px 0 0;font-size:14px;opacity:.95}
+.selector{display:flex;gap:6px;margin-top:12px}.selector button{flex:1;padding:10px 6px;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;border:2px solid var(--rojo);background:#fff;color:var(--rojo);border-radius:8px;cursor:pointer}.selector button.on{background:var(--rojo);color:#fff}
 .upd{font-size:12px;color:var(--gris);text-align:right;padding:6px 4px 0}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
 th{background:var(--osc);color:#fff;font-size:13px;font-weight:600;padding:9px 6px;text-align:right}
@@ -42,7 +43,10 @@ tr.hoy td{background:#FFF6D6}
 @media (max-width:440px){.wrap{padding:0 6px 24px} td,th{padding-left:3px;padding-right:3px} td{font-size:13.5px} th{font-size:12px}}
 </style></head>
 <body>
-<header><h1>__NOM__</h1><p>Plan de venta del 14 al 31 de diciembre</p></header>
+<header><h1 id="nom">__NOM__</h1><p>Plan de venta del 14 al 31 de diciembre</p></header>
+<div class="wrap"><div class="selector" id="sel">
+<button data-l="Florida">Florida</button><button data-l="Beccar">Beccar</button><button data-l="Paz">Paz</button>
+</div></div>
 <div class="wrap">
 <div class="upd" id="upd">Cargando la venta…</div>
 <table>
@@ -59,8 +63,10 @@ tr.hoy td{background:#FFF6D6}
 El día de hoy aparece en amarillo mientras se está vendiendo y no suma al acumulado hasta que cierra.</p>
 </div>
 <script>
-const LOCAL="__LOCAL__";
-const PLAN=__PLAN__;
+const NOMS={"Florida":"La Presumida Florida","Beccar":"La Presumida Beccar","Paz":"Pastas Paz"};
+const PLANES=__PLANES__;
+let LOCAL=new URLSearchParams(location.search).get("local")||"__LOCAL__"; if(!PLANES[LOCAL]) LOCAL="__LOCAL__";
+let PLAN=PLANES[LOCAL], DATOS=null;
 const DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"]; const COR=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
 const fmt=n=>"$"+Math.round(n).toLocaleString("es-AR");
 const dif=n=>(n>=0?"+":"−")+fmt(Math.abs(n));
@@ -89,20 +95,32 @@ function pintar(real,upd){
   }else{document.getElementById("acum-tit").textContent="Acumulado (todavía no hay días cerrados)";}
   document.getElementById("upd").textContent="Última actualización: "+upd+" (hora Argentina)";
 }
+function elegir(L){
+  LOCAL=L; PLAN=PLANES[L];
+  document.getElementById("nom").textContent=NOMS[L]; document.title="Plan de venta · "+NOMS[L];
+  for(const b of document.querySelectorAll("#sel button")) b.classList.toggle("on",b.dataset.l===L);
+  const u=new URL(location.href); u.searchParams.set("local",L); history.replaceState(null,"",u);
+  if(!DATOS) return;
+  const real={}; for(const x of DATOS.V){ if(x.local===L && x.fecha>="2026-12-14" && x.fecha<="2026-12-31") real[x.fecha]=x.venta; }
+  pintar(real,DATOS.upd);
+}
+for(const b of document.querySelectorAll("#sel button")) b.onclick=()=>elegir(b.dataset.l);
+elegir(LOCAL);
 fetch("tablero-auto/data/ventas_diarias.json?t="+Date.now(),{cache:"no-store"}).then(r=>{
   const lm=r.headers.get("Last-Modified"); 
   const t=lm?new Date(lm):new Date();
   const upd=new Intl.DateTimeFormat("es-AR",{timeZone:"America/Argentina/Buenos_Aires",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(t).replace(",", " a las");
   return r.json().then(V=>({V,upd}));
 }).then(({V,upd})=>{
-  const real={}; for(const x of V){ if(x.local===LOCAL && x.fecha>="2026-12-14" && x.fecha<="2026-12-31") real[x.fecha]=x.venta; }
-  pintar(real,upd);
+  DATOS={V,upd}; elegir(LOCAL);
 }).catch(()=>{document.getElementById("upd").textContent="No se pudo cargar la venta. Probá recargar la página."; pintar({},"—");});
 </script>
 </body></html>
 '''
 
-for L, rows in PLAN.items():
-    h = PAGINA.replace('__NOM__', NOM[L]).replace('__LOCAL__', L).replace('__PLAN__', json.dumps(rows))
-    (RAIZ / ARCH[L]).write_text(h, encoding='utf-8')
-    print('ok', ARCH[L])
+ARCH['Todos'] = 'plan-diciembre.html'
+for L, arch in ARCH.items():
+    LL = 'Florida' if L == 'Todos' else L
+    h = PAGINA.replace('__NOM__', NOM[LL]).replace('__LOCAL__', LL).replace('__PLANES__', json.dumps(PLAN))
+    (RAIZ / arch).write_text(h, encoding='utf-8')
+    print('ok', arch)

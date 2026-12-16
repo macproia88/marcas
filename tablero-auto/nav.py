@@ -11,6 +11,7 @@ BASE = 'https://macproia88.github.io/marcas/'
 # (archivo en este repo o URL externa, nombre)
 PAGINAS = [
     ('tablero-presumida-v2.html', 'Tablero La Presumida'),
+    ('plan-mes.html', 'Diciembre: venta vs inflación'),
     ('mostrador.html', 'Tablero de mostrador'),
     ('apps.html', 'Tablero de apps'),
     ('tablero-club.html', 'Tablero del club'),

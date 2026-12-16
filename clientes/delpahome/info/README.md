@@ -44,6 +44,10 @@ Incluye planta baja y ascensor. **Escalera se cobra aparte** (monto a confirmar)
 | Camioneta + 1 peón | $120.000 | 3 × $20.000 = $60.000 | **$180.000** |
 | Camioneta + 2 peones | $120.000 | 2 × $60.000 = $120.000 | **$240.000** |
 
+## Sorteo (dic 2026)
+- Premio: 1 flete solo camioneta de 3 horas, **sin peones** (carga y descarga a cargo del ganador). Sorteo: martes 30/12/2026.
+- Zonas válidas (pasadas por el cliente el 15/12): CABA, Tres de Febrero, San Martín, Vicente López y alrededores, Ramos Mejía, San Justo, Morón, Hurlingham.
+
 ## Material
 - `../fotos/camion/` (7), `../fotos/cargas/` (27), `../fotos/equipo/` (1), `../fotos/marca/` (2 flyers). Recibido el 12/12/2026 por WhatsApp.
 - En varias fotos se ve la patente: en las piezas se tapa o se recorta.

@@ -1,0 +1,25 @@
+name: IG - comentarios La Presumida
+on:
+  workflow_dispatch:
+  push:
+    paths: ['clientes/lapresumida/comentarios/responder.json']
+permissions:
+  contents: write
+concurrency: { group: ig-comentarios-presumida, cancel-in-progress: false }
+jobs:
+  comentarios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Responder (solo lo aprobado) y leer
+        env:
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+          N_POSTS: "12"
+        run: |
+          pip install -q cryptography
+          python3 clientes/lapresumida/comentarios/comentarios.py responder
+          python3 clientes/lapresumida/comentarios/comentarios.py leer
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add clientes/lapresumida/comentarios/datos.json clientes/lapresumida/comentarios/responder.json 2>/dev/null || true
+          git commit -m "Comentarios La Presumida [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

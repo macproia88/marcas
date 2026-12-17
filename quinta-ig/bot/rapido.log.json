@@ -1362,11 +1362,10 @@
  "actualizado": "2026-12-17 06:39",
  "ultimo_error": "foto 400",
  "motivos": {
-  "ya_respondida": 38,
-  "ya_procesada": 11,
-  "tibio": 1
+  "ya_respondida": 39,
+  "ya_procesada": 11
  },
- "revisado": "2026-12-17 07:13",
+ "revisado": "2026-12-17 07:15",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2269,7 +2268,7 @@
   "2026-12-15": 4,
   "2026-12-16": 5
  },
- "solicitudes_error": "other: HTTPError 500",
+ "solicitudes_error": "other: TimeoutError ",
  "recordatorios": {
   "2026-12-01": 1,
   "2026-12-02": 8,

@@ -2,7 +2,7 @@ name: Subtítulos para reels
 on:
   workflow_dispatch:
   push:
-    paths: ['clientes/*/subtitulos/pedidos.json', 'quinta-ig/subtitulos/pedidos.json', 'herramientas-voz/subtitulos.py']
+    paths: ['clientes/*/subtitulos/pedidos.json', 'quinta-ig/subtitulos/pedidos.json', 'herramientas-voz/subtitulos.py', '.github/workflows/subtitulos.yml']
   workflow_run:
     workflows: ["Voz en off para reels"]
     types: [completed]
@@ -29,7 +29,7 @@ jobs:
         continue-on-error: true
       - run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add clientes/*/videos quinta-ig/videos clientes/*/subtitulos quinta-ig/subtitulos 2>/dev/null || true
+          for d in clientes/*/videos clientes/*/subtitulos quinta-ig/videos quinta-ig/subtitulos; do [ -e "$d" ] && git add -A -- "$d"; done; true
           git commit -m "Subtítulos agregados a reels [skip ci]" || exit 0
           git pull --rebase -X theirs -q && git push -q
       - if: steps.sub.outcome == 'failure'

@@ -28,8 +28,13 @@ def tamano(p):
 
 def transcribir(video, modelo, guion):
     from faster_whisper import WhisperModel
+    import numpy as np
+    # el audio se decodifica con ffmpeg (evita problemas de versión de PyAV)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                         check=True, capture_output=True, stdin=subprocess.DEVNULL).stdout
+    audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
     m = WhisperModel(modelo, device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(video, language="es", word_timestamps=True, vad_filter=True,
+    segs, _ = m.transcribe(audio, language="es", word_timestamps=True, vad_filter=True,
                            initial_prompt=(guion[:800] if guion else None))
     pal = []
     for s in segs:
@@ -134,6 +139,7 @@ def procesar(p):
 
 
 if __name__ == "__main__":
+    errores = 0
     for f in sys.argv[1:]:
         if not os.path.exists(f):
             continue
@@ -141,4 +147,5 @@ if __name__ == "__main__":
             try:
                 procesar(p)
             except Exception as e:
-                print("ERROR", p.get("video"), e)
+                print("ERROR", p.get("video"), e); errores += 1
+    sys.exit(1 if errores else 0)

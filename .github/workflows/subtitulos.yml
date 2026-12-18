@@ -24,9 +24,13 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-modelos-v1
-      - run: python3 herramientas-voz/subtitulos.py clientes/*/subtitulos/pedidos.json quinta-ig/subtitulos/pedidos.json
+      - id: sub
+        run: python3 herramientas-voz/subtitulos.py clientes/*/subtitulos/pedidos.json quinta-ig/subtitulos/pedidos.json
+        continue-on-error: true
       - run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add clientes/*/videos quinta-ig/videos clientes/*/subtitulos quinta-ig/subtitulos 2>/dev/null || true
           git commit -m "Subtítulos agregados a reels [skip ci]" || exit 0
           git pull --rebase -X theirs -q && git push -q
+      - if: steps.sub.outcome == 'failure'
+        run: echo 'Hubo errores en algún pedido (ver el paso anterior)' && exit 1

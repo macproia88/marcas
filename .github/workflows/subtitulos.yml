@@ -1,0 +1,32 @@
+name: Subtítulos para reels
+on:
+  workflow_dispatch:
+  push:
+    paths: ['clientes/*/subtitulos/pedidos.json', 'quinta-ig/subtitulos/pedidos.json', 'herramientas-voz/subtitulos.py']
+  workflow_run:
+    workflows: ["Voz en off para reels"]
+    types: [completed]
+permissions:
+  contents: write
+concurrency:
+  group: subtitulos
+  cancel-in-progress: false
+jobs:
+  subtitulos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq --fix-missing ffmpeg >/dev/null
+      - run: pip install -q faster-whisper
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-modelos-v1
+      - run: python3 herramientas-voz/subtitulos.py clientes/*/subtitulos/pedidos.json quinta-ig/subtitulos/pedidos.json
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add clientes/*/videos quinta-ig/videos clientes/*/subtitulos quinta-ig/subtitulos 2>/dev/null || true
+          git commit -m "Subtítulos agregados a reels [skip ci]" || exit 0
+          git pull --rebase -X theirs -q && git push -q

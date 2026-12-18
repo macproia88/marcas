@@ -65,6 +65,7 @@ PAGES = "https://macproia88.github.io/marcas/"
 
 
 COLABORADORES = []
+REEL_PRUEBA = False  # reel de prueba: Instagram lo muestra primero solo a quienes no siguen la cuenta
 
 
 def url_de(m):
@@ -126,7 +127,9 @@ def contenedor(m, tipo, texto=None, en_carrusel=False):
         p["caption"] = texto
     if UBICACION and tipo != "STORY" and not en_carrusel:
         p["location_id"] = UBICACION
-    if COLABORADORES and tipo != "STORY" and not en_carrusel:
+    if REEL_PRUEBA and tipo == "REEL" and es_video(m) and not en_carrusel:
+        p["trial_params"] = json.dumps({"graduation_strategy": "MANUAL"})
+    if COLABORADORES and tipo != "STORY" and not en_carrusel and not REEL_PRUEBA:
         p["collaborators"] = json.dumps(COLABORADORES[:3])
     if ETIQUETAS and tipo == "POST" and not en_carrusel and not es_video(m):
         p["user_tags"] = json.dumps([{"username": u, "x": round(0.2 + 0.6 * i / max(1, len(ETIQUETAS) - 1), 2), "y": 0.9}
@@ -146,7 +149,8 @@ def contenedor(m, tipo, texto=None, en_carrusel=False):
 
 
 def publicar(item):
-    global ETIQUETAS, UBICACION, COLABORADORES
+    global ETIQUETAS, UBICACION, COLABORADORES, REEL_PRUEBA
+    REEL_PRUEBA = bool(item.get("prueba"))
     ETIQUETAS = item.get("etiquetas") or []
     COLABORADORES = item.get("colaboradores") or []
     UBICACION = str(item.get("ubicacion") or CUENTA.get("ubicacion") or "")

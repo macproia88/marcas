@@ -80,7 +80,7 @@ tr.hoy td{background:#FFF6D6}
 <p class="nota">Venta total del día (mostrador + apps), de los cierres de caja. El 25/12 está cerrado.
 El día de hoy aparece en amarillo mientras se está vendiendo y no suma al acumulado hasta que cierra.
 Flanes: unidades vendidas en el mostrador (código 203 de Maxi Rest). Los que salen por PedidosYa o Rappi no se pueden contar.
-El objetivo es el promedio por día del 16/11 al 13/12 más un 30%.</p>
+El objetivo sale de pedir lo mismo cada 100 clientes en los 3 locales, con un mínimo de 20 flanes por día.</p>
 </div>
 <script>
 const NOMS={"Florida":"La Presumida Florida","Beccar":"La Presumida Beccar","Paz":"Pastas Paz"};
@@ -130,8 +130,10 @@ function pintarFlanes(){
   if(!FLAN) return;
   const hoy=hoyAR(), meta=FLAN.plan[LOCAL], b=FLAN.base[LOCAL], real=FLAN.dias[LOCAL]||{};
   const n=x=>Math.round(x).toLocaleString("es-AR"), dn=x=>(x>=0?"+":"−")+n(Math.abs(x));
-  document.getElementById("f-res").innerHTML=`Hoy vendemos <b style="color:#222">${String(b.promedio).replace(".",",")} flanes por día</b> en promedio (del 16/11 al 13/12). `+
-    `El objetivo es un 30% más: <b>${meta} flanes por día</b>.`;
+  const c=x=>String(x).replace(".",",");
+  document.getElementById("f-res").innerHTML=`Hoy vendemos <b style="color:#222">${c(b.promedio)} flanes por día</b> (del 16/11 al 13/12), con unos ${b.clientes} clientes de mostrador por día: `+
+    `${c(b.cada100_hoy)} flanes cada 100 clientes.<br>El objetivo para los 3 locales es el mismo: <b>${c(FLAN.cada100)} flanes cada 100 clientes</b> (1 de cada 7). `+
+    `Acá son <b>${meta} flanes por día</b>.`;
   let ap=0,ar=0,ult=null,html="";
   for(const [f] of PLAN){
     const d=new Date(f+"T12:00:00"), r=real[f], esHoy=f===hoy, cerrado=r!=null&&f<hoy;

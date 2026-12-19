@@ -219,6 +219,10 @@ if __name__ == '__main__':
         import produccion_web; produccion_web.armar()
     except Exception as e:
         print('AVISO: no se armó produccion.html:', e)
+    try:  # flanes por día para el plan de venta de los encargados (plan-*.html)
+        import flanes; flanes.armar()
+    except Exception as e:
+        print('AVISO: no se armaron los flanes del plan:', e)
     import nav; nav.main()  # links a las otras páginas del negocio, abajo de cada una
     import sello, datetime as _dt  # fecha y hora de actualización arriba de cada página que se rearmó
     for _n in ['tablero-presumida-v2.html', 'apps.html', 'mostrador.html', 'ranking-anual.html', 'ranking-mostrador.html', 'produccion.html']:

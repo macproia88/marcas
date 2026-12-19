@@ -27,6 +27,10 @@ tr.hoy td{background:#FFF6D6}
 .acum .fila{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #e5ded6;font-size:16px}
 .acum .fila:last-child{border-bottom:0;font-size:19px}
 .acum .fila b{font-variant-numeric:tabular-nums}
+.flan{margin-top:22px}
+.flan>h2{margin:0 0 4px;font-size:18px;color:var(--osc)}
+.flan .resumen{font-size:14px;color:#333;background:var(--fondo);border-radius:8px;padding:10px 12px;margin-top:6px}
+.flan .resumen b{color:var(--rojo)}
 .nota{font-size:12px;color:var(--gris);margin-top:12px;line-height:1.5}
 @media (max-width:440px){.wrap{padding:0 6px 24px} td,th{padding-left:3px;padding-right:3px} td{font-size:13.5px} th{font-size:12px}}
 </style></head>
@@ -47,8 +51,24 @@ tr.hoy td{background:#FFF6D6}
 <div class="fila"><span>Vendimos</span><b id="a-real">–</b></div>
 <div class="fila"><span>Diferencia</span><b id="a-dif">–</b></div>
 </div>
+<div class="flan">
+<h2>Flanes</h2>
+<div class="resumen" id="f-res">Cargando…</div>
+<table>
+<thead><tr><th>Día</th><th>Hay que vender</th><th>Vendimos</th><th>Diferencia</th></tr></thead>
+<tbody id="f-filas"></tbody>
+</table>
+<div class="acum">
+<h2 id="f-acum-tit">Acumulado de flanes</h2>
+<div class="fila"><span>Había que vender</span><b id="f-plan">–</b></div>
+<div class="fila"><span>Vendimos</span><b id="f-real">–</b></div>
+<div class="fila"><span>Diferencia</span><b id="f-dif">–</b></div>
+</div>
+</div>
 <p class="nota">Venta total del día (mostrador + apps), de los cierres de caja. El 25/12 está cerrado.
-El día de hoy aparece en amarillo mientras se está vendiendo y no suma al acumulado hasta que cierra.</p>
+El día de hoy aparece en amarillo mientras se está vendiendo y no suma al acumulado hasta que cierra.
+Flanes: unidades vendidas en el mostrador (código 203 de Maxi Rest). Los que salen por PedidosYa o Rappi no se pueden contar.
+El objetivo es el promedio por día del 16/11 al 13/12 más un 30%.</p>
 </div>
 <script>
 const NOMS={"Florida":"La Presumida Florida","Beccar":"La Presumida Beccar","Paz":"Pastas Paz"};
@@ -88,10 +108,38 @@ function elegir(L){
   document.getElementById("nom").textContent=NOMS[L]; document.title="Plan de venta · "+NOMS[L];
   for(const b of document.querySelectorAll("#sel button")) b.classList.toggle("on",b.dataset.l===L);
   const u=new URL(location.href); u.searchParams.set("local",L); history.replaceState(null,"",u);
+  pintarFlanes();
   if(!DATOS) return;
   const real={}; for(const x of DATOS.V){ if(x.local===L && x.fecha>="2026-12-14" && x.fecha<="2026-12-31") real[x.fecha]=x.venta; }
   pintar(real,DATOS.upd);
 }
+let FLAN=null;
+function pintarFlanes(){
+  if(!FLAN) return;
+  const hoy=hoyAR(), meta=FLAN.plan[LOCAL], b=FLAN.base[LOCAL], real=FLAN.dias[LOCAL]||{};
+  const n=x=>Math.round(x).toLocaleString("es-AR"), dn=x=>(x>=0?"+":"−")+n(Math.abs(x));
+  document.getElementById("f-res").innerHTML=`Hoy vendemos <b style="color:#222">${String(b.promedio).replace(".",",")} flanes por día</b> en promedio (del 16/11 al 13/12). `+
+    `El objetivo es un 30% más: <b>${meta} flanes por día</b>.`;
+  let ap=0,ar=0,ult=null,html="";
+  for(const [f] of PLAN){
+    const d=new Date(f+"T12:00:00"), r=real[f], esHoy=f===hoy, cerrado=r!=null&&f<hoy;
+    let cls=(d.getDay()===0||d.getDay()===6)?"fin":""; if(esHoy) cls="hoy";
+    let v='<span class="vacio">—</span>', df="";
+    if(r!=null){ v=n(r)+(esHoy?'<br><span style="font-size:11px;color:#6b6b6b">en curso</span>':"");
+      if(cerrado){df=`<span class="${r>=meta?"ok":"no"}">${dn(r-meta)}</span>`; ap+=meta; ar+=r; ult=d;} }
+    html+=`<tr class="${cls}"><td class="dia"><b>${COR[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}/12</b></td>`+
+          `<td class="meta">${meta}</td><td>${v}</td><td>${df}</td></tr>`;
+  }
+  document.getElementById("f-filas").innerHTML=html;
+  if(ult){
+    document.getElementById("f-acum-tit").textContent=`Acumulado de flanes del 14/12 al ${DIAS[ult.getDay()].toLowerCase()} ${String(ult.getDate()).padStart(2,"0")}/12`;
+    document.getElementById("f-plan").textContent=n(ap); document.getElementById("f-real").textContent=n(ar);
+    const e=document.getElementById("f-dif"); e.textContent=dn(ar-ap); e.className=ar>=ap?"ok":"no";
+  }else{document.getElementById("f-acum-tit").textContent="Acumulado de flanes (todavía no hay días cerrados)";
+    for(const k of ["f-plan","f-real","f-dif"]) document.getElementById(k).textContent="–";}
+}
+fetch("tablero-auto/data/flanes_diarios.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(F=>{FLAN=F;pintarFlanes();})
+  .catch(()=>{document.getElementById("f-res").textContent="No se pudieron cargar los flanes. Probá recargar la página.";});
 for(const b of document.querySelectorAll("#sel button")) b.onclick=()=>elegir(b.dataset.l);
 elegir(LOCAL);
 fetch("tablero-auto/data/ventas_diarias.json?t="+Date.now(),{cache:"no-store"}).then(r=>{

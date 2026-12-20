@@ -341,6 +341,17 @@ try:
     if _h.get("vence") and _h["vence"] < datetime.datetime.now(AR).date().isoformat():
         HIST_OFERTA = "la quinta (la promo de esa historia ya venció: no la ofrezcas, pasale las fechas libres de ahora)"
 except Exception: HIST_OFERTA = "la quinta"
+# Qué historia respondió: id de IG -> oferta de esa historia (para no mezclar promos)
+HIST_POR_ID = {}
+try:
+    _of = json.load(open(os.path.join(AQUI, "historias_ofertas.json")))
+    _hechos = json.load(open(os.path.join(AQUI, "..", "publicador", "cola.hechos.json")))
+    for _k, _v in _hechos.items():
+        if _k in _of and (_v or {}).get("ig_media_id"): HIST_POR_ID[str(_v["ig_media_id"])] = _of[_k]
+except Exception: pass
+def oferta_historia(m):
+    rt = (m.get("story") or {}).get("reply_to") or {}
+    return HIST_POR_ID.get(str(rt.get("id") or ""), HIST_OFERTA)
 ETIQUETAS_RESP = ["Gracias por sumarte! 🍀 Suerte en el sorteo", "Anotados! 🙌 Mucha suerte", "Vamos que llegamos a los 20 mil! 💪 Suerte", "Sumado! 🔥 Que te toque", "Gracias por etiquetar! 🍀 Mucha suerte"]
 COMENTARIO = """
 
@@ -553,7 +564,7 @@ def main():
         h = hashlib.sha256(f"{pid}|{ult['id']}".encode()).hexdigest()[:16]
         if h in log["ultimo"].values(): salto("ya_procesada"); continue                                        # ese mensaje ya lo procesamos
         charla = [{"de": "nosotros" if (m.get("from") or {}).get("username") == YO else "cliente",
-                   "texto": (("[RESPONDIÓ A NUESTRA HISTORIA: " + HIST_OFERTA + "] ") if ((m.get("story") or {}).get("reply_to") and (m.get("from") or {}).get("username") != YO) else "") + (m.get("message") or ("[NOS MENCIONÓ EN SU HISTORIA]" if (m.get("story") or {}).get("mention") else "[adjunto/audio/foto]")),
+                   "texto": (("[RESPONDIÓ A NUESTRA HISTORIA: " + oferta_historia(m) + "] ") if ((m.get("story") or {}).get("reply_to") and (m.get("from") or {}).get("username") != YO) else "") + (m.get("message") or ("[NOS MENCIONÓ EN SU HISTORIA]" if (m.get("story") or {}).get("mention") else "[adjunto/audio/foto]")),
                    "hora": fecha(m["created_time"]).strftime("%d/%m %H:%M")} for m in reversed(msgs)]
         fm = fechas_mencionadas([c["texto"] for c in charla if c["de"] == "cliente"][-4:])
         if fm:

@@ -20,6 +20,8 @@ td.dia b{display:block;font-size:15px} td.dia span{font-size:12px;color:var(--gr
 tr.fin td{background:var(--fondo)}
 tr.hoy td{background:#FFF6D6}
 .meta{font-weight:700;color:var(--rojo)}
+.vend td:first-child,.vend th:first-child{text-align:left}
+.vend tr.top td{background:#EAF4EC;font-weight:700}
 .ok{color:var(--verde);font-weight:700} .no{color:var(--rojo);font-weight:700}
 .vacio{color:#bbb}
 .acum{margin-top:18px;border:2px solid var(--osc);border-radius:10px;overflow:hidden}
@@ -65,10 +67,19 @@ tr.hoy td{background:#FFF6D6}
 <div class="fila"><span>Diferencia</span><b id="f-dif">–</b></div>
 </div>
 </div>
+<div class="flan vend">
+<h2>Vendedoras</h2>
+<div class="resumen" id="v-res">Cargando…</div>
+<h3 style="margin:14px 0 0;font-size:15px">Flanes</h3>
+<table><thead><tr><th>Vendedora</th><th>Clientes</th><th>Flanes</th><th>Cada 100 clientes</th></tr></thead><tbody id="v-flan"></tbody></table>
+<h3 style="margin:16px 0 0;font-size:15px">Venta sugestiva</h3>
+<table><thead><tr><th>Vendedora</th><th>Clientes</th><th>Cada 100 clientes</th><th>% de su venta</th></tr></thead><tbody id="v-sug"></tbody></table>
+</div>
 <p class="nota">Venta total del día (mostrador + apps), de los cierres de caja. El 25/12 está cerrado.
 El día de hoy aparece en amarillo mientras se está vendiendo y no suma al acumulado hasta que cierra.
 Flanes: unidades vendidas en el mostrador (código 203 de Maxi Rest). Los que salen por PedidosYa o Rappi no se pueden contar.
-El objetivo sale de pedir lo mismo cada 100 clientes en los 3 locales, con un mínimo de 20 flanes por día.</p>
+El objetivo sale de pedir lo mismo cada 100 clientes en los 3 locales, con un mínimo de 20 flanes por día.
+Vendedoras: informe de venta por empleado de Maxi Rest, solo mostrador (sin pedidos de apps ni descuentos), dividido por los clientes que atendió cada una. Venta sugestiva = todo lo que no es pasta ni comida. Entran las que atendieron un mínimo de clientes en el período; el usuario "Mozo" sin nombre no entra. Se actualiza cada vez que se carga el informe de Maxi.</p>
 </div>
 <script>
 const NOMS={"Florida":"La Presumida Florida","Beccar":"La Presumida Beccar","Paz":"Pastas Paz"};
@@ -108,11 +119,25 @@ function elegir(L){
   document.getElementById("nom").textContent=NOMS[L]; document.title="Plan de venta · "+NOMS[L];
   for(const b of document.querySelectorAll("#sel button")) b.classList.toggle("on",b.dataset.l===L);
   const u=new URL(location.href); u.searchParams.set("local",L); history.replaceState(null,"",u);
-  pintarFlanes();
+  pintarFlanes(); pintarVend();
   if(!DATOS) return;
   const real={}; for(const x of DATOS.V){ if(x.local===L && x.fecha>="2026-12-14" && x.fecha<="2026-12-31") real[x.fecha]=x.venta; }
   pintar(real,DATOS.upd);
 }
+let VEND=null;
+function pintarVend(){
+  if(!VEND) return;
+  const [V,M]=VEND, mes=M["2026-12"]||{}, min=mes.min_tickets||0;
+  const c=x=>Number(x).toFixed(1).replace(".",","), n=x=>Math.round(x).toLocaleString("es-AR");
+  const L=V.filter(v=>v.local===LOCAL && !/mozo/i.test(v.vendedora) && v.tickets>=min);
+  document.getElementById("v-res").innerHTML=`Del <b>${mes.periodo||"mes en curso"}</b>. Todo en proporción a los clientes que atendió cada una, así se comparan parejo. En verde, la que más vende.`;
+  const fl=[...L].sort((a,b)=>b.flan_100-a.flan_100);
+  document.getElementById("v-flan").innerHTML=fl.map((v,i)=>`<tr class="${i?"":"top"}"><td>${v.vendedora}</td><td>${n(v.tickets)}</td><td>${n(v.flan_100*v.tickets/100)}</td><td>${c(v.flan_100)}</td></tr>`).join("")||'<tr><td colspan="4">Sin datos todavía</td></tr>';
+  const sg=[...L].sort((a,b)=>b.sug_100-a.sug_100);
+  document.getElementById("v-sug").innerHTML=sg.map((v,i)=>`<tr class="${i?"":"top"}"><td>${v.vendedora}</td><td>${n(v.tickets)}</td><td>${c(v.sug_100)}</td><td>${c(v.sug_pct*100)}%</td></tr>`).join("")||'<tr><td colspan="4">Sin datos todavía</td></tr>';
+}
+Promise.all(["recon_vendedoras","recon_meses"].map(f=>fetch(`tablero-auto/data/${f}.json?t=`+Date.now(),{cache:"no-store"}).then(r=>r.json())))
+  .then(x=>{VEND=x;pintarVend();}).catch(()=>{document.getElementById("v-res").textContent="No se pudo cargar el ranking de vendedoras. Probá recargar la página.";});
 let FLAN=null;
 function pintarFlanes(){
   if(!FLAN) return;

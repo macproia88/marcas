@@ -70,6 +70,8 @@ const dif=n=>(n>=0?"+":"−")+fmt(Math.abs(n));
 const corto=n=>Math.abs(n)>=1e6?"$"+(n/1e6).toLocaleString("es-AR",{minimumFractionDigits:1,maximumFractionDigits:1})+"M":"$"+Math.round(n/1e3).toLocaleString("es-AR")+" mil";
 const difc=n=>(n>=0?"+":"−")+corto(Math.abs(n));
 const hoyAR=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Argentina/Buenos_Aires"}).format(new Date());
+const horaAR=()=>+new Intl.DateTimeFormat("en-GB",{timeZone:"America/Argentina/Buenos_Aires",hour:"2-digit",hour12:false}).format(new Date());
+const cerro=(f,hoy)=>f<hoy||(f===hoy&&horaAR()>=(new Date(f+"T12:00:00").getDay()===0?14:23));
 let SEL=new URLSearchParams(location.search).get("local")||"Total"; if(!NOMS[SEL]) SEL="Total";
 let DATOS=null;
 function filas(L){ // [fecha, ref, v25, plan, real]
@@ -83,7 +85,7 @@ function pintar(){
   const {rows,meta}=filas(SEL), hoy=hoyAR(); let ap=0,ar=0,av=0,ult=null,vend=0,html="",quedan=0;
   for(const x of rows){
     const d=new Date(x.f+"T12:00:00"), rf=new Date(x.ref+"T12:00:00");
-    const cerrado=x.r!=null && x.f<hoy && !x.parcial, esHoy=x.f===hoy;
+    const fc=cerro(x.f,hoy), cerrado=x.r!=null && fc && !x.parcial, esHoy=x.f===hoy&&!fc;
     if(x.r!=null) vend+=x.r; if(!cerrado) quedan++;
     let cls=(d.getDay()===0||d.getDay()===6)?"fin":""; if(esHoy) cls="hoy"; if(x.f==="2026-12-14") cls+=" sep";
     let v='<span class="vacio">—</span>',df="";

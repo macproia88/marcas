@@ -88,7 +88,7 @@ tr.hoy td{background:#FFF6D6}
 <table><thead><tr><th>Vendedora</th><th>Clientes</th><th>Sugestivas</th><th>Por cliente</th><th>1 cada</th></tr></thead><tbody id="v-sug"></tbody></table>
 </div>
 <p class="nota">Venta total del día (mostrador + apps), de los cierres de caja. El 25/12 está cerrado.
-El día de hoy aparece en amarillo mientras se está vendiendo y no suma al acumulado hasta que cierra.
+El día de hoy aparece en amarillo mientras se está vendiendo y suma al acumulado cuando cierra el local (domingos desde las 14).
 Flanes: unidades vendidas en el mostrador (código 203 de Maxi Rest). Los que salen por PedidosYa o Rappi no se pueden contar.
 El objetivo sale de pedir lo mismo cada 100 clientes en los 3 locales, con un mínimo de 20 flanes por día.
 Vendedoras: informe de venta por empleado de Maxi Rest, solo mostrador (sin pedidos de apps ni descuentos), dividido por los clientes que atendió cada una. Venta sugestiva = todo lo que no es pasta ni comida. Entran las que atendieron un mínimo de clientes en el período; el usuario "Mozo" sin nombre no entra. Se actualiza cada vez que se carga el informe de Maxi.</p>
@@ -102,11 +102,13 @@ const DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"
 const fmt=n=>"$"+Math.round(n).toLocaleString("es-AR");
 const dif=n=>(n>=0?"+":"−")+fmt(Math.abs(n));
 function hoyAR(){return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Argentina/Buenos_Aires"}).format(new Date());}
+function horaAR(){return +new Intl.DateTimeFormat("en-GB",{timeZone:"America/Argentina/Buenos_Aires",hour:"2-digit",hour12:false}).format(new Date());}
+function cerro(f,hoy){if(f<hoy) return true; if(f>hoy) return false; return horaAR()>=(new Date(f+"T12:00:00").getDay()===0?14:23);}
 function pintar(real,upd){
   const hoy=hoyAR(); let ap=0,ar=0,ult=null,html="";
   for(const [f,p] of PLAN){
     const d=new Date(f+"T12:00:00"); const r=real[f];
-    const esHoy=f===hoy, cerrado=r!=null && f<hoy;
+    const fc=cerro(f,hoy), esHoy=f===hoy&&!fc, cerrado=r!=null && fc;
     const fin=d.getDay()===0||d.getDay()===6;
     let cls=fin?"fin":""; if(esHoy) cls="hoy";
     let v='<span class="vacio">—</span>', df="";
@@ -161,7 +163,7 @@ function pintarFlanes(){
     `Acá son <b>${meta} flanes por día</b>.`;
   let ap=0,ar=0,ult=null,html="";
   for(const [f] of PLAN){
-    const d=new Date(f+"T12:00:00"), r=real[f], esHoy=f===hoy, cerrado=r!=null&&f<hoy;
+    const d=new Date(f+"T12:00:00"), r=real[f], fc=cerro(f,hoy), esHoy=f===hoy&&!fc, cerrado=r!=null&&fc;
     let cls=(d.getDay()===0||d.getDay()===6)?"fin":""; if(esHoy) cls="hoy";
     let v='<span class="vacio">—</span>', df="";
     if(r!=null){ v=n(r)+(esHoy?'<br><span style="font-size:11px;color:#6b6b6b">en curso</span>':"");

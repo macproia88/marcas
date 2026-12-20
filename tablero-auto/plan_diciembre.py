@@ -83,9 +83,9 @@ tr.hoy td{background:#FFF6D6}
 <h2>Vendedoras</h2>
 <div class="resumen" id="v-res">Cargando…</div>
 <h3 style="margin:14px 0 0;font-size:15px">Flanes</h3>
-<table><thead><tr><th>Vendedora</th><th>Clientes</th><th>Flanes</th><th>Cada 100 clientes</th></tr></thead><tbody id="v-flan"></tbody></table>
+<table><thead><tr><th>Vendedora</th><th>Clientes</th><th>Flanes</th><th>Por cliente</th><th>1 cada</th></tr></thead><tbody id="v-flan"></tbody></table>
 <h3 style="margin:16px 0 0;font-size:15px">Venta sugestiva</h3>
-<table><thead><tr><th>Vendedora</th><th>Clientes</th><th>Cada 100 clientes</th><th>% de su venta</th></tr></thead><tbody id="v-sug"></tbody></table>
+<table><thead><tr><th>Vendedora</th><th>Clientes</th><th>Sugestivas</th><th>Por cliente</th><th>1 cada</th></tr></thead><tbody id="v-sug"></tbody></table>
 </div>
 <p class="nota">Venta total del día (mostrador + apps), de los cierres de caja. El 25/12 está cerrado.
 El día de hoy aparece en amarillo mientras se está vendiendo y no suma al acumulado hasta que cierra.
@@ -140,13 +140,13 @@ let VEND=null;
 function pintarVend(){
   if(!VEND) return;
   const [V,M]=VEND, mes=M["2026-12"]||{}, min=mes.min_tickets||0;
-  const c=x=>Number(x).toFixed(1).replace(".",","), n=x=>Math.round(x).toLocaleString("es-AR");
+  const c=x=>Number(x).toFixed(1).replace(".",","), p2=x=>Number(x).toFixed(2).replace(".",","), n=x=>Math.round(x).toLocaleString("es-AR");
   const L=V.filter(v=>v.local===LOCAL && !/mozo/i.test(v.vendedora) && v.tickets>=min);
-  document.getElementById("v-res").innerHTML=`Del <b>${mes.periodo||"mes en curso"}</b>. Todo en proporción a los clientes que atendió cada una, así se comparan parejo. En verde, la que más vende.`;
+  document.getElementById("v-res").innerHTML=`Del <b>${mes.periodo||"mes en curso"}</b>. Todo en proporción a los clientes que atendió cada una: <b>por cliente</b> 0,50 quiere decir que vende 1 cada 2 clientes. En verde, la que más vende.`;
   const fl=[...L].sort((a,b)=>b.flan_100-a.flan_100);
-  document.getElementById("v-flan").innerHTML=fl.map((v,i)=>`<tr class="${i?"":"top"}"><td>${v.vendedora}</td><td>${n(v.tickets)}</td><td>${n(v.flan_100*v.tickets/100)}</td><td>${c(v.flan_100)}</td></tr>`).join("")||'<tr><td colspan="4">Sin datos todavía</td></tr>';
+  document.getElementById("v-flan").innerHTML=fl.map(v=>({...v,x:v.flan_100/100})).map((r,k)=>`<tr class="${k?"":"top"}"><td>${r.vendedora}</td><td>${n(r.tickets)}</td><td>${n(r.x*r.tickets)}</td><td>${p2(r.x)}</td><td>${r.x>0?c(1/r.x)+" clientes":"—"}</td></tr>`).join("")||'<tr><td colspan="5">Sin datos todavía</td></tr>';
   const sg=[...L].sort((a,b)=>b.sug_100-a.sug_100);
-  document.getElementById("v-sug").innerHTML=sg.map((v,i)=>`<tr class="${i?"":"top"}"><td>${v.vendedora}</td><td>${n(v.tickets)}</td><td>${c(v.sug_100)}</td><td>${c(v.sug_pct*100)}%</td></tr>`).join("")||'<tr><td colspan="4">Sin datos todavía</td></tr>';
+  document.getElementById("v-sug").innerHTML=sg.map(v=>({...v,x:v.sug_100/100})).map((r,k)=>`<tr class="${k?"":"top"}"><td>${r.vendedora}</td><td>${n(r.tickets)}</td><td>${n(r.x*r.tickets)}</td><td>${p2(r.x)}</td><td>${r.x>0?c(1/r.x)+" clientes":"—"}</td></tr>`).join("")||'<tr><td colspan="5">Sin datos todavía</td></tr>';
 }
 Promise.all(["recon_vendedoras","recon_meses"].map(f=>fetch(`tablero-auto/data/${f}.json?t=`+Date.now(),{cache:"no-store"}).then(r=>r.json())))
   .then(x=>{VEND=x;pintarVend();}).catch(()=>{document.getElementById("v-res").textContent="No se pudo cargar el ranking de vendedoras. Probá recargar la página.";});

@@ -1816,7 +1816,7 @@
   "18152714125529763": "2026-12-19",
   "18122198450583578": "2026-12-19"
  },
- "crash": "19/12 22:40 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
+ "crash": "19/12 23:41 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
   "2026-11-27": {
    "in": 86728,

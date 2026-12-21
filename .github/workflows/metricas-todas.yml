@@ -12,5 +12,6 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: |
           python3 quinta-ig/metricas/todas.py
+          python3 quinta-ig/metricas/bajar_virales.py
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add quinta-ig/metricas/todas.json && git commit -qm "Todas las publicaciones con métricas [skip ci]" && for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          git add quinta-ig/metricas/todas.json quinta-ig/metricas/virales && git commit -qm "Fotos de las más vistas [skip ci]" && for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

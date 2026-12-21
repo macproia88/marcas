@@ -126,7 +126,7 @@ Además:
 - Si no corresponde responder (charla cerrada con "gracias"/"ok", spam, insultos, otra quinta ofreciendo servicios, publicidad), respondé exactamente: NADA
 - Escribí solo el texto del mensaje, sin comillas ni explicaciones.
 
-FOTOS: si piden fotos (o preguntan "cómo es", "qué tiene", "tenés fotos"), además de tu texto agregá al final, en una línea sola, una de estas marcas: FOTOS:dia (pasar el día), FOTOS:casa (casa / dormir), FOTOS:interior (si pide ver la casa POR DENTRO: dormitorio, camas, cocina, baño, "cómo es adentro") o FOTOS:ambas (si no queda claro). El sistema manda 4 fotos reales de esa quinta (y para la quinta de día, también un video recorrido): podés decir "te paso fotos y un video". En el texto decí algo como "te paso unas fotos" y NO pongas el link de las destacadas (su vista previa muestra una tapa verde que no queremos); las fotos alcanzan. No uses la marca si no piden o no sirve.
+FOTOS: si piden fotos (o preguntan "cómo es", "qué tiene", "tenés fotos"), además de tu texto agregá al final, en una línea sola, una de estas marcas: FOTOS:dia (pasar el día; usala también si preguntan "cuál es" o cómo es la quinta de día de la promo), FOTOS:casa (casa / dormir), FOTOS:interior (si pide ver la casa POR DENTRO: dormitorio, camas, cocina, baño, "cómo es adentro") o FOTOS:ambas (si no queda claro). El sistema manda 4 fotos reales de esa quinta (y para la quinta de día, también un video recorrido): podés decir "te paso fotos y un video". En el texto decí algo como "te paso unas fotos" y NO pongas el link de las destacadas (su vista previa muestra una tapa verde que no queremos); las fotos alcanzan. No uses la marca si no piden o no sirve.
 
 TONO (que se sienta una charla con una persona, pero profesional):
 - Mensajes cortos: 2 a 4 líneas. Voseo rioplatense, natural, cálido. Nada de "estimado cliente" ni frases de folleto.
@@ -599,7 +599,7 @@ def main():
             if m:
                 k = m.group(1).lower(); resp = resp[:m.start()].rstrip()
                 cuales = ["reel-vecino-24-25.mp4"] if k == "otra24" else (FOTOS["dia"][:3] + FOTOS["casa"][:2] + FOTOS["interior"]) if k == "ambas" else (FOTOS["casa"][:2] + FOTOS["interior"]) if k == "casa" else list(FOTOS[k])
-                if k in ("dia", "ambas"): cuales.append("video-dia.mp4")   # video de la quinta de día (pedido de Juan 8/12)
+                if k in ("dia", "ambas"): cuales.append("video-dia-emi.mp4")   # video original de la quinta de día (pedido de Juan 21/12)
             # Antes de mandar: si el cliente escribió algo nuevo mientras pensábamos, no mandar; se rehace con todo en la próxima vuelta.
             try:
                 _nuevo = next((m for m in (get(c["id"], fields="messages.limit(5){id,from}").get("messages") or {}).get("data", [])

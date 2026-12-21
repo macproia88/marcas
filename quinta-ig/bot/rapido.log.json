@@ -1515,9 +1515,10 @@
  "motivos": {
   "ya_respondida": 32,
   "ya_procesada": 12,
-  "vieja": 5
+  "vieja": 5,
+  "espera": 1
  },
- "revisado": "2026-12-21 18:11",
+ "revisado": "2026-12-21 18:13",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2523,7 +2524,7 @@
   "2026-12-17": 6,
   "2026-12-19": 9,
   "2026-12-20": 9,
-  "2026-12-21": 3
+  "2026-12-21": 4
  },
  "solicitudes_error": "other: TimeoutError ",
  "recordatorios": {

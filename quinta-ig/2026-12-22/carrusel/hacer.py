@@ -12,8 +12,8 @@ for i, fn in enumerate(FOTOS):
     im = cuadro(fn)
     if i == 0:
         d = ImageDraw.Draw(im); fo = ImageFont.truetype(os.path.join(FU, "Poppins-Bold.ttf"), 40)
-        y = 880
-        for t in ("Se liberó mañana miércoles 23", "$130.000 hasta 15 personas!!", "Háblame!"):
+        y = 830
+        for t in ("Se liberó mañana miércoles 23", "$130.000 hasta 15 personas!!", "Sale menos de $9.000 por persona", "Etiquetá a tu grupo!"):
             w = d.textlength(t, font=fo)
             d.rounded_rectangle(((W - w) / 2 - 22, y - 8, (W + w) / 2 + 22, y + 60), radius=14, fill=(0, 0, 0))
             d.text(((W - w) / 2, y), t, font=fo, fill=(255, 255, 255)); y += 70

@@ -1528,12 +1528,12 @@
  "actualizado": "2026-12-22 10:00",
  "ultimo_error": "foto 400",
  "motivos": {
+  "ya_respondida": 36,
   "ya_procesada": 10,
-  "ya_respondida": 35,
-  "tibio": 1,
-  "vieja": 4
+  "vieja": 4,
+  "espera": 1
  },
- "revisado": "2026-12-22 10:20",
+ "revisado": "2026-12-22 10:21",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2565,7 +2565,8 @@
   "2026-12-17": 6,
   "2026-12-19": 9,
   "2026-12-20": 9,
-  "2026-12-21": 8
+  "2026-12-21": 8,
+  "2026-12-22": 1
  },
  "solicitudes_error": "pending: TimeoutError ",
  "recordatorios": {

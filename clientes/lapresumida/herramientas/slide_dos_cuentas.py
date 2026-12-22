@@ -8,7 +8,7 @@ ROJO, ROJO2, CREMA, TX, GRIS, VERDE = (163, 28, 38), (120, 18, 26), (250, 244, 2
 im = Image.new("RGB", (W, H), CREMA); d = ImageDraw.Draw(im)
 d.rectangle((0, 0, W, 150), fill=ROJO)
 d.text((60, 28), "Instagram: antes y ahora", font=sans(64, "Bold"), fill="white")
-d.text((60, 102), "Desde que empezamos a publicar con el robot (11/12) · actualizado 21/12/2026 20:05", font=sans(28, "Medium"), fill=(255, 215, 215))
+d.text((60, 102), "Desde que empezamos a publicar con el robot (11/12) · actualizado 22/12/2026 07:30", font=sans(28, "Medium"), fill=(255, 215, 215))
 
 def bloque(x0, titulo, sub, antes, ahora, nota):
     w = 880
@@ -38,6 +38,6 @@ bloque(60, "La Presumida", "@lapresumidapastas · 8.835 seguidores",
        "El mejor: reel del Club · 467 vistas · 58 compartidos\nLlega a Beccar y Florida: los barrios de los locales")
 bloque(980, "Pastas Paz", "@pastaspaz · 18,7 mil seguidores · todavía sin robot",
        [("Julio", "última publicación\n(fotos de diseño)"), ("771", "vistas del último\nreel que se subió"), ("—", "casi sin reels\nen la cuenta")],
-       [("5", "publicaciones en 4 días\n(4 reels + placa sorteo)"), ("934", "vistas en los reels\nnuevos (y sumando)"), ("514", "vistas del duelo de\npasteros en 6 horas")],
+       [("5", "publicaciones en 4 días\n(4 reels + placa sorteo)"), ("1.121", "vistas en los reels\nnuevos (y sumando)"), ("674", "vistas del duelo de\npasteros en 17 horas")],
        "Lo que más rinde: video con la gente real del local\nCon el robot vamos a medir igual que La Presumida")
 im.save(os.path.join(os.path.dirname(os.path.dirname(__file__)), "img", "antes-ahora-dos-cuentas.png")); print("ok")

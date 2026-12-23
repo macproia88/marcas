@@ -152,7 +152,7 @@
   },
   "2026-12-22": {
    "enviados": 62,
-   "nada": 15,
+   "nada": 16,
    "errores": 0
   }
  },
@@ -1550,16 +1550,17 @@
   "7344c0db8dbc": "98ef7bd24d5c9421",
   "480ef68fd20f": "2bf2bdd4f5a28867",
   "d2b2b5db8071": "48884935a651d5da",
-  "e95c1667c688": "43c7f81ed9a926e6"
+  "e95c1667c688": "769b3897e2416b9b"
  },
- "actualizado": "2026-12-22 22:46",
+ "actualizado": "2026-12-22 22:49",
  "ultimo_error": "foto 400",
  "motivos": {
-  "ya_respondida": 26,
+  "ya_respondida": 25,
   "ya_procesada": 13,
-  "vieja": 11
+  "vieja": 11,
+  "espera": 1
  },
- "revisado": "2026-12-22 22:48",
+ "revisado": "2026-12-22 22:49",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2554,16 +2555,16 @@
    }
   },
   "2026-12-22": {
-   "in": 63493,
-   "out": 92231,
-   "llamadas": 113,
+   "in": 64069,
+   "out": 92558,
+   "llamadas": 114,
    "cache_w": 1067389,
-   "cache_r": 733069,
-   "usd": 0.1932,
+   "cache_r": 749038,
+   "usd": 0.1936,
    "por_tipo": {
     "dm": {
-     "llamadas": 77,
-     "usd": 0.1139
+     "llamadas": 78,
+     "usd": 0.1143
     },
     "recordatorio": {
      "llamadas": 26,
@@ -2622,7 +2623,7 @@
   "2026-12-19": 9,
   "2026-12-20": 9,
   "2026-12-21": 8,
-  "2026-12-22": 4
+  "2026-12-22": 5
  },
  "solicitudes_error": "pending: TimeoutError ",
  "recordatorios": {

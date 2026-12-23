@@ -1571,9 +1571,10 @@
  "ultimo_error": "foto 400",
  "motivos": {
   "ya_respondida": 34,
-  "ya_procesada": 16
+  "ya_procesada": 16,
+  "espera": 1
  },
- "revisado": "2026-12-23 11:11",
+ "revisado": "2026-12-23 11:20",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2656,7 +2657,7 @@
   "2026-12-20": 9,
   "2026-12-21": 8,
   "2026-12-22": 5,
-  "2026-12-23": 3
+  "2026-12-23": 4
  },
  "solicitudes_error": "pending: TimeoutError ",
  "recordatorios": {

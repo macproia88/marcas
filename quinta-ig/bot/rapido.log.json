@@ -153,7 +153,7 @@
   "2026-12-25": {
    "enviados": 65,
    "nada": 14,
-   "errores": 80
+   "errores": 82
   }
  },
  "ultimo": {
@@ -1652,16 +1652,17 @@
   "9e6902510d30": "8bb7bb8a051d1bac",
   "5e238cb8a36d": "cdcb03e1d483070f",
   "1106145c7d66": "7e35188305f15dec",
-  "3831d118df19": "e2a8eec3e4d37287"
+  "3831d118df19": "e2a8eec3e4d37287",
+  "a321f6b4396c": "2b36294cbeca3f06"
  },
- "actualizado": "2026-12-25 17:26",
+ "actualizado": "2026-12-25 17:28",
  "ultimo_error": "privado comentario HTTPError",
  "motivos": {
   "ya_procesada": 13,
   "ya_respondida": 35,
   "comentario": 1
  },
- "revisado": "2026-12-25 17:26",
+ "revisado": "2026-12-25 17:28",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2098,7 +2099,8 @@
   "17996377685862749": "2026-12-25",
   "18126392071999304": "2026-12-25",
   "18137515849692870": "2026-12-25",
-  "17926095690532720": "2026-12-25"
+  "17926095690532720": "2026-12-25",
+  "18007896372044410": "2026-12-25"
  },
  "crash": "25/12 15:29 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -2779,16 +2781,16 @@
    }
   },
   "2026-12-25": {
-   "in": 70709,
-   "out": 130222,
-   "llamadas": 139,
+   "in": 71874,
+   "out": 134805,
+   "llamadas": 143,
    "cache_w": 861031,
-   "cache_r": 1358369,
-   "usd": 0.1934,
+   "cache_r": 1422874,
+   "usd": 0.1964,
    "por_tipo": {
     "dm": {
-     "llamadas": 95,
-     "usd": 0.1166
+     "llamadas": 97,
+     "usd": 0.1178
     },
     "recordatorio": {
      "llamadas": 14,
@@ -2799,18 +2801,18 @@
      "usd": 0.0029
     },
     "comentario": {
-     "llamadas": 24,
-     "usd": 0.0395
+     "llamadas": 25,
+     "usd": 0.0404
     },
     "comentario_dm": {
-     "llamadas": 2,
-     "usd": 0.0031
+     "llamadas": 3,
+     "usd": 0.004
     }
    }
   }
  },
  "costo_mes": {
-  "2026-12": 4.388
+  "2026-12": 4.391
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -2912,8 +2914,8 @@
   "9e6902510d30": 4,
   "5e238cb8a36d": 4,
   "1106145c7d66": 4,
-  "a321f6b4396c": 3,
-  "46257d954ddd": 2
+  "a321f6b4396c": 4,
+  "46257d954ddd": 3
  },
  "avisos_juan": {
   "2026-12-25": 6

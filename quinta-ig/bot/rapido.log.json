@@ -153,7 +153,7 @@
   "2026-12-25": {
    "enviados": 65,
    "nada": 14,
-   "errores": 93
+   "errores": 96
   }
  },
  "ultimo": {
@@ -1653,15 +1653,16 @@
   "1106145c7d66": "7e35188305f15dec",
   "3831d118df19": "e2a8eec3e4d37287",
   "a321f6b4396c": "2b36294cbeca3f06",
-  "96078de66c5f": "abba3b021e2615fd"
+  "96078de66c5f": "abba3b021e2615fd",
+  "ea0d6745e367": "c74edc9314cdeb0f"
  },
- "actualizado": "2026-12-25 17:37",
+ "actualizado": "2026-12-25 17:39",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
   "ya_respondida": 32,
-  "ya_procesada": 14
+  "ya_procesada": 15
  },
- "revisado": "2026-12-25 17:37",
+ "revisado": "2026-12-25 17:39",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2781,16 +2782,16 @@
    }
   },
   "2026-12-25": {
-   "in": 76486,
-   "out": 148642,
-   "llamadas": 156,
+   "in": 77331,
+   "out": 151719,
+   "llamadas": 159,
    "cache_w": 861031,
-   "cache_r": 1632513,
-   "usd": 0.2059,
+   "cache_r": 1680891,
+   "usd": 0.208,
    "por_tipo": {
     "dm": {
-     "llamadas": 108,
-     "usd": 0.1256
+     "llamadas": 111,
+     "usd": 0.1277
     },
     "recordatorio": {
      "llamadas": 14,
@@ -2812,7 +2813,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.4
+  "2026-12": 4.402
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -2840,7 +2841,8 @@
   "67e5854f2763609d",
   "ab50af7693aca05c",
   "cec82adc8c29d143",
-  "cd19e5e4b1dc7e97"
+  "cd19e5e4b1dc7e97",
+  "1d51eac0ccba8588"
  ],
  "fotos_manual": [
   {
@@ -2923,12 +2925,12 @@
   "a321f6b4396c": 4,
   "46257d954ddd": 3,
   "96078de66c5f": 4,
-  "ea0d6745e367": 3,
-  "26eaebac2072": 2,
-  "d7a43748352f": 2
+  "ea0d6745e367": 4,
+  "26eaebac2072": 3,
+  "d7a43748352f": 3
  },
  "avisos_juan": {
-  "2026-12-25": 9
+  "2026-12-25": 10
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -2954,11 +2956,13 @@
   "67e5854f2763609d",
   "ab50af7693aca05c",
   "cec82adc8c29d143",
-  "cd19e5e4b1dc7e97"
+  "cd19e5e4b1dc7e97",
+  "1d51eac0ccba8588"
  ],
  "manual_ok": [
   "df07bd3ab0fa158d",
   "cec82adc8c29d143",
-  "cd19e5e4b1dc7e97"
+  "cd19e5e4b1dc7e97",
+  "1d51eac0ccba8588"
  ]
 }

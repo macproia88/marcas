@@ -410,9 +410,15 @@ def main():
         _ids = {c["id"] for c in convs}
         for _f in ("other", "pending"):
             try:
-                for c in get(f"{IG}/conversations", platform="instagram", folder=_f, limit=25,
-                             fields="id,updated_time,participants,messages.limit(12){id,from,message,created_time,story}").get("data", []):
-                    if c["id"] not in _ids: convs.append(c); _ids.add(c["id"]); log.setdefault("solicitudes_vistas", {})[hoy] = log.get("solicitudes_vistas", {}).get(hoy, 0) + 1
+                # liviano primero (la consulta completa daba TimeoutError): ids y fecha, después los mensajes de cada una
+                lista = json.load(urllib.request.urlopen(f"{API}/{IG}/conversations?" + urllib.parse.urlencode(
+                    {"platform": "instagram", "folder": _f, "limit": 20, "fields": "id,updated_time", "access_token": T}), timeout=60)).get("data", [])
+                log.setdefault("solicitudes_ok", {})[_f] = f"{hoy} {len(lista)}"
+                for c0 in lista:
+                    if c0["id"] in _ids or (ahora - fecha(c0["updated_time"])).total_seconds() > 26 * 3600: continue
+                    c = get(c0["id"], fields="id,updated_time,participants,messages.limit(12){id,from,message,created_time,story}")
+                    convs.append(c); _ids.add(c["id"]); log.setdefault("solicitudes_vistas", {})[hoy] = log.get("solicitudes_vistas", {}).get(hoy, 0) + 1
+                log.pop("solicitudes_error", None)
             except Exception as e:
                 log["solicitudes_error"] = f"{_f}: {type(e).__name__} {getattr(e, 'code', '')}"; print("solicitudes", log["solicitudes_error"])
         _ut = sorted([c.get("updated_time", "") for c in convs])

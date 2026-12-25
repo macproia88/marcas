@@ -151,8 +151,8 @@
    "errores": 0
   },
   "2026-12-25": {
-   "enviados": 49,
-   "nada": 10,
+   "enviados": 60,
+   "nada": 12,
    "errores": 63
   }
  },
@@ -699,7 +699,7 @@
   "3b4798e9408a": "c8bb43ad73fd98df",
   "730917fcb08e": "9e57df140d839eff",
   "3e732897f17d": "5e62818191d4ef17",
-  "af4dce91bc95": "2332bd3402233cb0",
+  "af4dce91bc95": "98a6f4298c387f75",
   "8ab0c0f32d3c": "928b694385eabcbd",
   "ab9e3cc8eed0": "c871e78e7a47d4ef",
   "000959cbb937": "15138755820ce9ab",
@@ -1632,7 +1632,7 @@
   "325edfc9be70": "6b26168512b17021",
   "a1832be1ebe0": "65c41134b6f17dc2",
   "99117e9bfeeb": "f4c09f6ba040ed3a",
-  "304417ea768f": "a16e06efdbf66f5d",
+  "304417ea768f": "d44c98412b633e52",
   "7bf553d96925": "65b8bf822aa5e2b4",
   "bced1f1074d6": "938d2be8a5bebeb1",
   "6a2f99053b09": "d0ea643c3a812368",
@@ -1640,14 +1640,27 @@
   "39bd0fa1c5d9": "2c4fe0247043ccc0",
   "d7a43748352f": "5668543e75691b55",
   "809b35d673f9": "db65b279df98c274",
-  "ae0d15adea26": "ad99e690b0b3c12a"
+  "ae0d15adea26": "f218390ee355d865",
+  "703669ce0f77": "2069ad654b085cfa",
+  "1df0503b0518": "71336ae5cf0eeeed",
+  "6e13a70457a8": "e491d75ebe274833",
+  "940f56f4a08c": "37eee672377c60f4",
+  "d083b268a607": "0bc69b191be3d47c",
+  "af014970c78e": "22219a7d3ae1ea20",
+  "db0d9a21ebb5": "30c19285bc1d71f1",
+  "81b7e8944db0": "60b7ecd85547873c",
+  "6e99725b4d75": "3df468064e841727",
+  "d1088ae4c185": "dca35e27d98cf621"
  },
- "actualizado": "2026-12-25 16:21",
+ "actualizado": "2026-12-25 16:22",
  "ultimo_error": "claude 400 invalid_request_error Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.",
  "motivos": {
-  "ya_respondida": 2
+  "espera": 1,
+  "ya_respondida": 27,
+  "ya_procesada": 9,
+  "comentario": 8
  },
- "revisado": "2026-12-25 16:21",
+ "revisado": "2026-12-25 16:22",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1687,7 +1700,7 @@
   "2026-12-22": 29,
   "2026-12-23": 21,
   "2026-12-24": 68,
-  "2026-12-25": 19
+  "2026-12-25": 24
  },
  "recordados": {
   "b0d4d32eb8f1": "2026-12-15",
@@ -2064,7 +2077,15 @@
   "18116837552268784": "2026-12-25",
   "18119776211582139": "2026-12-25",
   "18364214812223130": "2026-12-25",
-  "18110091980369052": "2026-12-25"
+  "18110091980369052": "2026-12-25",
+  "18128031004725722": "2026-12-25",
+  "17960975280034598": "2026-12-25",
+  "18478322479188664": "2026-12-25",
+  "18138806923685965": "2026-12-25",
+  "18003352578106913": "2026-12-25",
+  "17962732674273291": "2026-12-25",
+  "18069917327799046": "2026-12-25",
+  "18655680910044674": "2026-12-25"
  },
  "crash": "25/12 15:29 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -2745,16 +2766,16 @@
    }
   },
   "2026-12-25": {
-   "in": 41938,
-   "out": 73663,
-   "llamadas": 81,
-   "cache_w": 700191,
-   "cache_r": 588781,
-   "usd": 0.1344,
+   "in": 49361,
+   "out": 95210,
+   "llamadas": 102,
+   "cache_w": 732018,
+   "cache_r": 891135,
+   "usd": 0.153,
    "por_tipo": {
     "dm": {
-     "llamadas": 58,
-     "usd": 0.0843
+     "llamadas": 71,
+     "usd": 0.0956
     },
     "recordatorio": {
      "llamadas": 11,
@@ -2765,14 +2786,14 @@
      "usd": 0.0029
     },
     "comentario": {
-     "llamadas": 8,
-     "usd": 0.0199
+     "llamadas": 16,
+     "usd": 0.0272
     }
    }
   }
  },
  "costo_mes": {
-  "2026-12": 4.329
+  "2026-12": 4.347
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",

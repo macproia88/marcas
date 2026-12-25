@@ -1666,10 +1666,11 @@
  "actualizado": "2026-12-25 19:20",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
+  "ya_procesada": 10,
   "ya_respondida": 40,
-  "ya_procesada": 9
+  "comentario": 1
  },
- "revisado": "2026-12-25 19:20",
+ "revisado": "2026-12-25 19:22",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2117,7 +2118,8 @@
   "18363924715223111": "2026-12-25",
   "17948112024406195": "2026-12-25",
   "18186616051446955": "2026-12-25",
-  "18039111377675609": "2026-12-25"
+  "18039111377675609": "2026-12-25",
+  "17918845200484404": "2026-12-25"
  },
  "crash": "25/12 15:29 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -2798,12 +2800,12 @@
    }
   },
   "2026-12-25": {
-   "in": 96976,
-   "out": 197181,
-   "llamadas": 209,
+   "in": 97828,
+   "out": 200605,
+   "llamadas": 211,
    "cache_w": 1022296,
-   "cache_r": 2325931,
-   "usd": 0.2593,
+   "cache_r": 2358184,
+   "usd": 0.2615,
    "por_tipo": {
     "dm": {
      "llamadas": 150,
@@ -2818,18 +2820,18 @@
      "usd": 0.0055
     },
     "comentario": {
-     "llamadas": 30,
-     "usd": 0.0516
+     "llamadas": 31,
+     "usd": 0.0525
     },
     "comentario_dm": {
-     "llamadas": 6,
-     "usd": 0.0064
+     "llamadas": 7,
+     "usd": 0.0076
     }
    }
   }
  },
  "costo_mes": {
-  "2026-12": 4.454
+  "2026-12": 4.456
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3011,7 +3013,7 @@
   "039fb6d5d522f11f"
  ],
  "privados_comentarios": {
-  "2026-12-25": 2
+  "2026-12-25": 3
  },
  "solicitudes_ok": {
   "other": "2026-12-25 20",

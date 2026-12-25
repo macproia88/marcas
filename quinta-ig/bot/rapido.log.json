@@ -153,7 +153,7 @@
   "2026-12-25": {
    "enviados": 66,
    "nada": 15,
-   "errores": 100
+   "errores": 103
   }
  },
  "ultimo": {
@@ -1658,13 +1658,14 @@
   "26eaebac2072": "5da10ff1cee6ba56",
   "d7a43748352f": "cb21c0ffc7e39856"
  },
- "actualizado": "2026-12-25 17:49",
+ "actualizado": "2026-12-25 17:51",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "ya_respondida": 32,
+  "espera": 1,
+  "ya_respondida": 31,
   "ya_procesada": 15
  },
- "revisado": "2026-12-25 17:49",
+ "revisado": "2026-12-25 17:51",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2785,16 +2786,16 @@
    }
   },
   "2026-12-25": {
-   "in": 80052,
-   "out": 158158,
-   "llamadas": 166,
+   "in": 80485,
+   "out": 160924,
+   "llamadas": 169,
    "cache_w": 877157,
-   "cache_r": 1777647,
-   "usd": 0.2145,
+   "cache_r": 1826025,
+   "usd": 0.2164,
    "por_tipo": {
     "dm": {
-     "llamadas": 117,
-     "usd": 0.1337
+     "llamadas": 120,
+     "usd": 0.1356
     },
     "recordatorio": {
      "llamadas": 14,
@@ -2816,7 +2817,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.409
+  "2026-12": 4.411
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -2851,7 +2852,12 @@
   "025ea61718ce6f99",
   "b84f0fd2dbdf0989",
   "6c24c0a904bb2fb9",
-  "0cd47de0adff19fd"
+  "0cd47de0adff19fd",
+  "7103b8e37352b9bb",
+  "d4acc085bf5aa453",
+  "42112eacad61c13d",
+  "61d56b2e06e1b741",
+  "039fb6d5d522f11f"
  ],
  "fotos_manual": [
   {
@@ -2937,8 +2943,9 @@
   "ea0d6745e367": 4,
   "26eaebac2072": 4,
   "d7a43748352f": 4,
-  "6eb730cb83a3": 1,
-  "efb6a67c2b35": 1
+  "6eb730cb83a3": 2,
+  "efb6a67c2b35": 2,
+  "762951a07b4a": 1
  },
  "avisos_juan": {
   "2026-12-25": 11
@@ -2974,7 +2981,12 @@
   "025ea61718ce6f99",
   "b84f0fd2dbdf0989",
   "6c24c0a904bb2fb9",
-  "0cd47de0adff19fd"
+  "0cd47de0adff19fd",
+  "7103b8e37352b9bb",
+  "d4acc085bf5aa453",
+  "42112eacad61c13d",
+  "61d56b2e06e1b741",
+  "039fb6d5d522f11f"
  ],
  "manual_ok": [
   "df07bd3ab0fa158d",
@@ -2984,6 +2996,7 @@
   "5410d6b8265b113c",
   "025ea61718ce6f99",
   "b84f0fd2dbdf0989",
-  "0cd47de0adff19fd"
+  "0cd47de0adff19fd",
+  "039fb6d5d522f11f"
  ]
 }

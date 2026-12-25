@@ -153,7 +153,7 @@
   "2026-12-25": {
    "enviados": 49,
    "nada": 10,
-   "errores": 0
+   "errores": 1
   }
  },
  "ultimo": {
@@ -1642,15 +1642,10 @@
   "809b35d673f9": "db65b279df98c274",
   "ae0d15adea26": "ad99e690b0b3c12a"
  },
- "actualizado": "2026-12-25 14:55",
- "ultimo_error": "foto 400",
- "motivos": {
-  "espera": 2,
-  "retomada_nada": 1,
-  "ya_procesada": 12,
-  "ya_respondida": 35
- },
- "revisado": "2026-12-25 14:56",
+ "actualizado": "2026-12-25 14:58",
+ "ultimo_error": "claude 400 invalid_request_error Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.",
+ "motivos": {},
+ "revisado": "2026-12-25 14:58",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2823,7 +2818,7 @@
   "2026-12-22": 5,
   "2026-12-23": 6,
   "2026-12-24": 5,
-  "2026-12-25": 1
+  "2026-12-25": 2
  },
  "solicitudes_error": "other: TimeoutError ",
  "recordatorios": {

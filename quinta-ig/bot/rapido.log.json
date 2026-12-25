@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-25": {
-   "enviados": 90,
+   "enviados": 91,
    "nada": 20,
    "errores": 103
   }
@@ -1660,17 +1660,17 @@
   "3c4687ec34d6": "459fc16a53f828b5",
   "7a84d6eea65a": "64814d130f5486f9",
   "a6485b7f27d4": "70cea1ea9d07bb86",
-  "26cd46df9e25": "1c86f6ddbcceef47",
+  "26cd46df9e25": "7e90b0cf6d82ab02",
   "ea0d6745e367": "00ac74e9f6ea2151"
  },
- "actualizado": "2026-12-25 19:03",
+ "actualizado": "2026-12-25 19:07",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "espera": 1,
   "ya_respondida": 40,
-  "ya_procesada": 9
+  "ya_procesada": 9,
+  "comentario": 1
  },
- "revisado": "2026-12-25 19:05",
+ "revisado": "2026-12-25 19:07",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2116,7 +2116,8 @@
   "18220188430320158": "2026-12-25",
   "18363924715223111": "2026-12-25",
   "17948112024406195": "2026-12-25",
-  "18186616051446955": "2026-12-25"
+  "18186616051446955": "2026-12-25",
+  "18039111377675609": "2026-12-25"
  },
  "crash": "25/12 15:29 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -2797,16 +2798,16 @@
    }
   },
   "2026-12-25": {
-   "in": 93620,
-   "out": 195506,
-   "llamadas": 205,
-   "cache_w": 973916,
-   "cache_r": 2309805,
-   "usd": 0.252,
+   "in": 94817,
+   "out": 196438,
+   "llamadas": 207,
+   "cache_w": 990043,
+   "cache_r": 2325931,
+   "usd": 0.2547,
    "por_tipo": {
     "dm": {
-     "llamadas": 148,
-     "usd": 0.1595
+     "llamadas": 149,
+     "usd": 0.16
     },
     "recordatorio": {
      "llamadas": 14,
@@ -2817,8 +2818,8 @@
      "usd": 0.0055
     },
     "comentario": {
-     "llamadas": 29,
-     "usd": 0.0493
+     "llamadas": 30,
+     "usd": 0.0516
     },
     "comentario_dm": {
      "llamadas": 6,
@@ -2828,7 +2829,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.446
+  "2026-12": 4.449
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",

@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-25": {
-   "enviados": 101,
+   "enviados": 102,
    "nada": 24,
    "errores": 103
   }
@@ -1667,15 +1667,16 @@
   "8d2df9ffeaee": "bfe4862ed7a8e697",
   "c78a9de6a346": "29f0ae250bfcbb2d",
   "40983c47e23e": "9a7b5c2aa78f8933",
-  "e6b6c9aaed01": "a0f5689fb4329976"
+  "e6b6c9aaed01": "a0f5689fb4329976",
+  "880ebae88f1f": "86601219fa558454"
  },
- "actualizado": "2026-12-25 20:38",
+ "actualizado": "2026-12-25 20:45",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "ya_respondida": 43,
+  "ya_respondida": 42,
   "ya_procesada": 7
  },
- "revisado": "2026-12-25 20:39",
+ "revisado": "2026-12-25 20:45",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2810,16 +2811,16 @@
    }
   },
   "2026-12-25": {
-   "in": 107226,
-   "out": 217304,
-   "llamadas": 231,
-   "cache_w": 1151308,
+   "in": 107389,
+   "out": 219082,
+   "llamadas": 232,
+   "cache_w": 1167434,
    "cache_r": 2551697,
-   "usd": 0.2888,
+   "usd": 0.2917,
    "por_tipo": {
     "dm": {
-     "llamadas": 163,
-     "usd": 0.1734
+     "llamadas": 164,
+     "usd": 0.1763
     },
     "recordatorio": {
      "llamadas": 15,
@@ -2841,7 +2842,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.483
+  "2026-12": 4.486
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -2971,7 +2972,7 @@
   "762951a07b4a": 1
  },
  "avisos_juan": {
-  "2026-12-25": 17
+  "2026-12-25": 18
  },
  "manual_fail": [
   "ff4370e680937159",

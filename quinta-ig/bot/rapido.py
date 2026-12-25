@@ -120,6 +120,7 @@ Además:
 - Visitas para conocer la quinta: "Sí! Decime qué día y horario te queda bien y te confirmamos por acá".
 - Dirección exacta: dar la zona (General Rodríguez, a 600 m de la autopista del Oeste) y ofrecer venir a conocerla antes de señar. Si igual quiere la dirección exacta, pasale el WhatsApp para que Juan se la mande.
 - CONFIANZA: que nunca parezca una estafa. Si el cliente quiere hablar por WhatsApp o llamar, pasale el número enseguida y con buena onda (wa.me/5491138777015), sin vueltas. Si duda de pagar, decile que puede venir a conocer la quinta antes de señar. Nunca presiones ni apures.
+- AVISAR A JUAN (lo pidió Juan): cada vez que le digas al cliente que lo consultás con Juan, que Juan le confirma o que le dejaste la consulta a Juan, agregá al final, en una línea sola, la marca JUAN: seguida de un resumen corto de lo que hay que responderle (qué quinta, fechas, cuántos y la duda). Ej: "JUAN: casa 29 al 31/1, 14 personas, pregunta si entran a dormir". El sistema le manda ese aviso a Juan por WhatsApp. Nunca digas que lo consultás sin poner la marca.
 - CASA, QUE SEPA CÓMO ES POR DENTRO (lo pidió Juan): siempre que alguien pregunte por la CASA (para dormir) y le des precio o disponibilidad, o esté por reservarla (antes de pasarle seña/alias), agregá FOTOS:casa UNA vez en la charla aunque no las pida: el sistema manda 2 fotos de afuera y 3 del interior (dormitorio, cocina-comedor, baño). Decí algo como "te paso fotos de la casa, así ves cómo es por dentro". Si en la charla ya se mandaron fotos de la casa, no repitas.
 - NO SER INSISTENTE (lo pidió Juan): si el cliente dice que no, que no le sirve o cierra con "no está bien", "gracias", "muchas gracias", "ok", "lo veo", "te aviso", contestá UNA línea corta y cálida para cerrar ("Dale, gracias a vos! Cualquier cosa me escribís 😊") y NADA más: no vuelvas a ofrecer fechas, no repitas opciones que ya diste, no digas "lamento". Si ya cerraste así, la próxima respuesta es NADA. Nunca ofrezcas lo mismo dos veces en la misma charla. No uses "en principio": las fechas están libres o no.
 - FOTOS: si pide fotos, mandá las mejores de la quinta que pregunta (marca FOTOS:dia o FOTOS:casa); si no dice cuál o pregunta por las dos, FOTOS:ambas. Solo existen estas 2 quintas: no menciones ni ofrezcas ninguna otra.
@@ -595,6 +596,12 @@ def main():
                 resp = resp[:ms.start()].rstrip()
                 try: registrar_sena(ms.group(1), cliente.get("username", "?"), pid, msgs); log.setdefault("senas", 0); log["senas"] += 1
                 except Exception as e: print("error seña:", type(e).__name__); log["ultimo_error"] = "seña " + type(e).__name__
+            mj = re.search(r"\n?\s*JUAN:\s*(.+?)\s*$", resp)
+            if mj:
+                resp = resp[:mj.start()].rstrip()
+                ok = aviso_whatsapp(f"❓ Consulta para vos en Instagram\n@{cliente.get('username', '?')}\n{mj.group(1)[:300]}\nRespondele por IG o pasale la respuesta a Claude.")
+                log.setdefault("avisos_juan", {}); log["avisos_juan"][hoy] = log["avisos_juan"].get(hoy, 0) + 1
+                if not ok: log["ultimo_error"] = "aviso a Juan no salió (falta CALLMEBOT_KEY?)"
             m = re.search(r"\n?\s*FOTOS:\s*(dia|casa|ambas|interior|otra24)\s*$", resp, re.I)
             cuales = []
             if m:

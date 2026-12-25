@@ -152,7 +152,7 @@
   },
   "2026-12-25": {
    "enviados": 66,
-   "nada": 14,
+   "nada": 15,
    "errores": 97
   }
  },
@@ -1640,7 +1640,7 @@
   "ae0d15adea26": "f218390ee355d865",
   "703669ce0f77": "2069ad654b085cfa",
   "1df0503b0518": "7c2047e1c6eec026",
-  "6e13a70457a8": "e491d75ebe274833",
+  "6e13a70457a8": "6407a26cafc4d5a3",
   "940f56f4a08c": "37eee672377c60f4",
   "d083b268a607": "4f3221d482e38897",
   "af014970c78e": "22219a7d3ae1ea20",
@@ -1658,13 +1658,14 @@
   "26eaebac2072": "5da10ff1cee6ba56",
   "d7a43748352f": "d1306068873d03f9"
  },
- "actualizado": "2026-12-25 17:40",
+ "actualizado": "2026-12-25 17:48",
  "ultimo_error": "fotos manual 403",
  "motivos": {
-  "ya_respondida": 34,
-  "ya_procesada": 16
+  "espera": 2,
+  "ya_respondida": 33,
+  "ya_procesada": 14
  },
- "revisado": "2026-12-25 17:46",
+ "revisado": "2026-12-25 17:48",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2785,16 +2786,16 @@
    }
   },
   "2026-12-25": {
-   "in": 78789,
-   "out": 154761,
-   "llamadas": 162,
-   "cache_w": 861031,
+   "in": 79003,
+   "out": 154834,
+   "llamadas": 163,
+   "cache_w": 877157,
    "cache_r": 1729269,
-   "usd": 0.2102,
+   "usd": 0.2123,
    "por_tipo": {
     "dm": {
-     "llamadas": 113,
-     "usd": 0.1293
+     "llamadas": 114,
+     "usd": 0.1314
     },
     "recordatorio": {
      "llamadas": 14,
@@ -2816,7 +2817,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.405
+  "2026-12": 4.407
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -2848,7 +2849,8 @@
   "1d51eac0ccba8588",
   "5410d6b8265b113c",
   "81c453ea87681453",
-  "025ea61718ce6f99"
+  "025ea61718ce6f99",
+  "b84f0fd2dbdf0989"
  ],
  "fotos_manual": [
   {
@@ -2966,7 +2968,8 @@
   "1d51eac0ccba8588",
   "5410d6b8265b113c",
   "81c453ea87681453",
-  "025ea61718ce6f99"
+  "025ea61718ce6f99",
+  "b84f0fd2dbdf0989"
  ],
  "manual_ok": [
   "df07bd3ab0fa158d",
@@ -2974,6 +2977,7 @@
   "cd19e5e4b1dc7e97",
   "1d51eac0ccba8588",
   "5410d6b8265b113c",
-  "025ea61718ce6f99"
+  "025ea61718ce6f99",
+  "b84f0fd2dbdf0989"
  ]
 }

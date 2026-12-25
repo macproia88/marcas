@@ -153,7 +153,7 @@
   "2026-12-25": {
    "enviados": 65,
    "nada": 13,
-   "errores": 71
+   "errores": 72
   }
  },
  "ultimo": {
@@ -414,7 +414,6 @@
   "75fce17d7af3": "96ba54f71d2f3b76",
   "8285affeecbb": "26ec60e513f46f72",
   "4a2c65da7ecb": "a80e5893216d0cc9",
-  "1106145c7d66": "7ff21646c73974a8",
   "82cc06b81d21": "d65caf839b2cc265",
   "e2ca4ca3cd56": "e8e3a267ea2d8ac9",
   "97906d903efa": "c062f61c1e4eddbf",
@@ -1653,14 +1652,14 @@
   "9e6902510d30": "8bb7bb8a051d1bac",
   "5e238cb8a36d": "cdcb03e1d483070f"
  },
- "actualizado": "2026-12-25 17:03",
- "ultimo_error": "fotos manual 403",
+ "actualizado": "2026-12-25 17:16",
+ "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
   "ya_procesada": 11,
-  "ya_respondida": 38
+  "ya_respondida": 38,
+  "comentario": 1
  },
- "revisado": "2026-12-25 17:15",
+ "revisado": "2026-12-25 17:16",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2093,7 +2092,8 @@
   "18001682079100331": "2026-12-25",
   "18116330267619076": "2026-12-25",
   "18098207228287512": "2026-12-25",
-  "18090246533341449": "2026-12-25"
+  "18090246533341449": "2026-12-25",
+  "17996377685862749": "2026-12-25"
  },
  "crash": "25/12 15:29 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -2774,16 +2774,16 @@
    }
   },
   "2026-12-25": {
-   "in": 62889,
-   "out": 117693,
-   "llamadas": 124,
-   "cache_w": 828777,
-   "cache_r": 1148729,
-   "usd": 0.1802,
+   "in": 64548,
+   "out": 119373,
+   "llamadas": 126,
+   "cache_w": 844904,
+   "cache_r": 1164855,
+   "usd": 0.1834,
    "por_tipo": {
     "dm": {
-     "llamadas": 85,
-     "usd": 0.11
+     "llamadas": 86,
+     "usd": 0.1108
     },
     "recordatorio": {
      "llamadas": 14,
@@ -2794,8 +2794,8 @@
      "usd": 0.0029
     },
     "comentario": {
-     "llamadas": 20,
-     "usd": 0.0337
+     "llamadas": 21,
+     "usd": 0.036
     },
     "comentario_dm": {
      "llamadas": 1,
@@ -2805,7 +2805,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.375
+  "2026-12": 4.378
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -2905,7 +2905,8 @@
   "399a92b34966": 3,
   "cd981d8464f3": 2,
   "9e6902510d30": 4,
-  "5e238cb8a36d": 4
+  "5e238cb8a36d": 4,
+  "1106145c7d66": 1
  },
  "avisos_juan": {
   "2026-12-25": 6

@@ -1,5 +1,11 @@
-charlas 50 solicitudes 2 mas_nueva 2026-12-25T18:27:39+0000 mas_vieja 2026-12-24T23:29:55+0000
-error claude: 400 invalid_request_error Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
-error comentarios: HTTPError
-enviados 0 nada 0 errores 1 {}
-rc=0 18:28
+ror(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+rc=1 18:30

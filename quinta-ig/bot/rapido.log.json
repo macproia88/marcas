@@ -1626,9 +1626,10 @@
  "ultimo_error": "foto 400",
  "motivos": {
   "ya_respondida": 40,
-  "ya_procesada": 10
+  "ya_procesada": 10,
+  "comentario": 1
  },
- "revisado": "2026-12-25 09:17",
+ "revisado": "2026-12-25 09:34",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2026,7 +2027,8 @@
   "18136433848686117": "2026-12-24",
   "18177140068467682": "2026-12-24",
   "18106473125070345": "2026-12-24",
-  "18122166482009830": "2026-12-24"
+  "18122166482009830": "2026-12-24",
+  "18135404017691665": "2026-12-25"
  },
  "crash": "24/12 15:47 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {

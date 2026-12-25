@@ -153,7 +153,7 @@
   "2026-12-25": {
    "enviados": 65,
    "nada": 14,
-   "errores": 82
+   "errores": 83
   }
  },
  "ultimo": {
@@ -1655,14 +1655,14 @@
   "3831d118df19": "e2a8eec3e4d37287",
   "a321f6b4396c": "2b36294cbeca3f06"
  },
- "actualizado": "2026-12-25 17:28",
- "ultimo_error": "fotos manual 403",
+ "actualizado": "2026-12-25 17:32",
+ "ultimo_error": "privado comentario HTTPError",
  "motivos": {
-  "espera": 1,
   "ya_procesada": 14,
-  "ya_respondida": 35
+  "ya_respondida": 35,
+  "comentario": 1
  },
- "revisado": "2026-12-25 17:31",
+ "revisado": "2026-12-25 17:32",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2100,7 +2100,8 @@
   "18126392071999304": "2026-12-25",
   "18137515849692870": "2026-12-25",
   "17926095690532720": "2026-12-25",
-  "18007896372044410": "2026-12-25"
+  "18007896372044410": "2026-12-25",
+  "18220188430320158": "2026-12-25"
  },
  "crash": "25/12 15:29 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -2781,16 +2782,16 @@
    }
   },
   "2026-12-25": {
-   "in": 71874,
-   "out": 134805,
-   "llamadas": 143,
+   "in": 73212,
+   "out": 138173,
+   "llamadas": 146,
    "cache_w": 861031,
-   "cache_r": 1422874,
-   "usd": 0.1964,
+   "cache_r": 1471253,
+   "usd": 0.1987,
    "por_tipo": {
     "dm": {
-     "llamadas": 97,
-     "usd": 0.1178
+     "llamadas": 98,
+     "usd": 0.1184
     },
     "recordatorio": {
      "llamadas": 14,
@@ -2801,18 +2802,18 @@
      "usd": 0.0029
     },
     "comentario": {
-     "llamadas": 25,
-     "usd": 0.0404
+     "llamadas": 26,
+     "usd": 0.0413
     },
     "comentario_dm": {
-     "llamadas": 3,
-     "usd": 0.004
+     "llamadas": 4,
+     "usd": 0.0049
     }
    }
   }
  },
  "costo_mes": {
-  "2026-12": 4.391
+  "2026-12": 4.393
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -2834,7 +2835,9 @@
   "f23f44d8c0d85364",
   "63ea08ac56e73f89",
   "a69ec03ac9323345",
-  "a9b2896c58fd0a45"
+  "a9b2896c58fd0a45",
+  "4858684722059916",
+  "df07bd3ab0fa158d"
  ],
  "fotos_manual": [
   {
@@ -2915,7 +2918,8 @@
   "5e238cb8a36d": 4,
   "1106145c7d66": 4,
   "a321f6b4396c": 4,
-  "46257d954ddd": 3
+  "46257d954ddd": 3,
+  "96078de66c5f": 1
  },
  "avisos_juan": {
   "2026-12-25": 6
@@ -2938,6 +2942,11 @@
   "f23f44d8c0d85364",
   "63ea08ac56e73f89",
   "a69ec03ac9323345",
-  "a9b2896c58fd0a45"
+  "a9b2896c58fd0a45",
+  "4858684722059916",
+  "df07bd3ab0fa158d"
+ ],
+ "manual_ok": [
+  "df07bd3ab0fa158d"
  ]
 }

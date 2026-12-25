@@ -429,19 +429,28 @@ def main():
         for ped in json.load(open(mf)):
             clave_p = hashlib.sha256(json.dumps(ped, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
             if clave_p in hechos: continue
-            c = next((c for c in convs for pp in (c.get("participants") or {}).get("data", []) if pp.get("username") == ped.get("usuario")), None)
-            if not c: continue
-            pid = next(pp["id"] for pp in c["participants"]["data"] if pp.get("username") == ped["usuario"])
+            if ped.get("pid"):
+                pid = str(ped["pid"])   # pedido por id (sin usuario en claro: el repo es público)
+            else:
+                c = next((c for c in convs for pp in (c.get("participants") or {}).get("data", []) if pp.get("username") == ped.get("usuario")), None)
+                if not c: continue
+                pid = next(pp["id"] for pp in c["participants"]["data"] if pp.get("username") == ped["usuario"])
             hechos.append(clave_p)   # se marca antes de mandar: ante un error no se reintenta en loop
             try:
-                if ped.get("texto"): post(f"{IG}/messages", recipient=json.dumps({"id": pid}), message=json.dumps({"text": ped["texto"][:950]}))
+                if ped.get("texto"):
+                    try: post(f"{IG}/messages", recipient=json.dumps({"id": pid}), message=json.dumps({"text": ped["texto"][:950]}))
+                    except urllib.error.HTTPError:
+                        # fuera de las 24 h: Instagram deja que una persona responda hasta 7 días con la etiqueta HUMAN_AGENT
+                        post(f"{IG}/messages", recipient=json.dumps({"id": pid}), message=json.dumps({"text": ped["texto"][:950]}),
+                             messaging_type="MESSAGE_TAG", tag="HUMAN_AGENT")
+                    log.setdefault("manual_ok", []).append(clave_p)
                 urls = ped.get("urls") or FOTOS.get(ped.get("cual", "casa"), [])
                 for f in urls:
                     post(f"{IG}/messages", recipient=json.dumps({"id": pid}),
                          message=json.dumps({"attachment": {"type": "video" if f.endswith(".mp4") else "image", "payload": {"url": f if f.startswith("http") else BASE_FOTOS + f}}}))
                 log.setdefault("fotos_manual", []).append({"n": len(urls), "hora": ahora.strftime("%d/%m %H:%M")})
             except urllib.error.HTTPError as e:
-                log["ultimo_error"] = f"fotos manual {e.code}"
+                log["ultimo_error"] = f"fotos manual {e.code}"; log.setdefault("manual_fail", []).append(clave_p)
     if os.path.exists(os.path.join(AQUI, "diag.trigger")):
         # Foto cifrada de las últimas charlas para revisar a mano (repo público: va cifrado con la clave de precios).
         foto = []

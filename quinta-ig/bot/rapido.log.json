@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-25": {
-   "enviados": 32,
+   "enviados": 33,
    "nada": 7,
    "errores": 0
   }
@@ -1547,7 +1547,7 @@
   "914559bdbeed": "b0418d4c8dcc0e34",
   "ec6db3522ca1": "e46acdfdfe342312",
   "6a5c59a4c090": "ea0d8d563f13e2e5",
-  "7344c0db8dbc": "98ef7bd24d5c9421",
+  "7344c0db8dbc": "b1c415c1a31db38f",
   "480ef68fd20f": "2bf2bdd4f5a28867",
   "d2b2b5db8071": "48884935a651d5da",
   "e95c1667c688": "769b3897e2416b9b",
@@ -1633,13 +1633,14 @@
   "a1832be1ebe0": "237e0ada1e3fe6b4",
   "99117e9bfeeb": "47acf8470bd13a48"
  },
- "actualizado": "2026-12-25 12:59",
+ "actualizado": "2026-12-25 13:02",
  "ultimo_error": "foto 400",
  "motivos": {
-  "ya_respondida": 36,
+  "espera": 1,
+  "ya_respondida": 34,
   "ya_procesada": 14
  },
- "revisado": "2026-12-25 13:01",
+ "revisado": "2026-12-25 13:02",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2730,16 +2731,16 @@
    }
   },
   "2026-12-25": {
-   "in": 30856,
-   "out": 44807,
-   "llamadas": 54,
+   "in": 31163,
+   "out": 45358,
+   "llamadas": 55,
    "cache_w": 525143,
-   "cache_r": 334173,
-   "usd": 0.0945,
+   "cache_r": 350086,
+   "usd": 0.0949,
    "por_tipo": {
     "dm": {
-     "llamadas": 38,
-     "usd": 0.059
+     "llamadas": 39,
+     "usd": 0.0595
     },
     "recordatorio": {
      "llamadas": 11,

@@ -665,6 +665,17 @@ def main():
                     if re.search(r"\$|\d\s*mil\b|\d{2,3}\.\d{3}|\bk\b|\d+\s*lucas", resp, re.I):   # nunca precios en público
                         resp = random.choice(["Te escribimos por privado con precios y fechas libres 👀 fijate en tus mensajes 📩", "Ya te llega por privado toda la info 😉", "Te mandamos al privado las fechas y promos de esta semana 🔥"])
                     post(f"{cm['id']}/replies", message=resp.strip()[:300]); hechos_c += 1; salto("comentario")
+                    if re.search(r"privad|mensaje|\bmd\b|📩", resp, re.I):
+                        # Le prometimos el privado: se lo mandamos de verdad (respuesta privada al comentario, Instagram deja una por comentario)
+                        try:
+                            dm = claude(sistema, [{"de": "sistema", "texto": "Esta persona comentó en una publicación nuestra y le dijimos en público que le escribíamos por privado. Este es el PRIMER mensaje privado: saludá, respondé lo que preguntó con precio y fechas libres si corresponde, corto, y terminá con una pregunta.", "hora": ""},
+                                              {"de": "cliente", "texto": f"(comentario en la publicación \"{(md.get('caption') or '')[:120]}\"): {txt_c}", "hora": ""}], "comentario_dm")
+                            dm = re.sub(r"\n?\s*(FOTOS|JUAN|SENA):.*$", "", dm or "", flags=re.S).strip()
+                            if dm and not dm.upper().startswith("NADA"):
+                                post(f"{IG}/messages", recipient=json.dumps({"comment_id": cm["id"]}), message=json.dumps({"text": dm[:950]}))
+                                log.setdefault("privados_comentarios", {}); log["privados_comentarios"][hoy] = log["privados_comentarios"].get(hoy, 0) + 1
+                        except Exception as e2:
+                            log["ultimo_error"] = f"privado comentario {type(e2).__name__}"
         corte_c = (ahora - datetime.timedelta(days=7)).strftime("%Y-%m-%d")
         log["comentarios_resp"] = {k: v for k, v in cr.items() if v >= corte_c}
         if vistos_c: json.dump(log, open(LOG, "w"), ensure_ascii=False, indent=1)   # guardar siempre: si no, re-analiza los mismos comentarios cada minuto

@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-25": {
-   "enviados": 60,
+   "enviados": 62,
    "nada": 12,
    "errores": 63
   }
@@ -1628,7 +1628,7 @@
   "59dbf44ed7fe": "4b0052f93f6fb884",
   "83a71e1f98de": "28d0f1c32f2aa52a",
   "82da6890f3ea": "f470d23b2a682b09",
-  "a62e9f979adc": "add088d0a5191e87",
+  "a62e9f979adc": "9c642e956ceed484",
   "325edfc9be70": "6b26168512b17021",
   "a1832be1ebe0": "65c41134b6f17dc2",
   "99117e9bfeeb": "f4c09f6ba040ed3a",
@@ -1642,7 +1642,7 @@
   "809b35d673f9": "db65b279df98c274",
   "ae0d15adea26": "f218390ee355d865",
   "703669ce0f77": "2069ad654b085cfa",
-  "1df0503b0518": "71336ae5cf0eeeed",
+  "1df0503b0518": "54f06c89f5c1345e",
   "6e13a70457a8": "e491d75ebe274833",
   "940f56f4a08c": "37eee672377c60f4",
   "d083b268a607": "0bc69b191be3d47c",
@@ -1652,15 +1652,13 @@
   "6e99725b4d75": "3df468064e841727",
   "d1088ae4c185": "dca35e27d98cf621"
  },
- "actualizado": "2026-12-25 16:22",
+ "actualizado": "2026-12-25 16:26",
  "ultimo_error": "claude 400 invalid_request_error Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.",
  "motivos": {
-  "espera": 1,
-  "ya_respondida": 27,
-  "ya_procesada": 9,
-  "comentario": 8
+  "ya_respondida": 37,
+  "ya_procesada": 11
  },
- "revisado": "2026-12-25 16:22",
+ "revisado": "2026-12-25 16:26",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1700,7 +1698,7 @@
   "2026-12-22": 29,
   "2026-12-23": 21,
   "2026-12-24": 68,
-  "2026-12-25": 24
+  "2026-12-25": 29
  },
  "recordados": {
   "b0d4d32eb8f1": "2026-12-15",
@@ -2766,16 +2764,16 @@
    }
   },
   "2026-12-25": {
-   "in": 49361,
-   "out": 95210,
-   "llamadas": 102,
+   "in": 50428,
+   "out": 98437,
+   "llamadas": 104,
    "cache_w": 732018,
-   "cache_r": 891135,
-   "usd": 0.153,
+   "cache_r": 922961,
+   "usd": 0.155,
    "por_tipo": {
     "dm": {
-     "llamadas": 71,
-     "usd": 0.0956
+     "llamadas": 73,
+     "usd": 0.0976
     },
     "recordatorio": {
      "llamadas": 11,
@@ -2793,7 +2791,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.347
+  "2026-12": 4.349
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",

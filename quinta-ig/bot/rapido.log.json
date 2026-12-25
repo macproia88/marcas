@@ -153,7 +153,7 @@
   "2026-12-25": {
    "enviados": 65,
    "nada": 14,
-   "errores": 85
+   "errores": 89
   }
  },
  "ultimo": {
@@ -1636,7 +1636,6 @@
   "6a2f99053b09": "d0ea643c3a812368",
   "c1c10f9f40bf": "080f429217eca44a",
   "39bd0fa1c5d9": "2c4fe0247043ccc0",
-  "d7a43748352f": "5668543e75691b55",
   "809b35d673f9": "db65b279df98c274",
   "ae0d15adea26": "f218390ee355d865",
   "703669ce0f77": "2069ad654b085cfa",
@@ -1655,14 +1654,13 @@
   "3831d118df19": "e2a8eec3e4d37287",
   "a321f6b4396c": "2b36294cbeca3f06"
  },
- "actualizado": "2026-12-25 17:34",
+ "actualizado": "2026-12-25 17:35",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 2,
   "ya_respondida": 32,
   "ya_procesada": 14
  },
- "revisado": "2026-12-25 17:34",
+ "revisado": "2026-12-25 17:35",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2782,16 +2780,16 @@
    }
   },
   "2026-12-25": {
-   "in": 73828,
-   "out": 140370,
-   "llamadas": 148,
+   "in": 75157,
+   "out": 144451,
+   "llamadas": 152,
    "cache_w": 861031,
-   "cache_r": 1503505,
-   "usd": 0.2002,
+   "cache_r": 1568009,
+   "usd": 0.2031,
    "por_tipo": {
     "dm": {
-     "llamadas": 100,
-     "usd": 0.1199
+     "llamadas": 104,
+     "usd": 0.1227
     },
     "recordatorio": {
      "llamadas": 14,
@@ -2813,7 +2811,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.395
+  "2026-12": 4.397
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -2840,7 +2838,8 @@
   "df07bd3ab0fa158d",
   "67e5854f2763609d",
   "ab50af7693aca05c",
-  "cec82adc8c29d143"
+  "cec82adc8c29d143",
+  "cd19e5e4b1dc7e97"
  ],
  "fotos_manual": [
   {
@@ -2922,11 +2921,13 @@
   "1106145c7d66": 4,
   "a321f6b4396c": 4,
   "46257d954ddd": 3,
-  "96078de66c5f": 2,
-  "ea0d6745e367": 1
+  "96078de66c5f": 3,
+  "ea0d6745e367": 2,
+  "26eaebac2072": 1,
+  "d7a43748352f": 1
  },
  "avisos_juan": {
-  "2026-12-25": 6
+  "2026-12-25": 7
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -2951,10 +2952,12 @@
   "df07bd3ab0fa158d",
   "67e5854f2763609d",
   "ab50af7693aca05c",
-  "cec82adc8c29d143"
+  "cec82adc8c29d143",
+  "cd19e5e4b1dc7e97"
  ],
  "manual_ok": [
   "df07bd3ab0fa158d",
-  "cec82adc8c29d143"
+  "cec82adc8c29d143",
+  "cd19e5e4b1dc7e97"
  ]
 }

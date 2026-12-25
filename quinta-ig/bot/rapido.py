@@ -642,6 +642,7 @@ def main():
             except Exception: det = ""
             errores += 1; print("error instagram:", e.code, det); log["ultimo_error"] = f"instagram {e.code} {det}"[:220]
             log["ultimo"].pop(clave, None)   # que lo reintente en la próxima vuelta
+            if "(#4)" in str(det) or e.code == 429: break   # límite de pedidos de Instagram: no cuenta como intento, se reintenta en la próxima vuelta
             log.setdefault("reintentos", {}); log["reintentos"][clave] = log["reintentos"].get(clave, 0) + 1
             if log["reintentos"][clave] >= 4: log["ultimo"][clave] = h   # después de 4 intentos lo deja
         if usados + enviados >= TOPE_DIA: break

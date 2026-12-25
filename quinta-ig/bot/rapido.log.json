@@ -153,7 +153,7 @@
   "2026-12-25": {
    "enviados": 66,
    "nada": 15,
-   "errores": 97
+   "errores": 100
   }
  },
  "ultimo": {
@@ -1656,16 +1656,15 @@
   "96078de66c5f": "abba3b021e2615fd",
   "ea0d6745e367": "c74edc9314cdeb0f",
   "26eaebac2072": "5da10ff1cee6ba56",
-  "d7a43748352f": "d1306068873d03f9"
+  "d7a43748352f": "cb21c0ffc7e39856"
  },
- "actualizado": "2026-12-25 17:48",
- "ultimo_error": "fotos manual 403",
+ "actualizado": "2026-12-25 17:49",
+ "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 2,
-  "ya_respondida": 33,
-  "ya_procesada": 14
+  "ya_respondida": 32,
+  "ya_procesada": 15
  },
- "revisado": "2026-12-25 17:48",
+ "revisado": "2026-12-25 17:49",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2786,16 +2785,16 @@
    }
   },
   "2026-12-25": {
-   "in": 79003,
-   "out": 154834,
-   "llamadas": 163,
+   "in": 80052,
+   "out": 158158,
+   "llamadas": 166,
    "cache_w": 877157,
-   "cache_r": 1729269,
-   "usd": 0.2123,
+   "cache_r": 1777647,
+   "usd": 0.2145,
    "por_tipo": {
     "dm": {
-     "llamadas": 114,
-     "usd": 0.1314
+     "llamadas": 117,
+     "usd": 0.1337
     },
     "recordatorio": {
      "llamadas": 14,
@@ -2817,7 +2816,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.407
+  "2026-12": 4.409
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -2850,7 +2849,9 @@
   "5410d6b8265b113c",
   "81c453ea87681453",
   "025ea61718ce6f99",
-  "b84f0fd2dbdf0989"
+  "b84f0fd2dbdf0989",
+  "6c24c0a904bb2fb9",
+  "0cd47de0adff19fd"
  ],
  "fotos_manual": [
   {
@@ -2935,7 +2936,9 @@
   "96078de66c5f": 4,
   "ea0d6745e367": 4,
   "26eaebac2072": 4,
-  "d7a43748352f": 3
+  "d7a43748352f": 4,
+  "6eb730cb83a3": 1,
+  "efb6a67c2b35": 1
  },
  "avisos_juan": {
   "2026-12-25": 11
@@ -2969,7 +2972,9 @@
   "5410d6b8265b113c",
   "81c453ea87681453",
   "025ea61718ce6f99",
-  "b84f0fd2dbdf0989"
+  "b84f0fd2dbdf0989",
+  "6c24c0a904bb2fb9",
+  "0cd47de0adff19fd"
  ],
  "manual_ok": [
   "df07bd3ab0fa158d",
@@ -2978,6 +2983,7 @@
   "1d51eac0ccba8588",
   "5410d6b8265b113c",
   "025ea61718ce6f99",
-  "b84f0fd2dbdf0989"
+  "b84f0fd2dbdf0989",
+  "0cd47de0adff19fd"
  ]
 }

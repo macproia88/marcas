@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-25": {
-   "enviados": 62,
+   "enviados": 64,
    "nada": 12,
    "errores": 63
   }
@@ -1361,7 +1361,7 @@
   "1bf5a2a65958": "f405c00c6846af79",
   "77dfc43f1e12": "c20639bb6c247192",
   "ac01c514ccca": "eaa533d55a860af0",
-  "9d54321bf099": "fb2fa995b83b82c2",
+  "9d54321bf099": "a95a72e3bf74741e",
   "18207013882d": "d76b5fa3293e1f55",
   "2d3731bbdd1d": "59d97a77a5ff096a",
   "b8a0d95e227c": "84d17e5791f450fd",
@@ -1642,7 +1642,7 @@
   "809b35d673f9": "db65b279df98c274",
   "ae0d15adea26": "f218390ee355d865",
   "703669ce0f77": "2069ad654b085cfa",
-  "1df0503b0518": "54f06c89f5c1345e",
+  "1df0503b0518": "7c2047e1c6eec026",
   "6e13a70457a8": "e491d75ebe274833",
   "940f56f4a08c": "37eee672377c60f4",
   "d083b268a607": "0bc69b191be3d47c",
@@ -1652,14 +1652,13 @@
   "6e99725b4d75": "3df468064e841727",
   "d1088ae4c185": "dca35e27d98cf621"
  },
- "actualizado": "2026-12-25 16:26",
- "ultimo_error": "claude 400 invalid_request_error Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.",
+ "actualizado": "2026-12-25 16:32",
+ "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "espera": 1,
-  "ya_respondida": 38,
+  "ya_respondida": 37,
   "ya_procesada": 11
  },
- "revisado": "2026-12-25 16:31",
+ "revisado": "2026-12-25 16:32",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2765,16 +2764,16 @@
    }
   },
   "2026-12-25": {
-   "in": 50428,
-   "out": 98437,
-   "llamadas": 104,
-   "cache_w": 732018,
-   "cache_r": 922961,
-   "usd": 0.155,
+   "in": 51881,
+   "out": 100034,
+   "llamadas": 106,
+   "cache_w": 748144,
+   "cache_r": 939087,
+   "usd": 0.1581,
    "por_tipo": {
     "dm": {
-     "llamadas": 73,
-     "usd": 0.0976
+     "llamadas": 75,
+     "usd": 0.1007
     },
     "recordatorio": {
      "llamadas": 11,
@@ -2792,7 +2791,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.349
+  "2026-12": 4.353
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -2873,5 +2872,8 @@
  "reintentos": {
   "399a92b34966": 3,
   "cd981d8464f3": 2
+ },
+ "avisos_juan": {
+  "2026-12-25": 2
  }
 }

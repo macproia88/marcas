@@ -25,9 +25,7 @@ for i, c in enumerate(clips):
     parts.append(f"[s{i}]")
 fc += "".join(parts) + f"concat=n={len(clips)}:v=1:a=0,eq=saturation=1.15:contrast=1.05,unsharp=5:5:0.6[b];"
 fo = ImageFont.truetype(os.path.join(FU, "Poppins-Bold.ttf"), 54)
-lineas = [["Dos quintas,", "una al lado de la otra"], ["2 piletas · 2 quinchos", "2 parrillas"],
-          ["Cada una con su parque", "y toda la tranquilidad"], ["Vengan 2 familias", "o 2 grupos de amigos juntos"],
-          ["Quinta El Florido", "General Rodríguez · Escribinos!"]]
+lineas = [["Contamos con", "dos opciones"], ["Las dos con pileta,", "quincho y parrilla"], ["Para pasar el día", "o quedarte a dormir"], ["Cada una con su parque", "y toda la tranquilidad"], ["Quinta El Florido", "General Rodríguez · Escribinos!"]]
 paso = dur / len(lineas); cur = "[b]"; t_ins = []
 for k, ls in enumerate(lineas):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); y = 1300

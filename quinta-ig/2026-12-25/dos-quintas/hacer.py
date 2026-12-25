@@ -8,11 +8,7 @@ VEL = 2.2
 tramos = [(8.5, 14), (2, 8.5), (14, 17), (22.5, 26), (33, 56), (64, 73.8)]
 W, H = 1080, 1920
 fo = ImageFont.truetype(os.path.join(FU, "Poppins-Bold.ttf"), 54)
-textos = [(0, 3.6, ["Dos quintas,", "una al lado de la otra 👀".replace(" 👀", "")]),
-          (3.6, 8.5, ["2 piletas · 2 quinchos", "2 parrillas"]),
-          (8.5, 13.5, ["Cada una con su parque", "y toda la tranquilidad"]),
-          (13.5, 18.5, ["Vengan 2 familias", "o 2 grupos de amigos juntos"]),
-          (18.5, 99, ["Quinta El Florido", "General Rodríguez · Escribinos!"])]
+textos = [(0, 3.6, ['Contamos con', 'dos opciones']), (3.6, 8.5, ['Las dos con pileta,', 'quincho y parrilla']), (8.5, 13.5, ['Para pasar el día', 'o quedarte a dormir']), (13.5, 18.5, ['Cada una con su parque', 'y toda la tranquilidad']), (18.5, 99, ['Quinta El Florido', 'General Rodríguez · Escribinos!'])]
 for k, (a, b, ls) in enumerate(textos):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); y = 1300
     for t in ls:
@@ -31,5 +27,5 @@ dur = sum(b - a for a, b in tramos) / VEL
 fc += f"{cur}format=yuv420p[vo];[{len(textos)+1}:a]afade=t=in:d=0.4,afade=t=out:st={dur-1.2}:d=1.2,volume=0.85[ao]"
 cmd = ["ffmpeg", "-y", "-v", "error", "-i", SRC] + sum([["-i", f"/tmp/dq{k}.png"] for k in range(len(textos))], []) + ["-i", MUS,
        "-filter_complex", fc, "-map", "[vo]", "-map", "[ao]", "-t", f"{dur:.2f}", "-c:v", "libx264", "-profile:v", "high", "-preset", "veryfast", "-crf", "25", "-maxrate", "5M", "-bufsize", "10M",
-       "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", os.path.join(A, "reel-dos-quintas.mp4")]
+       "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", os.path.join(A, "reel-dos-quintas-v1.mp4")]
 subprocess.run(cmd, check=True); print("dur", round(dur, 1))

@@ -450,7 +450,10 @@ def main():
                          message=json.dumps({"attachment": {"type": "video" if f.endswith(".mp4") else "image", "payload": {"url": f if f.startswith("http") else BASE_FOTOS + f}}}))
                 log.setdefault("fotos_manual", []).append({"n": len(urls), "hora": ahora.strftime("%d/%m %H:%M")})
             except urllib.error.HTTPError as e:
-                log["ultimo_error"] = f"fotos manual {e.code}"; log.setdefault("manual_fail", []).append(clave_p)
+                log["ultimo_error"] = f"fotos manual {e.code}"
+                if e.code in (403, 429) and clave_p not in log.get("manual_ok", []):
+                    hechos.remove(clave_p); break   # límite de pedidos de Instagram: se reintenta en la próxima vuelta
+                log.setdefault("manual_fail", []).append(clave_p)
     if os.path.exists(os.path.join(AQUI, "diag.trigger")):
         # Foto cifrada de las últimas charlas para revisar a mano (repo público: va cifrado con la clave de precios).
         foto = []

@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-25": {
-   "enviados": 66,
+   "enviados": 70,
    "nada": 15,
    "errores": 103
   }
@@ -1546,7 +1546,7 @@
   "914559bdbeed": "b0418d4c8dcc0e34",
   "ec6db3522ca1": "e46acdfdfe342312",
   "6a5c59a4c090": "ea0d8d563f13e2e5",
-  "7344c0db8dbc": "5e29ab102dc22984",
+  "7344c0db8dbc": "6493a7fbca3186a1",
   "480ef68fd20f": "2bf2bdd4f5a28867",
   "d2b2b5db8071": "48884935a651d5da",
   "e95c1667c688": "769b3897e2416b9b",
@@ -1656,16 +1656,18 @@
   "96078de66c5f": "abba3b021e2615fd",
   "ea0d6745e367": "c74edc9314cdeb0f",
   "26eaebac2072": "5da10ff1cee6ba56",
-  "d7a43748352f": "cb21c0ffc7e39856"
+  "d7a43748352f": "cb21c0ffc7e39856",
+  "762951a07b4a": "57af13d0218c8ef3",
+  "6eb730cb83a3": "1a62f5f241b852bb",
+  "efb6a67c2b35": "68109fb3a5717d75"
  },
- "actualizado": "2026-12-25 17:51",
- "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
+ "actualizado": "2026-12-25 17:53",
+ "ultimo_error": "foto 403",
  "motivos": {
-  "espera": 1,
   "ya_respondida": 31,
   "ya_procesada": 15
  },
- "revisado": "2026-12-25 17:51",
+ "revisado": "2026-12-25 17:53",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1705,7 +1707,7 @@
   "2026-12-22": 29,
   "2026-12-23": 21,
   "2026-12-24": 68,
-  "2026-12-25": 30
+  "2026-12-25": 31
  },
  "recordados": {
   "b0d4d32eb8f1": "2026-12-15",
@@ -2786,16 +2788,16 @@
    }
   },
   "2026-12-25": {
-   "in": 80485,
-   "out": 160924,
-   "llamadas": 169,
+   "in": 81761,
+   "out": 164518,
+   "llamadas": 173,
    "cache_w": 877157,
-   "cache_r": 1826025,
-   "usd": 0.2164,
+   "cache_r": 1890529,
+   "usd": 0.219,
    "por_tipo": {
     "dm": {
-     "llamadas": 120,
-     "usd": 0.1356
+     "llamadas": 124,
+     "usd": 0.1382
     },
     "recordatorio": {
      "llamadas": 14,
@@ -2817,7 +2819,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.411
+  "2026-12": 4.413
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -2948,7 +2950,7 @@
   "762951a07b4a": 1
  },
  "avisos_juan": {
-  "2026-12-25": 11
+  "2026-12-25": 12
  },
  "manual_fail": [
   "ff4370e680937159",

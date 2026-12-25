@@ -152,8 +152,8 @@
   },
   "2026-12-25": {
    "enviados": 65,
-   "nada": 12,
-   "errores": 69
+   "nada": 13,
+   "errores": 71
   }
  },
  "ultimo": {
@@ -1605,7 +1605,7 @@
   "b90aefbb36f8": "3896e6b8795342db",
   "980c24e73b90": "f1442031965d9a12",
   "7fa958a1bceb": "fa67b5ae84963f43",
-  "5432647066bf": "8927a73f00771f00",
+  "5432647066bf": "15168c2fca830bfa",
   "3e03ddeb9fef": "a6f7182049f728c7",
   "e62870090e0a": "e6170224779bacb6",
   "ccac060f2655": "89cb06ce3511b694",
@@ -1649,16 +1649,18 @@
   "db0d9a21ebb5": "30c19285bc1d71f1",
   "81b7e8944db0": "60b7ecd85547873c",
   "6e99725b4d75": "3df468064e841727",
-  "d1088ae4c185": "dca35e27d98cf621"
+  "d1088ae4c185": "dca35e27d98cf621",
+  "9e6902510d30": "8bb7bb8a051d1bac",
+  "5e238cb8a36d": "cdcb03e1d483070f"
  },
- "actualizado": "2026-12-25 17:01",
+ "actualizado": "2026-12-25 17:03",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
   "ya_respondida": 39,
-  "ya_procesada": 8
+  "ya_procesada": 8,
+  "comentario": 1
  },
- "revisado": "2026-12-25 17:01",
+ "revisado": "2026-12-25 17:03",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2088,7 +2090,8 @@
   "18069917327799046": "2026-12-25",
   "18655680910044674": "2026-12-25",
   "18015099212778080": "2026-12-25",
-  "18001682079100331": "2026-12-25"
+  "18001682079100331": "2026-12-25",
+  "18116330267619076": "2026-12-25"
  },
  "crash": "25/12 15:29 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -2769,16 +2772,16 @@
    }
   },
   "2026-12-25": {
-   "in": 59424,
-   "out": 112244,
-   "llamadas": 117,
+   "in": 61484,
+   "out": 115281,
+   "llamadas": 121,
    "cache_w": 796524,
-   "cache_r": 1068097,
-   "usd": 0.1723,
+   "cache_r": 1132602,
+   "usd": 0.1747,
    "por_tipo": {
     "dm": {
-     "llamadas": 82,
-     "usd": 0.1083
+     "llamadas": 85,
+     "usd": 0.11
     },
     "recordatorio": {
      "llamadas": 14,
@@ -2789,14 +2792,14 @@
      "usd": 0.0029
     },
     "comentario": {
-     "llamadas": 17,
-     "usd": 0.0301
+     "llamadas": 18,
+     "usd": 0.0307
     }
    }
   }
  },
  "costo_mes": {
-  "2026-12": 4.367
+  "2026-12": 4.369
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -2895,11 +2898,11 @@
  "reintentos": {
   "399a92b34966": 3,
   "cd981d8464f3": 2,
-  "9e6902510d30": 3,
-  "5e238cb8a36d": 3
+  "9e6902510d30": 4,
+  "5e238cb8a36d": 4
  },
  "avisos_juan": {
-  "2026-12-25": 5
+  "2026-12-25": 6
  },
  "manual_fail": [
   "ff4370e680937159",

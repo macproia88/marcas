@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-25": {
-   "enviados": 72,
+   "enviados": 77,
    "nada": 16,
    "errores": 103
   }
@@ -1648,28 +1648,24 @@
   "81b7e8944db0": "60b7ecd85547873c",
   "6e99725b4d75": "3df468064e841727",
   "d1088ae4c185": "dca35e27d98cf621",
-  "9e6902510d30": "8bb7bb8a051d1bac",
-  "5e238cb8a36d": "cdcb03e1d483070f",
-  "1106145c7d66": "7e35188305f15dec",
   "3831d118df19": "e2a8eec3e4d37287",
-  "a321f6b4396c": "2b36294cbeca3f06",
-  "96078de66c5f": "abba3b021e2615fd",
-  "ea0d6745e367": "c74edc9314cdeb0f",
-  "26eaebac2072": "5da10ff1cee6ba56",
-  "d7a43748352f": "cb21c0ffc7e39856",
   "762951a07b4a": "10f8e5a48fbb42a6",
   "6eb730cb83a3": "1a62f5f241b852bb",
   "efb6a67c2b35": "68109fb3a5717d75",
-  "47305b25e457": "5cff59ecd25afd36"
+  "47305b25e457": "5cff59ecd25afd36",
+  "26eaebac2072": "5da10ff1cee6ba56",
+  "ea0d6745e367": "c74edc9314cdeb0f",
+  "96078de66c5f": "abba3b021e2615fd",
+  "a321f6b4396c": "2b36294cbeca3f06",
+  "5e238cb8a36d": "cdcb03e1d483070f"
  },
- "actualizado": "2026-12-25 18:05",
+ "actualizado": "2026-12-25 18:09",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "ya_respondida": 36,
-  "ya_procesada": 14,
-  "comentario": 1
+  "ya_respondida": 37,
+  "ya_procesada": 8
  },
- "revisado": "2026-12-25 18:08",
+ "revisado": "2026-12-25 18:09",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2793,16 +2789,16 @@
    }
   },
   "2026-12-25": {
-   "in": 84523,
-   "out": 171666,
-   "llamadas": 180,
+   "in": 85832,
+   "out": 176920,
+   "llamadas": 185,
    "cache_w": 925537,
-   "cache_r": 1955033,
-   "usd": 0.2295,
+   "cache_r": 2035663,
+   "usd": 0.2331,
    "por_tipo": {
     "dm": {
-     "llamadas": 127,
-     "usd": 0.1418
+     "llamadas": 132,
+     "usd": 0.1454
     },
     "recordatorio": {
      "llamadas": 14,
@@ -2824,7 +2820,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.424
+  "2026-12": 4.428
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -2955,7 +2951,7 @@
   "762951a07b4a": 1
  },
  "avisos_juan": {
-  "2026-12-25": 13
+  "2026-12-25": 14
  },
  "manual_fail": [
   "ff4370e680937159",

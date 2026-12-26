@@ -151,7 +151,7 @@
    "errores": 103
   },
   "2026-12-26": {
-   "enviados": 49,
+   "enviados": 50,
    "nada": 5,
    "errores": 1
   }
@@ -1609,7 +1609,7 @@
   "e62870090e0a": "e6170224779bacb6",
   "ccac060f2655": "89cb06ce3511b694",
   "7fd4cd530ba7": "6e15997fbf597752",
-  "e3f67c5b6227": "e7a523f59832ded4",
+  "e3f67c5b6227": "5885f42eb464b31e",
   "f3b344b9169d": "3700b479fbf2a7c2",
   "b73444ea25cc": "2bf7b639e29cef5d",
   "9e39687e5d1f": "387d7b792e233d17",
@@ -1722,14 +1722,14 @@
   "6f7a0532e46c": "b10a398ecf869f19",
   "9d8d6ab2b42e": "e62d0058df80e8af"
  },
- "actualizado": "2026-12-26 11:41",
+ "actualizado": "2026-12-26 11:45",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
   "ya_respondida": 42,
-  "ya_procesada": 7
+  "ya_procesada": 7,
+  "comentario": 2
  },
- "revisado": "2026-12-26 11:43",
+ "revisado": "2026-12-26 11:45",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2198,7 +2198,9 @@
   "18065294252592039": "2026-12-26",
   "18589725532075256": "2026-12-26",
   "18150902647588050": "2026-12-26",
-  "18144423472725540": "2026-12-26"
+  "18144423472725540": "2026-12-26",
+  "18654193048016920": "2026-12-26",
+  "17914617585670445": "2026-12-26"
  },
  "crash": "25/12 15:29 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -2909,20 +2911,20 @@
    }
   },
   "2026-12-26": {
-   "in": 35446,
-   "out": 78397,
-   "llamadas": 81,
-   "cache_w": 518446,
-   "cache_r": 793852,
-   "usd": 0.1155,
+   "in": 37770,
+   "out": 81762,
+   "llamadas": 84,
+   "cache_w": 534648,
+   "cache_r": 826255,
+   "usd": 0.1198,
    "por_tipo": {
     "dm": {
-     "llamadas": 56,
-     "usd": 0.0658
+     "llamadas": 57,
+     "usd": 0.0672
     },
     "comentario": {
-     "llamadas": 17,
-     "usd": 0.0357
+     "llamadas": 19,
+     "usd": 0.0386
     },
     "comentario_dm": {
      "llamadas": 6,
@@ -2936,7 +2938,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.691
+  "2026-12": 4.696
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",

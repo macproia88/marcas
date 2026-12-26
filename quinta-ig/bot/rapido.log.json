@@ -1770,10 +1770,11 @@
  "actualizado": "2026-12-26 17:53",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
+  "ya_procesada": 15,
   "ya_respondida": 35,
-  "ya_procesada": 14
+  "espera": 1
  },
- "revisado": "2026-12-26 17:53",
+ "revisado": "2026-12-26 17:59",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3111,7 +3112,7 @@
   "2026-12-23": 6,
   "2026-12-24": 5,
   "2026-12-25": 8,
-  "2026-12-26": 5
+  "2026-12-26": 6
  },
  "recordatorios": {
   "2026-12-01": 1,

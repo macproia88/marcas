@@ -151,7 +151,7 @@
    "errores": 103
   },
   "2026-12-26": {
-   "enviados": 60,
+   "enviados": 61,
    "nada": 8,
    "errores": 1
   }
@@ -1726,15 +1726,16 @@
   "ad132cd6fa25": "5d6ae49fa980f60f",
   "df0be5c1f8e9": "4930722d5a5d80a7",
   "e3d4c54f74ba": "10d0c3767a54d4a4",
-  "2e2e0ec2719e": "7f8010c0dc96f08a"
+  "2e2e0ec2719e": "96b0ad743dfbb01d"
  },
- "actualizado": "2026-12-26 12:29",
- "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
+ "actualizado": "2026-12-26 12:31",
+ "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "ya_respondida": 41,
-  "ya_procesada": 9
+  "ya_respondida": 40,
+  "ya_procesada": 9,
+  "comentario": 1
  },
- "revisado": "2026-12-26 12:30",
+ "revisado": "2026-12-26 12:31",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2206,7 +2207,8 @@
   "18150902647588050": "2026-12-26",
   "18144423472725540": "2026-12-26",
   "18654193048016920": "2026-12-26",
-  "17914617585670445": "2026-12-26"
+  "17914617585670445": "2026-12-26",
+  "18093345995286479": "2026-12-26"
  },
  "crash": "25/12 15:29 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -2917,20 +2919,20 @@
    }
   },
   "2026-12-26": {
-   "in": 45450,
-   "out": 92868,
-   "llamadas": 98,
-   "cache_w": 615744,
-   "cache_r": 972064,
-   "usd": 0.1377,
+   "in": 46357,
+   "out": 94553,
+   "llamadas": 100,
+   "cache_w": 631976,
+   "cache_r": 988295,
+   "usd": 0.1408,
    "por_tipo": {
     "dm": {
-     "llamadas": 70,
-     "usd": 0.0823
+     "llamadas": 71,
+     "usd": 0.0831
     },
     "comentario": {
-     "llamadas": 19,
-     "usd": 0.0386
+     "llamadas": 20,
+     "usd": 0.0409
     },
     "comentario_dm": {
      "llamadas": 6,
@@ -2948,7 +2950,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.713
+  "2026-12": 4.716
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3101,7 +3103,7 @@
  },
  "avisos_juan": {
   "2026-12-25": 21,
-  "2026-12-26": 7
+  "2026-12-26": 8
  },
  "manual_fail": [
   "ff4370e680937159",

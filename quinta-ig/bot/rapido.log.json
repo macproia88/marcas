@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-25": {
-   "enviados": 141,
+   "enviados": 142,
    "nada": 32,
    "errores": 103
   }
@@ -407,7 +407,7 @@
   "78d5c31bc21b": "774fac6104337cc2",
   "9d253e9ce98d": "2f86fb98b0575925",
   "1eaa53d14fdf": "44b496d20be80afe",
-  "da0d0efb7fd8": "9f55304366acb904",
+  "da0d0efb7fd8": "6d894da5afd4ecf5",
   "41cf7f1ec9da": "f5a2b757011fe1a8",
   "dcca8e574902": "16f8cbb6ca05d0df",
   "b01b072ea6e4": "57606a9a3d31a92c",
@@ -1695,13 +1695,14 @@
   "0f480c53da89": "cd7dcd6145b76341",
   "ddbe1abd63da": "b1d0f1d6da0fa058"
  },
- "actualizado": "2026-12-25 23:22",
+ "actualizado": "2026-12-25 23:27",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "ya_respondida": 40,
-  "ya_procesada": 10
+  "ya_respondida": 39,
+  "ya_procesada": 10,
+  "comentario": 1
  },
- "revisado": "2026-12-25 23:25",
+ "revisado": "2026-12-25 23:27",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2170,7 +2171,8 @@
   "18156881548554664": "2026-12-25",
   "18202902652390186": "2026-12-25",
   "17922285534517733": "2026-12-25",
-  "18070711667520545": "2026-12-25"
+  "18070711667520545": "2026-12-25",
+  "17974852302214312": "2026-12-25"
  },
  "crash": "25/12 15:29 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -2851,16 +2853,16 @@
    }
   },
   "2026-12-25": {
-   "in": 133795,
-   "out": 283275,
-   "llamadas": 298,
-   "cache_w": 1458105,
-   "cache_r": 3325754,
-   "usd": 0.3705,
+   "in": 135295,
+   "out": 284604,
+   "llamadas": 300,
+   "cache_w": 1474377,
+   "cache_r": 3342025,
+   "usd": 0.3735,
    "por_tipo": {
     "dm": {
-     "llamadas": 211,
-     "usd": 0.2281
+     "llamadas": 212,
+     "usd": 0.2287
     },
     "recordatorio": {
      "llamadas": 15,
@@ -2871,8 +2873,8 @@
      "usd": 0.0055
     },
     "comentario": {
-     "llamadas": 51,
-     "usd": 0.0827
+     "llamadas": 52,
+     "usd": 0.0851
     },
     "comentario_dm": {
      "llamadas": 13,
@@ -2882,7 +2884,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.565
+  "2026-12": 4.568
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",

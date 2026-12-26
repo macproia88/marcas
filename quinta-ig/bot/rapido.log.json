@@ -151,7 +151,7 @@
    "errores": 103
   },
   "2026-12-26": {
-   "enviados": 124,
+   "enviados": 127,
    "nada": 19,
    "errores": 1
   }
@@ -1758,17 +1758,19 @@
   "44c2ea4ac2d3": "be7f9500e7831576",
   "626c8698dbbe": "e55c862d84ad3629",
   "ad549fdf9935": "ba614ff6fbb33b4f",
-  "553caba2b7f6": "302c572de0524a52",
-  "a3f2c10ac843": "2dd342c5251cde9a"
+  "553caba2b7f6": "d338e61cbdf4a279",
+  "a3f2c10ac843": "2dd342c5251cde9a",
+  "7101c91e83f8": "5031c4fc29f037ed"
  },
- "actualizado": "2026-12-26 17:11",
+ "actualizado": "2026-12-26 17:13",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "espera": 2,
-  "ya_respondida": 35,
-  "ya_procesada": 11
+  "ya_respondida": 36,
+  "retomada": 1,
+  "ya_procesada": 11,
+  "comentario": 1
  },
- "revisado": "2026-12-26 17:11",
+ "revisado": "2026-12-26 17:13",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1809,7 +1811,7 @@
   "2026-12-23": 21,
   "2026-12-24": 68,
   "2026-12-25": 94,
-  "2026-12-26": 93
+  "2026-12-26": 98
  },
  "recordados": {
   "8843df551b43": "2026-12-16",
@@ -2101,7 +2103,8 @@
   "acc0498a340e": "2026-12-25",
   "d68543d282fd": "2026-12-25",
   "1ee237dffbbb": "2026-12-26",
-  "cc977eefc0e4": "2026-12-26"
+  "cc977eefc0e4": "2026-12-26",
+  "4afa1d55d61e": "2026-12-26"
  },
  "comentarios_resp": {
   "18110220559996652": "2026-12-19",
@@ -2255,7 +2258,8 @@
   "17917718082588609": "2026-12-26",
   "18224849641345844": "2026-12-26",
   "18160705612550828": "2026-12-26",
-  "18123699725333941": "2026-12-26"
+  "18123699725333941": "2026-12-26",
+  "18448410748199587": "2026-12-26"
  },
  "crash": "25/12 15:29 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -2966,28 +2970,28 @@
    }
   },
   "2026-12-26": {
-   "in": 84104,
-   "out": 192291,
-   "llamadas": 196,
-   "cache_w": 1053994,
-   "cache_r": 2124467,
-   "usd": 0.2575,
+   "in": 86316,
+   "out": 198976,
+   "llamadas": 201,
+   "cache_w": 1070226,
+   "cache_r": 2189391,
+   "usd": 0.2638,
    "por_tipo": {
     "dm": {
-     "llamadas": 145,
-     "usd": 0.158
+     "llamadas": 147,
+     "usd": 0.1598
     },
     "comentario": {
-     "llamadas": 34,
-     "usd": 0.0729
+     "llamadas": 35,
+     "usd": 0.0757
     },
     "comentario_dm": {
-     "llamadas": 14,
-     "usd": 0.0214
+     "llamadas": 15,
+     "usd": 0.0223
     },
     "retomada": {
-     "llamadas": 2,
-     "usd": 0.0019
+     "llamadas": 3,
+     "usd": 0.0027
     },
     "recordatorio": {
      "llamadas": 1,
@@ -2997,7 +3001,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.833
+  "2026-12": 4.84
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3207,7 +3211,7 @@
  ],
  "privados_comentarios": {
   "2026-12-25": 10,
-  "2026-12-26": 14
+  "2026-12-26": 15
  },
  "solicitudes_ok": {
   "other": "2026-12-26 20",

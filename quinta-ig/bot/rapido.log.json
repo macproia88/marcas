@@ -151,7 +151,7 @@
    "errores": 103
   },
   "2026-12-26": {
-   "enviados": 137,
+   "enviados": 139,
    "nada": 24,
    "errores": 1
   }
@@ -628,7 +628,7 @@
   "da6f86dd0d23": "efb5c29e63af6916",
   "4ab97b4dcfe8": "3009d9be064f9ebf",
   "ea344e23c535": "6572ba05488610cf",
-  "26fdda19c229": "73d2221024542f3f",
+  "26fdda19c229": "bf4f24cae6f8e542",
   "1243aa6a7288": "3dd1d92828668a56",
   "62bcf5d63d67": "2b3e6bb19211482e",
   "df1a61eb13ce": "b8c9e4eae0322bfa",
@@ -1687,7 +1687,7 @@
   "d47b074202f6": "7ccbd45679326531",
   "890cf77f069f": "45171e4663a6040e",
   "1128700f1fc9": "9ac2d5d25211c5e2",
-  "b7571abeddb5": "850bd1ab421f35c5",
+  "b7571abeddb5": "654bc2b25d98f797",
   "1173d7db8693": "12f828418703f2cb",
   "8df9464bed59": "7ac82fe7ddc2a4a8",
   "41b59587c40b": "82bc2f49b0e0e440",
@@ -1767,14 +1767,14 @@
   "ec0a20bcc377": "67f6a3072d1ddad6",
   "6eb47ac5ac7b": "ecdad2eaf545fe9a"
  },
- "actualizado": "2026-12-26 17:43",
+ "actualizado": "2026-12-26 17:44",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "espera": 2,
-  "ya_respondida": 34,
+  "espera": 1,
+  "ya_respondida": 33,
   "ya_procesada": 14
  },
- "revisado": "2026-12-26 17:43",
+ "revisado": "2026-12-26 17:44",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1815,7 +1815,7 @@
   "2026-12-23": 21,
   "2026-12-24": 68,
   "2026-12-25": 94,
-  "2026-12-26": 103
+  "2026-12-26": 108
  },
  "recordados": {
   "8843df551b43": "2026-12-16",
@@ -2975,16 +2975,16 @@
    }
   },
   "2026-12-26": {
-   "in": 93616,
-   "out": 211821,
-   "llamadas": 217,
+   "in": 94896,
+   "out": 214640,
+   "llamadas": 219,
    "cache_w": 1102891,
-   "cache_r": 2417736,
-   "usd": 0.2773,
+   "cache_r": 2450400,
+   "usd": 0.2792,
    "por_tipo": {
     "dm": {
-     "llamadas": 162,
-     "usd": 0.1709
+     "llamadas": 164,
+     "usd": 0.1728
     },
     "comentario": {
      "llamadas": 36,
@@ -3006,7 +3006,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.853
+  "2026-12": 4.855
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",

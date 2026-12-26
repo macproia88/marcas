@@ -590,6 +590,8 @@ def main():
         fm = fechas_mencionadas([c["texto"] for c in charla if c["de"] == "cliente"][-4:])
         if fm:
             charla = charla + [{"de": "sistema", "texto": "FECHAS QUE MENCIONÓ EL CLIENTE con día de la semana y PRECIO DE LISTA de cada una (usá ESTOS precios, no otros, salvo que en esta charla ya le hayamos pasado otro precio para esa misma fecha): " + ", ".join(fm), "hora": ""}]
+            if any(re.search(r"\b0?[4-8]/0?1\b", x) for x in fm) or re.search(r"\b4 al 8\b|del 4\b.*\b8\b", " ".join(c["texto"] for c in charla if c["de"] == "cliente")[-400:]):
+                charla = charla + [{"de": "sistema", "texto": "PROMO DE JUAN QUE MANDA SOBRE TODO (incluso sobre la lista y sobre cualquier precio que le hayamos pasado antes en esta charla): la CASA de lunes 4 a viernes 8 de enero 2027 sale $850.000 EN TOTAL (promo precios del año pasado). Si pregunta por la casa en esas fechas o por una parte de ellas, ofrecele los 5 días a $850.000. Si antes le dijimos otro monto, aclarale que ahora quedó en promo a $850.000.", "hora": ""}]
         nuestros = [c["texto"].lower() for c in charla if c["de"] == "nosotros"][-4:]
         if any(re.search(r"apart|reserv|te la (dejo|guardo)", t) and "?" in t for t in nuestros):
             charla = charla + [{"de": "sistema", "texto": "YA LE PREGUNTAMOS si quería apartar/reservar. NO lo vuelvas a preguntar ni cierres con otra pregunta de reserva: respondé solo lo que pregunta, corto y amable. Si quiere reservar, lo va a decir.", "hora": ""}]

@@ -151,7 +151,7 @@
    "errores": 103
   },
   "2026-12-26": {
-   "enviados": 175,
+   "enviados": 178,
    "nada": 35,
    "errores": 1
   }
@@ -1724,7 +1724,7 @@
   "d72a80f41237": "d3d6bf1a56203f1e",
   "f2cf2fcef357": "6a76aea886c155c8",
   "ad132cd6fa25": "5d6ae49fa980f60f",
-  "df0be5c1f8e9": "4f7eacf134189b8a",
+  "df0be5c1f8e9": "b7f7620cabe8c819",
   "e3d4c54f74ba": "10d0c3767a54d4a4",
   "2e2e0ec2719e": "ec2cae0bfe3ec756",
   "22c96d2a385d": "fe0e9a738624bbcf",
@@ -1783,18 +1783,18 @@
   "269e09c07382": "19638d517d187153",
   "c6cf5f5dba5d": "e435fa9f648715c8",
   "cca13b272e47": "c4c827c04b07653b",
-  "3e7cfaba8b46": "17b7e64d186485e5",
-  "f0684fa46f82": "0852f2474c2a0583",
+  "3e7cfaba8b46": "a001fd0e89077d85",
+  "f0684fa46f82": "93593677d0f88610",
   "cc9517dcb845": "66ffd3fa142483d2"
  },
- "actualizado": "2026-12-26 20:15",
+ "actualizado": "2026-12-26 20:17",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "espera": 3,
-  "ya_respondida": 31,
-  "ya_procesada": 15
+  "ya_respondida": 32,
+  "ya_procesada": 15,
+  "comentario": 1
  },
- "revisado": "2026-12-26 20:15",
+ "revisado": "2026-12-26 20:17",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2289,7 +2289,8 @@
   "18434279926158604": "2026-12-26",
   "17989348761136916": "2026-12-26",
   "17941255311420238": "2026-12-26",
-  "18115128209343951": "2026-12-26"
+  "18115128209343951": "2026-12-26",
+  "18613746127070249": "2026-12-26"
  },
  "crash": "25/12 15:29 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -3000,20 +3001,20 @@
    }
   },
   "2026-12-26": {
-   "in": 117812,
-   "out": 264225,
-   "llamadas": 272,
-   "cache_w": 1315990,
-   "cache_r": 3106150,
-   "usd": 0.3395,
+   "in": 120441,
+   "out": 267280,
+   "llamadas": 276,
+   "cache_w": 1332453,
+   "cache_r": 3155536,
+   "usd": 0.3438,
    "por_tipo": {
     "dm": {
-     "llamadas": 211,
-     "usd": 0.2211
+     "llamadas": 214,
+     "usd": 0.2229
     },
     "comentario": {
-     "llamadas": 39,
-     "usd": 0.0859
+     "llamadas": 40,
+     "usd": 0.0885
     },
     "comentario_dm": {
      "llamadas": 17,
@@ -3031,7 +3032,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.915
+  "2026-12": 4.92
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",

@@ -153,7 +153,7 @@
   "2026-12-26": {
    "enviados": 180,
    "nada": 37,
-   "errores": 24
+   "errores": 25
   }
  },
  "ultimo": {
@@ -1786,10 +1786,12 @@
   "f0684fa46f82": "93593677d0f88610",
   "cc9517dcb845": "66ffd3fa142483d2"
  },
- "actualizado": "2026-12-26 20:55",
- "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
- "motivos": {},
- "revisado": "2026-12-26 20:55",
+ "actualizado": "2026-12-26 20:56",
+ "ultimo_error": "privado comentario HTTPError",
+ "motivos": {
+  "comentario": 1
+ },
+ "revisado": "2026-12-26 20:56",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2289,7 +2291,8 @@
   "17997307758070685": "2026-12-26",
   "18084644561762280": "2026-12-26",
   "18121464247832918": "2026-12-26",
-  "18107613542452843": "2026-12-26"
+  "18107613542452843": "2026-12-26",
+  "17927328639531876": "2026-12-26"
  },
  "crash": "26/12 20:25 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -3000,24 +3003,24 @@
    }
   },
   "2026-12-26": {
-   "in": 130928,
-   "out": 292341,
-   "llamadas": 310,
+   "in": 132283,
+   "out": 295010,
+   "llamadas": 313,
    "cache_w": 1381842,
-   "cache_r": 3665859,
-   "usd": 0.3687,
+   "cache_r": 3715246,
+   "usd": 0.3706,
    "por_tipo": {
     "dm": {
-     "llamadas": 241,
-     "usd": 0.2375
+     "llamadas": 242,
+     "usd": 0.2381
     },
     "comentario": {
-     "llamadas": 44,
-     "usd": 0.0968
+     "llamadas": 45,
+     "usd": 0.0975
     },
     "comentario_dm": {
-     "llamadas": 20,
-     "usd": 0.0276
+     "llamadas": 21,
+     "usd": 0.0282
     },
     "retomada": {
      "llamadas": 4,
@@ -3031,7 +3034,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.944
+  "2026-12": 4.946
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",

@@ -151,7 +151,7 @@
    "errores": 103
   },
   "2026-12-26": {
-   "enviados": 167,
+   "enviados": 168,
    "nada": 33,
    "errores": 1
   }
@@ -1781,9 +1781,10 @@
   "0b6ceb204c26": "a6e626fc5bf93ae6",
   "600da0825da6": "400c787e841987b2",
   "269e09c07382": "19638d517d187153",
-  "c6cf5f5dba5d": "e435fa9f648715c8"
+  "c6cf5f5dba5d": "e435fa9f648715c8",
+  "cca13b272e47": "859f728862672e64"
  },
- "actualizado": "2026-12-26 20:07",
+ "actualizado": "2026-12-26 20:08",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
   "espera": 1,
@@ -1791,7 +1792,7 @@
   "ya_procesada": 16,
   "comentario": 1
  },
- "revisado": "2026-12-26 20:07",
+ "revisado": "2026-12-26 20:08",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2285,7 +2286,8 @@
   "17990490372066507": "2026-12-26",
   "18434279926158604": "2026-12-26",
   "17989348761136916": "2026-12-26",
-  "17941255311420238": "2026-12-26"
+  "17941255311420238": "2026-12-26",
+  "18115128209343951": "2026-12-26"
  },
  "crash": "25/12 15:29 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -2996,24 +2998,24 @@
    }
   },
   "2026-12-26": {
-   "in": 111985,
-   "out": 251364,
-   "llamadas": 260,
-   "cache_w": 1299527,
-   "cache_r": 2925068,
-   "usd": 0.3286,
+   "in": 113099,
+   "out": 255342,
+   "llamadas": 263,
+   "cache_w": 1315990,
+   "cache_r": 2957992,
+   "usd": 0.3331,
    "por_tipo": {
     "dm": {
-     "llamadas": 201,
-     "usd": 0.2137
+     "llamadas": 202,
+     "usd": 0.2148
     },
     "comentario": {
-     "llamadas": 38,
-     "usd": 0.0833
+     "llamadas": 39,
+     "usd": 0.0859
     },
     "comentario_dm": {
-     "llamadas": 16,
-     "usd": 0.0251
+     "llamadas": 17,
+     "usd": 0.0259
     },
     "retomada": {
      "llamadas": 4,
@@ -3027,7 +3029,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.904
+  "2026-12": 4.909
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3237,7 +3239,7 @@
  ],
  "privados_comentarios": {
   "2026-12-25": 10,
-  "2026-12-26": 16
+  "2026-12-26": 17
  },
  "solicitudes_ok": {
   "other": "2026-12-26 20",

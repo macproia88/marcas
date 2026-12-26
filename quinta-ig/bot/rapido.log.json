@@ -151,7 +151,7 @@
    "errores": 103
   },
   "2026-12-26": {
-   "enviados": 142,
+   "enviados": 143,
    "nada": 24,
    "errores": 1
   }
@@ -628,7 +628,7 @@
   "da6f86dd0d23": "efb5c29e63af6916",
   "4ab97b4dcfe8": "3009d9be064f9ebf",
   "ea344e23c535": "6572ba05488610cf",
-  "26fdda19c229": "c997635deb68f2dc",
+  "26fdda19c229": "362b61f4eaefa832",
   "1243aa6a7288": "3dd1d92828668a56",
   "62bcf5d63d67": "2b3e6bb19211482e",
   "df1a61eb13ce": "b8c9e4eae0322bfa",
@@ -1767,13 +1767,15 @@
   "ec0a20bcc377": "67f6a3072d1ddad6",
   "6eb47ac5ac7b": "ecdad2eaf545fe9a"
  },
- "actualizado": "2026-12-26 17:48",
+ "actualizado": "2026-12-26 17:50",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "ya_respondida": 35,
+  "espera": 1,
+  "retomada_nada": 1,
+  "ya_respondida": 33,
   "ya_procesada": 14
  },
- "revisado": "2026-12-26 17:48",
+ "revisado": "2026-12-26 17:50",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2107,7 +2109,8 @@
   "d68543d282fd": "2026-12-25",
   "1ee237dffbbb": "2026-12-26",
   "cc977eefc0e4": "2026-12-26",
-  "4afa1d55d61e": "2026-12-26"
+  "4afa1d55d61e": "2026-12-26",
+  "c2adfe1bd456": "2026-12-26"
  },
  "comentarios_resp": {
   "18110220559996652": "2026-12-19",
@@ -2974,16 +2977,16 @@
    }
   },
   "2026-12-26": {
-   "in": 96759,
-   "out": 218877,
-   "llamadas": 222,
+   "in": 98707,
+   "out": 220781,
+   "llamadas": 224,
    "cache_w": 1102891,
-   "cache_r": 2499396,
-   "usd": 0.282,
+   "cache_r": 2532060,
+   "usd": 0.2834,
    "por_tipo": {
     "dm": {
-     "llamadas": 167,
-     "usd": 0.1757
+     "llamadas": 168,
+     "usd": 0.1765
     },
     "comentario": {
      "llamadas": 36,
@@ -2994,8 +2997,8 @@
      "usd": 0.0223
     },
     "retomada": {
-     "llamadas": 3,
-     "usd": 0.0027
+     "llamadas": 4,
+     "usd": 0.0034
     },
     "recordatorio": {
      "llamadas": 1,
@@ -3005,7 +3008,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.858
+  "2026-12": 4.859
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",

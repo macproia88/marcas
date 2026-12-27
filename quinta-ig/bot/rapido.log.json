@@ -151,8 +151,8 @@
    "errores": 103
   },
   "2026-12-26": {
-   "enviados": 201,
-   "nada": 41,
+   "enviados": 202,
+   "nada": 42,
    "errores": 36
   }
  },
@@ -1785,7 +1785,7 @@
   "3e7cfaba8b46": "a001fd0e89077d85",
   "f0684fa46f82": "93593677d0f88610",
   "cc9517dcb845": "66ffd3fa142483d2",
-  "099d2edf2230": "6dfb61c259d0d6c9",
+  "099d2edf2230": "3e459aef79fcd53b",
   "73232e64c976": "09e3a0aa520564b1",
   "60a79ab4b725": "cb418919d2ab3033",
   "5449b9328e8f": "b01c81c91b9b0527",
@@ -1793,21 +1793,21 @@
   "30ba71381b9e": "ecacf3d8fa6c7951",
   "1ee8231ee51b": "a790bb00a8ba3bd6",
   "475a847b1055": "7ab8ef44f3561651",
-  "1bea30323d0f": "f401caeab2e5161b",
+  "1bea30323d0f": "166c7bd7fa4ef4d3",
   "685f6e3cb7dd": "e065d574b9443622",
   "349d6ed27cf7": "2c858a25ae31e274",
   "7846204a73a0": "761703138f9a0c8e",
-  "c6cf5f5dba5d": "fb792dcd74ff530b",
-  "78edff9d4d57": "8ce5cf1a33e2a74e"
+  "c6cf5f5dba5d": "fb792dcd74ff530b"
  },
- "actualizado": "2026-12-26 21:34",
+ "actualizado": "2026-12-26 21:36",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "espera": 3,
-  "ya_respondida": 33,
+  "espera": 2,
+  "ya_respondida": 32,
+  "mensaje_nuevo_rehacer": 1,
   "ya_procesada": 13
  },
- "revisado": "2026-12-26 21:34",
+ "revisado": "2026-12-26 21:36",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3025,16 +3025,16 @@
    }
   },
   "2026-12-26": {
-   "in": 150593,
-   "out": 331243,
-   "llamadas": 358,
+   "in": 151996,
+   "out": 332527,
+   "llamadas": 361,
    "cache_w": 1447693,
-   "cache_r": 4390190,
-   "usd": 0.4055,
+   "cache_r": 4439576,
+   "usd": 0.4068,
    "por_tipo": {
     "dm": {
-     "llamadas": 278,
-     "usd": 0.2612
+     "llamadas": 281,
+     "usd": 0.2625
     },
     "comentario": {
      "llamadas": 50,
@@ -3056,7 +3056,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 4.981
+  "2026-12": 4.982
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3273,5 +3273,5 @@
   "pending": "2026-12-26 20"
  },
  "solicitudes_upd": {},
- "solicitudes_ts": "2026-12-27T00:25:32+0000"
+ "solicitudes_ts": "2026-12-27T00:36:18+0000"
 }

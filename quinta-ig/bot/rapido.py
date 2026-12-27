@@ -411,18 +411,25 @@ def main():
     try:
         _ids = {c["id"] for c in convs}
         for _f in ("other", "pending"):
+            if (ahora - fecha(log.get("solicitudes_ts", "2000-01-01T00:00:00+0000"))).total_seconds() < 600: break
             try:
                 # liviano primero (la consulta completa daba TimeoutError): ids y fecha, después los mensajes de cada una
                 lista = json.load(urllib.request.urlopen(f"{API}/{IG}/conversations?" + urllib.parse.urlencode(
                     {"platform": "instagram", "folder": _f, "limit": 20, "fields": "id,updated_time", "access_token": T}), timeout=60)).get("data", [])
                 log.setdefault("solicitudes_ok", {})[_f] = f"{hoy} {len(lista)}"
+                vistos = log.setdefault("solicitudes_upd", {})
                 for c0 in lista:
+                    # solo bajar el detalle si la charla cambió desde la última vez (cada consulta cuenta para el límite de Instagram)
                     if c0["id"] in _ids or (ahora - fecha(c0["updated_time"])).total_seconds() > 26 * 3600: continue
+                    if vistos.get(c0["id"]) == c0["updated_time"]: continue
+                    vistos[c0["id"]] = c0["updated_time"]
                     c = get(c0["id"], fields="id,updated_time,participants,messages.limit(12){id,from,message,created_time,story}")
                     convs.append(c); _ids.add(c["id"]); log.setdefault("solicitudes_vistas", {})[hoy] = log.get("solicitudes_vistas", {}).get(hoy, 0) + 1
                 log.pop("solicitudes_error", None)
             except Exception as e:
                 log["solicitudes_error"] = f"{_f}: {type(e).__name__} {getattr(e, 'code', '')}"; print("solicitudes", log["solicitudes_error"])
+        if (ahora - fecha(log.get("solicitudes_ts", "2000-01-01T00:00:00+0000"))).total_seconds() >= 600:
+            log["solicitudes_ts"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
         _ut = sorted([c.get("updated_time", "") for c in convs])
         print("charlas", len(convs), "solicitudes", log.get("solicitudes_vistas", {}).get(hoy, 0), "mas_nueva", _ut[-1] if _ut else "", "mas_vieja", _ut[0] if _ut else "")
     except Exception:

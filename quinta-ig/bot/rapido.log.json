@@ -1819,11 +1819,11 @@
  "actualizado": "2026-12-27 00:20",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "ya_respondida": 39,
-  "ya_procesada": 10,
-  "comentario": 1
+  "espera": 1,
+  "ya_procesada": 11,
+  "ya_respondida": 38
  },
- "revisado": "2026-12-27 00:20",
+ "revisado": "2026-12-27 00:21",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3289,7 +3289,7 @@
   "pending": "2026-12-27 20"
  },
  "solicitudes_upd": {},
- "solicitudes_ts": "2026-12-27T03:10:28+0000",
+ "solicitudes_ts": "2026-12-27T03:21:53+0000",
  "pausa_ig_hasta": "2026-12-27T02:06:19",
  "comentarios_ts": "2026-12-27T03:20:19"
 }

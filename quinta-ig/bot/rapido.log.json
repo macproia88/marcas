@@ -151,7 +151,7 @@
    "errores": 38
   },
   "2026-12-27": {
-   "enviados": 26,
+   "enviados": 27,
    "nada": 10,
    "errores": 0
   }
@@ -1821,15 +1821,17 @@
   "da41dbd158a9": "745c6f26f42254ff",
   "60b25e3fe1ed": "05d3e0eeccc270bc",
   "0ac73f8b3b00": "e2440da22d56474d",
-  "4c31cd9d02f2": "78e4605d7e725877"
+  "4c31cd9d02f2": "78e4605d7e725877",
+  "efbf0c77d71e": "f8009548b9729654"
  },
- "actualizado": "2026-12-27 10:58",
+ "actualizado": "2026-12-27 11:00",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "ya_respondida": 36,
-  "ya_procesada": 13
+  "ya_respondida": 37,
+  "ya_procesada": 12,
+  "comentario": 1
  },
- "revisado": "2026-12-27 10:58",
+ "revisado": "2026-12-27 11:00",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2316,7 +2318,8 @@
   "17953309542362176": "2026-12-27",
   "18669861490041895": "2026-12-27",
   "17910440781353652": "2026-12-27",
-  "18469183123123535": "2026-12-27"
+  "18469183123123535": "2026-12-27",
+  "18226061716357887": "2026-12-27"
  },
  "crash": "27/12 05:48 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -3057,30 +3060,30 @@
    }
   },
   "2026-12-27": {
-   "in": 22325,
-   "out": 37561,
-   "llamadas": 42,
-   "cache_w": 280144,
-   "cache_r": 411574,
-   "usd": 0.0601,
+   "in": 23295,
+   "out": 40241,
+   "llamadas": 45,
+   "cache_w": 296683,
+   "cache_r": 444650,
+   "usd": 0.064,
    "por_tipo": {
     "dm": {
-     "llamadas": 36,
-     "usd": 0.048
+     "llamadas": 37,
+     "usd": 0.0487
     },
     "comentario": {
-     "llamadas": 4,
-     "usd": 0.0104
+     "llamadas": 5,
+     "usd": 0.0129
     },
     "comentario_dm": {
-     "llamadas": 2,
-     "usd": 0.0018
+     "llamadas": 3,
+     "usd": 0.0024
     }
    }
   }
  },
  "costo_mes": {
-  "2026-12": 5.104
+  "2026-12": 5.107
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3298,14 +3301,14 @@
  "privados_comentarios": {
   "2026-12-25": 10,
   "2026-12-26": 25,
-  "2026-12-27": 2
+  "2026-12-27": 3
  },
  "solicitudes_ok": {
   "other": "2026-12-27 20",
   "pending": "2026-12-27 20"
  },
  "solicitudes_upd": {},
- "solicitudes_ts": "2026-12-27T13:49:53+0000",
+ "solicitudes_ts": "2026-12-27T14:00:17+0000",
  "pausa_ig_hasta": "2026-12-27T02:06:19",
- "comentarios_ts": "2026-12-27T13:54:30"
+ "comentarios_ts": "2026-12-27T14:00:26"
 }

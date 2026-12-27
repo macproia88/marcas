@@ -151,8 +151,8 @@
    "errores": 38
   },
   "2026-12-27": {
-   "enviados": 109,
-   "nada": 24,
+   "enviados": 110,
+   "nada": 25,
    "errores": 1
   }
  },
@@ -1809,7 +1809,7 @@
   "45d23f889d3e": "7d82a342ff5ad5b4",
   "a31f6cfad5ab": "93f7b73a3e3bcdfa",
   "0ac60fb33760": "2ed720155eb16932",
-  "6a6b2fdbe40e": "8650267927800230",
+  "6a6b2fdbe40e": "e2c5a4e59286e1a5",
   "1cade94e33fd": "e821e9608111cac1",
   "1310117fc04c": "072acaf7ed8768cd",
   "93b023cd7844": "1ce08aa4293f0f30",
@@ -1852,7 +1852,7 @@
   "6b8fbd7af6c3": "f8e4440ada2076ca",
   "83482a22d295": "89a7733be57a9583",
   "4b172705626a": "1d652e913b04e701",
-  "8d46ea321efe": "8838d87ad561f5c0",
+  "8d46ea321efe": "f1647d245e7eff72",
   "c20d50575f5c": "86c3258ae552f6ee",
   "3e7e8b21345c": "5dae5828c31171ff",
   "948c432c009c": "ef6cf87b716cba61",
@@ -1863,14 +1863,13 @@
   "c2936f42c252": "b8e7abb1ba5d35e4",
   "1798ffdc527c": "fba06c448077ea28"
  },
- "actualizado": "2026-12-27 15:20",
+ "actualizado": "2026-12-27 15:25",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "espera": 2,
   "ya_respondida": 36,
   "ya_procesada": 12
  },
- "revisado": "2026-12-27 15:24",
+ "revisado": "2026-12-27 15:25",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3105,16 +3104,16 @@
    }
   },
   "2026-12-27": {
-   "in": 66254,
-   "out": 138698,
-   "llamadas": 149,
+   "in": 68017,
+   "out": 141833,
+   "llamadas": 151,
    "cache_w": 528042,
-   "cache_r": 1931220,
-   "usd": 0.1613,
+   "cache_r": 1964056,
+   "usd": 0.1634,
    "por_tipo": {
     "dm": {
-     "llamadas": 133,
-     "usd": 0.1352
+     "llamadas": 135,
+     "usd": 0.1373
     },
     "comentario": {
      "llamadas": 9,
@@ -3136,7 +3135,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.205
+  "2026-12": 5.207
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3363,5 +3362,5 @@
  "solicitudes_upd": {},
  "solicitudes_ts": "2026-12-27T18:23:41+0000",
  "pausa_ig_hasta": "2026-12-27T18:01:22",
- "comentarios_ts": "2026-12-27T18:19:52"
+ "comentarios_ts": "2026-12-27T18:26:09"
 }

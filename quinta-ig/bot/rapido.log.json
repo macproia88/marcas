@@ -151,7 +151,7 @@
    "errores": 38
   },
   "2026-12-27": {
-   "enviados": 129,
+   "enviados": 133,
    "nada": 28,
    "errores": 4
   }
@@ -1802,7 +1802,7 @@
   "ec6e4582c3bb": "9e396db784e0a419",
   "669ca6574c73": "8c71ffebd91fe49f",
   "4b37855e3b2d": "cd634f4f2299182b",
-  "94eb668c1bf8": "f22ab0d17a10e212",
+  "94eb668c1bf8": "7e14f4bd26be05cc",
   "298a1962c86e": "65d57752d25a99e3",
   "4b50f5f11fa5": "63ed80ffb47a4c2d",
   "541b9347390d": "7317293c978e5007",
@@ -1870,12 +1870,18 @@
   "8f35e74df302": "fa9a82f6baa6d24f",
   "054cb7ff69ad": "5e4a04ebd4d03344",
   "4fe2338083d6": "17cc245f5b201e9f",
-  "909ed2b6d393": "1e0ef1c261f7715b"
+  "909ed2b6d393": "1e0ef1c261f7715b",
+  "f636b22b980a": "30768a1db889d949",
+  "5520a65572aa": "47310d13b9780cc2",
+  "23cfda29886b": "9b109b12010cdc95"
  },
- "actualizado": "2026-12-27 16:24",
- "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
- "motivos": {},
- "revisado": "2026-12-27 16:24",
+ "actualizado": "2026-12-27 16:44",
+ "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
+ "motivos": {
+  "ya_respondida": 34,
+  "ya_procesada": 12
+ },
+ "revisado": "2026-12-27 16:44",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1917,7 +1923,7 @@
   "2026-12-24": 68,
   "2026-12-25": 94,
   "2026-12-26": 162,
-  "2026-12-27": 115
+  "2026-12-27": 120
  },
  "recordados": {
   "bfa969eb0241": "2026-12-17",
@@ -3112,16 +3118,16 @@
    }
   },
   "2026-12-27": {
-   "in": 78413,
-   "out": 167226,
-   "llamadas": 178,
-   "cache_w": 610134,
-   "cache_r": 2325252,
-   "usd": 0.191,
+   "in": 79829,
+   "out": 172459,
+   "llamadas": 182,
+   "cache_w": 626552,
+   "cache_r": 2374506,
+   "usd": 0.1963,
    "por_tipo": {
     "dm": {
-     "llamadas": 160,
-     "usd": 0.16
+     "llamadas": 164,
+     "usd": 0.1653
     },
     "comentario": {
      "llamadas": 11,
@@ -3143,7 +3149,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.234
+  "2026-12": 5.24
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3303,7 +3309,7 @@
  "avisos_juan": {
   "2026-12-25": 21,
   "2026-12-26": 22,
-  "2026-12-27": 10
+  "2026-12-27": 11
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -3369,7 +3375,7 @@
   "pending": "2026-12-27 20"
  },
  "solicitudes_upd": {},
- "solicitudes_ts": "2026-12-27T19:19:15+0000",
+ "solicitudes_ts": "2026-12-27T19:44:37+0000",
  "pausa_ig_hasta": "2026-12-27T19:44:16",
- "comentarios_ts": "2026-12-27T19:21:25"
+ "comentarios_ts": "2026-12-27T19:45:28"
 }

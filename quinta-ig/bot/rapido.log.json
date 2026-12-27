@@ -1904,9 +1904,10 @@
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
   "ya_respondida": 36,
-  "ya_procesada": 14
+  "ya_procesada": 14,
+  "comentario": 3
  },
- "revisado": "2026-12-27 19:57",
+ "revisado": "2026-12-27 19:58",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2409,7 +2410,10 @@
   "18231312331337322": "2026-12-27",
   "18004712079047765": "2026-12-27",
   "17917490364482527": "2026-12-27",
-  "18134165476846338": "2026-12-27"
+  "18134165476846338": "2026-12-27",
+  "17969666049251577": "2026-12-27",
+  "18139539055670558": "2026-12-27",
+  "18131296591903530": "2026-12-27"
  },
  "crash": "27/12 05:48 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -3150,24 +3154,24 @@
    }
   },
   "2026-12-27": {
-   "in": 104653,
-   "out": 232583,
-   "llamadas": 249,
-   "cache_w": 889350,
-   "cache_r": 3211931,
-   "usd": 0.27,
+   "in": 106799,
+   "out": 236895,
+   "llamadas": 253,
+   "cache_w": 905874,
+   "cache_r": 3261502,
+   "usd": 0.275,
    "por_tipo": {
     "dm": {
      "llamadas": 222,
      "usd": 0.2218
     },
     "comentario": {
-     "llamadas": 18,
-     "usd": 0.0373
+     "llamadas": 21,
+     "usd": 0.0415
     },
     "comentario_dm": {
-     "llamadas": 7,
-     "usd": 0.0076
+     "llamadas": 8,
+     "usd": 0.0083
     },
     "retomada": {
      "llamadas": 1,
@@ -3181,7 +3185,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.314
+  "2026-12": 5.319
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3406,7 +3410,7 @@
  "privados_comentarios": {
   "2026-12-25": 10,
   "2026-12-26": 25,
-  "2026-12-27": 7
+  "2026-12-27": 8
  },
  "solicitudes_ok": {
   "other": "2026-12-27 20",
@@ -3415,5 +3419,5 @@
  "solicitudes_upd": {},
  "solicitudes_ts": "2026-12-27T22:56:09+0000",
  "pausa_ig_hasta": "2026-12-27T19:44:16",
- "comentarios_ts": "2026-12-27T22:52:44"
+ "comentarios_ts": "2026-12-27T22:58:30"
 }

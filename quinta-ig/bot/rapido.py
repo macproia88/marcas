@@ -600,6 +600,8 @@ def main():
                    "hora": fecha(m["created_time"]).strftime("%d/%m %H:%M")} for m in reversed(msgs)]
         fm = fechas_mencionadas([c["texto"] for c in charla if c["de"] == "cliente"][-4:])
         if fm:
+            if re.search(r"leyla|gimenez|giménez", (cliente.get("username") or "") + " " + (cliente.get("name") or ""), re.I):
+                charla = charla + [{"de": "sistema", "texto": "CLIENTA VIP (lo pidió Juan): Leyla Giménez. Tratala con preferencia: muy cálida y atenta, respuesta completa, ofrecele primero las mejores fechas libres y decile que Juan la tiene en cuenta como clienta especial. No inventes descuentos: si pide algo especial (precio, horario, fecha ocupada), decile que se lo consultás a Juan ya mismo y poné la marca JUAN: con el pedido.", "hora": ""}]
             charla = charla + [{"de": "sistema", "texto": "FECHAS QUE MENCIONÓ EL CLIENTE con día de la semana y PRECIO DE LISTA de cada una (usá ESTOS precios, no otros, salvo que en esta charla ya le hayamos pasado otro precio para esa misma fecha): " + ", ".join(fm), "hora": ""}]
             if any(re.search(r"\b0?[4-8]/0?1\b", x) for x in fm) or re.search(r"\b4 al 8\b|del 4\b.*\b8\b", " ".join(c["texto"] for c in charla if c["de"] == "cliente")[-400:]):
                 charla = charla + [{"de": "sistema", "texto": "LA CASA DEL 4 AL 8 DE ENERO 2027 YA ESTÁ RESERVADA (lo dijo Juan el 26/12). No la ofrezcas más para esas fechas, aunque antes le hayamos pasado precio: decile con amabilidad que se reservó y ofrecele las otras fechas libres de la casa o la quinta para pasar el día.", "hora": ""}]
@@ -669,7 +671,12 @@ def main():
             if log["reintentos"][clave] >= 4: log["ultimo"][clave] = h   # después de 4 intentos lo deja
         if usados + enviados >= TOPE_DIA: break
     # Comentarios en publicaciones de las últimas 48 h: respuesta corta y con onda al toque (ayuda a viralizar).
+    _ct = log.get("comentarios_ts", "2000-01-01T00:00:00")
+    _ahu = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    _cmt_ok = (datetime.datetime.strptime(_ahu, "%Y-%m-%dT%H:%M:%S") - datetime.datetime.strptime(_ct, "%Y-%m-%dT%H:%M:%S")).total_seconds() >= 300
+    if _cmt_ok: log["comentarios_ts"] = _ahu   # comentarios cada 5 min: cada consulta cuenta para el límite de Instagram
     try:
+        if not _cmt_ok: raise StopIteration
         cr = log.setdefault("comentarios_resp", {}); hechos_c = 0; vistos_c = 0
         for md in get(f"{IG}/media", fields="id,timestamp,caption", limit=4).get("data", []):
             if (ahora - fecha(md["timestamp"])).total_seconds() > 48 * 3600: continue
@@ -705,6 +712,8 @@ def main():
         corte_c = (ahora - datetime.timedelta(days=7)).strftime("%Y-%m-%d")
         log["comentarios_resp"] = {k: v for k, v in cr.items() if v >= corte_c}
         if vistos_c: json.dump(log, open(LOG, "w"), ensure_ascii=False, indent=1)   # guardar siempre: si no, re-analiza los mismos comentarios cada minuto
+    except StopIteration:
+        pass
     except Exception as e:
         print("error comentarios:", type(e).__name__)
     d = log["dias"].setdefault(hoy, {"enviados": 0, "nada": 0, "errores": 0})

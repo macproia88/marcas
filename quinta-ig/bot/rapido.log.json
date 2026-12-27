@@ -151,7 +151,7 @@
    "errores": 38
   },
   "2026-12-27": {
-   "enviados": 192,
+   "enviados": 196,
    "nada": 39,
    "errores": 5
   }
@@ -1902,16 +1902,20 @@
   "37b38a167649": "5de7d1838ba5b345",
   "98f8c0e35e64": "7d149fcbd8b40c73",
   "f3d066d9f178": "121b318fd672ad20",
-  "7fc1ec22e028": "1df3a0fd4ab837fa",
-  "4e6c925a1a6e": "51005a6acfabfa91",
-  "d126f478b0a5": "75700f64579adeca"
+  "7fc1ec22e028": "a8af03ea16f02c17",
+  "4e6c925a1a6e": "8397d18f82be011e",
+  "d126f478b0a5": "75700f64579adeca",
+  "6c0d5b218fd2": "db6149b0836489d8",
+  "9aa819813193": "f978152b5fc107c6"
  },
- "actualizado": "2026-12-27 20:22",
+ "actualizado": "2026-12-27 20:42",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "ya_respondida": 1
+  "ya_respondida": 35,
+  "ya_procesada": 11,
+  "comentario": 1
  },
- "revisado": "2026-12-27 20:22",
+ "revisado": "2026-12-27 20:42",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2417,7 +2421,8 @@
   "18134165476846338": "2026-12-27",
   "17969666049251577": "2026-12-27",
   "18139539055670558": "2026-12-27",
-  "18131296591903530": "2026-12-27"
+  "18131296591903530": "2026-12-27",
+  "17946225876387952": "2026-12-27"
  },
  "crash": "27/12 05:48 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -3158,20 +3163,20 @@
    }
   },
   "2026-12-27": {
-   "in": 110675,
-   "out": 247533,
-   "llamadas": 266,
-   "cache_w": 922397,
-   "cache_r": 3459778,
-   "usd": 0.2847,
+   "in": 112634,
+   "out": 252347,
+   "llamadas": 271,
+   "cache_w": 955444,
+   "cache_r": 3509347,
+   "usd": 0.292,
    "por_tipo": {
     "dm": {
-     "llamadas": 235,
-     "usd": 0.2315
+     "llamadas": 239,
+     "usd": 0.2363
     },
     "comentario": {
-     "llamadas": 21,
-     "usd": 0.0415
+     "llamadas": 22,
+     "usd": 0.0439
     },
     "comentario_dm": {
      "llamadas": 8,
@@ -3189,7 +3194,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.328
+  "2026-12": 5.335
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3421,7 +3426,7 @@
   "pending": "2026-12-27 20"
  },
  "solicitudes_upd": {},
- "solicitudes_ts": "2026-12-27T23:18:04+0000",
+ "solicitudes_ts": "2026-12-27T23:43:08+0000",
  "pausa_ig_hasta": "2026-12-27T23:42:50",
- "comentarios_ts": "2026-12-27T23:21:35"
+ "comentarios_ts": "2026-12-27T23:43:43"
 }

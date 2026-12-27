@@ -151,9 +151,9 @@
    "errores": 38
   },
   "2026-12-27": {
-   "enviados": 117,
+   "enviados": 118,
    "nada": 26,
-   "errores": 1
+   "errores": 2
   }
  },
  "ultimo": {
@@ -1866,17 +1866,15 @@
   "485e2c07c1f5": "5fbeff43ce1ea0bd",
   "c90ffc6a34e6": "551937c478221646",
   "7b86d1cd9fe2": "4862483d7c50790e",
-  "4fe2338083d6": "f79200e5b02f7f95",
-  "909ed2b6d393": "ff3065974422bfba"
+  "909ed2b6d393": "bb2a3db74e76960b"
  },
- "actualizado": "2026-12-27 15:46",
- "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
+ "actualizado": "2026-12-27 15:47",
+ "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 2,
-  "ya_respondida": 37,
-  "ya_procesada": 10
+  "espera": 1,
+  "comentario": 1
  },
- "revisado": "2026-12-27 15:46",
+ "revisado": "2026-12-27 15:47",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1918,7 +1916,7 @@
   "2026-12-24": 68,
   "2026-12-25": 94,
   "2026-12-26": 162,
-  "2026-12-27": 102
+  "2026-12-27": 105
  },
  "recordados": {
   "bfa969eb0241": "2026-12-17",
@@ -2370,7 +2368,8 @@
   "18142070482660611": "2026-12-27",
   "18239760331324442": "2026-12-27",
   "17874089661662132": "2026-12-27",
-  "18112623941333738": "2026-12-27"
+  "18112623941333738": "2026-12-27",
+  "18068813621803314": "2026-12-27"
  },
  "crash": "27/12 05:48 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -3111,20 +3110,20 @@
    }
   },
   "2026-12-27": {
-   "in": 70452,
-   "out": 150993,
-   "llamadas": 159,
-   "cache_w": 560878,
-   "cache_r": 2062564,
-   "usd": 0.1733,
+   "in": 71654,
+   "out": 154470,
+   "llamadas": 162,
+   "cache_w": 577297,
+   "cache_r": 2095400,
+   "usd": 0.1775,
    "por_tipo": {
     "dm": {
-     "llamadas": 143,
-     "usd": 0.1471
+     "llamadas": 145,
+     "usd": 0.1489
     },
     "comentario": {
-     "llamadas": 9,
-     "usd": 0.0191
+     "llamadas": 10,
+     "usd": 0.0215
     },
     "comentario_dm": {
      "llamadas": 5,
@@ -3142,7 +3141,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.217
+  "2026-12": 5.221
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3301,7 +3300,7 @@
  "avisos_juan": {
   "2026-12-25": 21,
   "2026-12-26": 22,
-  "2026-12-27": 7
+  "2026-12-27": 8
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -3368,6 +3367,6 @@
  },
  "solicitudes_upd": {},
  "solicitudes_ts": "2026-12-27T18:45:17+0000",
- "pausa_ig_hasta": "2026-12-27T18:01:22",
- "comentarios_ts": "2026-12-27T18:42:42"
+ "pausa_ig_hasta": "2026-12-27T19:08:15",
+ "comentarios_ts": "2026-12-27T18:48:15"
 }

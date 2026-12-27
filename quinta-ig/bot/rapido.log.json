@@ -151,8 +151,8 @@
    "errores": 38
   },
   "2026-12-27": {
-   "enviados": 103,
-   "nada": 21,
+   "enviados": 104,
+   "nada": 23,
    "errores": 1
   }
  },
@@ -1848,7 +1848,7 @@
   "7598d662116f": "95ffc14aacefc555",
   "eb6821fdfe2c": "d152c0d70af34558",
   "5f34b829145e": "d18cec3ba8e5e9da",
-  "4479557f1ab0": "e79e2772c2660252",
+  "4479557f1ab0": "b981bae59448202f",
   "6b8fbd7af6c3": "fb4986efc3a705d3",
   "83482a22d295": "89a7733be57a9583",
   "4b172705626a": "1d652e913b04e701",
@@ -1858,16 +1858,17 @@
   "948c432c009c": "ef6cf87b716cba61",
   "bd02f7b1f4f0": "18c5735f3afbefc9",
   "35691850033a": "d1854717d761e7f4",
-  "c733160bec2e": "3b4a117a9344ed9f"
+  "c733160bec2e": "3b4a117a9344ed9f",
+  "71aab383a69e": "e1e06e4e44c17bc1",
+  "c2936f42c252": "b8e7abb1ba5d35e4"
  },
- "actualizado": "2026-12-27 15:08",
- "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
+ "actualizado": "2026-12-27 15:11",
+ "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "ya_respondida": 38,
-  "espera": 1,
-  "ya_procesada": 11
+  "ya_procesada": 10,
+  "ya_respondida": 37
  },
- "revisado": "2026-12-27 15:09",
+ "revisado": "2026-12-27 15:11",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3102,16 +3103,16 @@
    }
   },
   "2026-12-27": {
-   "in": 62236,
-   "out": 129311,
-   "llamadas": 140,
+   "in": 63141,
+   "out": 131167,
+   "llamadas": 143,
    "cache_w": 528042,
-   "cache_r": 1783458,
-   "usd": 0.1547,
+   "cache_r": 1832712,
+   "usd": 0.1562,
    "por_tipo": {
     "dm": {
-     "llamadas": 124,
-     "usd": 0.1286
+     "llamadas": 127,
+     "usd": 0.1301
     },
     "comentario": {
      "llamadas": 9,
@@ -3133,7 +3134,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.198
+  "2026-12": 5.2
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3292,7 +3293,7 @@
  "avisos_juan": {
   "2026-12-25": 21,
   "2026-12-26": 22,
-  "2026-12-27": 6
+  "2026-12-27": 7
  },
  "manual_fail": [
   "ff4370e680937159",

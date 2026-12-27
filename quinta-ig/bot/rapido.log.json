@@ -151,7 +151,7 @@
    "errores": 38
   },
   "2026-12-27": {
-   "enviados": 176,
+   "enviados": 177,
    "nada": 35,
    "errores": 4
   }
@@ -1896,17 +1896,17 @@
   "3c96a300004e": "7007566b979b7cbd",
   "d0505954cee0": "1c2c33a565f5a1c6",
   "c7c5eaaa1abb": "60df3693362c99a5",
-  "19fd2502ecfc": "aad13448c631fd6f",
+  "19fd2502ecfc": "8dce9be0649558b1",
   "caa83e2d39b0": "8120c0547cf6d205"
  },
- "actualizado": "2026-12-27 19:40",
+ "actualizado": "2026-12-27 19:41",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "espera": 1,
-  "ya_respondida": 36,
-  "ya_procesada": 12
+  "ya_respondida": 37,
+  "ya_procesada": 12,
+  "comentario": 2
  },
- "revisado": "2026-12-27 19:40",
+ "revisado": "2026-12-27 19:41",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2407,7 +2407,9 @@
   "18144180877630362": "2026-12-27",
   "18138758989738876": "2026-12-27",
   "18231312331337322": "2026-12-27",
-  "18004712079047765": "2026-12-27"
+  "18004712079047765": "2026-12-27",
+  "17917490364482527": "2026-12-27",
+  "18134165476846338": "2026-12-27"
  },
  "crash": "27/12 05:48 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -3148,24 +3150,24 @@
    }
   },
   "2026-12-27": {
-   "in": 99550,
-   "out": 223363,
-   "llamadas": 238,
-   "cache_w": 856408,
-   "cache_r": 3064063,
-   "usd": 0.2593,
+   "in": 101262,
+   "out": 227814,
+   "llamadas": 242,
+   "cache_w": 872827,
+   "cache_r": 3113318,
+   "usd": 0.2643,
    "por_tipo": {
     "dm": {
-     "llamadas": 214,
-     "usd": 0.2152
+     "llamadas": 215,
+     "usd": 0.216
     },
     "comentario": {
-     "llamadas": 16,
-     "usd": 0.034
+     "llamadas": 18,
+     "usd": 0.0373
     },
     "comentario_dm": {
-     "llamadas": 6,
-     "usd": 0.0068
+     "llamadas": 7,
+     "usd": 0.0076
     },
     "retomada": {
      "llamadas": 1,
@@ -3179,7 +3181,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.303
+  "2026-12": 5.308
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3398,7 +3400,7 @@
  "privados_comentarios": {
   "2026-12-25": 10,
   "2026-12-26": 25,
-  "2026-12-27": 6
+  "2026-12-27": 7
  },
  "solicitudes_ok": {
   "other": "2026-12-27 20",
@@ -3407,5 +3409,5 @@
  "solicitudes_upd": {},
  "solicitudes_ts": "2026-12-27T22:34:34+0000",
  "pausa_ig_hasta": "2026-12-27T19:44:16",
- "comentarios_ts": "2026-12-27T22:35:46"
+ "comentarios_ts": "2026-12-27T22:41:55"
 }

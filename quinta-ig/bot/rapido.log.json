@@ -151,7 +151,7 @@
    "errores": 38
   },
   "2026-12-27": {
-   "enviados": 87,
+   "enviados": 88,
    "nada": 19,
    "errores": 0
   }
@@ -1850,15 +1850,17 @@
   "5f34b829145e": "d18cec3ba8e5e9da",
   "4479557f1ab0": "1711d0b93161034e",
   "6b8fbd7af6c3": "428d5f6b3d0e9c56",
-  "83482a22d295": "89a7733be57a9583"
+  "83482a22d295": "89a7733be57a9583",
+  "35691850033a": "1728e4fb6f1b5fc8"
  },
- "actualizado": "2026-12-27 14:34",
+ "actualizado": "2026-12-27 14:35",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "ya_respondida": 37,
+  "espera": 1,
+  "ya_respondida": 36,
   "ya_procesada": 12
  },
- "revisado": "2026-12-27 14:34",
+ "revisado": "2026-12-27 14:35",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3092,16 +3094,16 @@
    }
   },
   "2026-12-27": {
-   "in": 54342,
-   "out": 110611,
-   "llamadas": 119,
+   "in": 54397,
+   "out": 111066,
+   "llamadas": 120,
    "cache_w": 478577,
-   "cache_r": 1486149,
-   "usd": 0.1354,
+   "cache_r": 1502672,
+   "usd": 0.1358,
    "por_tipo": {
     "dm": {
-     "llamadas": 105,
-     "usd": 0.113
+     "llamadas": 106,
+     "usd": 0.1134
     },
     "comentario": {
      "llamadas": 8,
@@ -3348,7 +3350,7 @@
   "pending": "2026-12-27 20"
  },
  "solicitudes_upd": {},
- "solicitudes_ts": "2026-12-27T17:24:33+0000",
+ "solicitudes_ts": "2026-12-27T17:35:45+0000",
  "pausa_ig_hasta": "2026-12-27T02:06:19",
  "comentarios_ts": "2026-12-27T17:32:09"
 }

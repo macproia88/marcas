@@ -392,6 +392,9 @@ def main():
     log = leer("rapido.log.json", {"dias": {}, "ultimo": {}})
     hoy = ahora.strftime("%Y-%m-%d")
     log["dias"] = {k: v for k, v in log.get("dias", {}).items() if k >= (ahora - datetime.timedelta(days=30)).strftime("%Y-%m-%d")}
+    _pz = log.get("pausa_ig_hasta")
+    if _pz and datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S") < _pz:
+        print("pausa por límite de Instagram hasta", _pz, "UTC"); return   # no consultar nada: así el límite se libera
     usados = log["dias"].get(hoy, {}).get("enviados", 0)
     if usados >= TOPE_DIA:
         print("tope diario alcanzado"); return
@@ -659,7 +662,9 @@ def main():
             except Exception: det = ""
             errores += 1; print("error instagram:", e.code, det); log["ultimo_error"] = f"instagram {e.code} {det}"[:220]
             log["ultimo"].pop(clave, None)   # que lo reintente en la próxima vuelta
-            if "(#4)" in str(det) or e.code == 429: break   # límite de pedidos de Instagram: no cuenta como intento, se reintenta en la próxima vuelta
+            if "(#4)" in str(det) or e.code == 429:
+                log["pausa_ig_hasta"] = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%S")
+                break   # límite de pedidos de Instagram: no cuenta como intento, se reintenta en la próxima vuelta
             log.setdefault("reintentos", {}); log["reintentos"][clave] = log["reintentos"].get(clave, 0) + 1
             if log["reintentos"][clave] >= 4: log["ultimo"][clave] = h   # después de 4 intentos lo deja
         if usados + enviados >= TOPE_DIA: break

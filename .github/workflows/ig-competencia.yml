@@ -1,0 +1,21 @@
+name: IG - competencia quinta
+on:
+  workflow_dispatch:
+  push:
+    paths: ['quinta-ig/competencia/correr.trigger', 'quinta-ig/competencia/cuentas.txt']
+permissions:
+  contents: write
+jobs:
+  competencia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consultar cuentas
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          python3 quinta-ig/competencia/competencia.py
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add quinta-ig/competencia/datos.json
+          git commit -m "Competencia quinta [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

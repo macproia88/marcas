@@ -20,7 +20,7 @@ for u in CUENTAS:
             m = b.get("media") or {}
             pubs += [{**x, "caption": (x.get("caption") or "")[:300]} for x in m.get("data", [])]
             after = (m.get("paging") or {}).get("cursors", {}).get("after")
-            if not (m.get("paging") or {}).get("next") or not after: break
+            if not after or not m.get("data"): break
         res[u] = {k: b.get(k) for k in ("name", "biography", "website", "followers_count", "follows_count", "media_count")}
         res[u]["publicaciones"] = pubs
     except urllib.error.HTTPError as e:

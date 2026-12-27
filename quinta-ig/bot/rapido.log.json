@@ -151,9 +151,9 @@
    "errores": 103
   },
   "2026-12-26": {
-   "enviados": 223,
+   "enviados": 224,
    "nada": 44,
-   "errores": 37
+   "errores": 38
   }
  },
  "ultimo": {
@@ -1805,17 +1805,14 @@
   "94eb668c1bf8": "8d5afe71a5515943",
   "298a1962c86e": "65d57752d25a99e3",
   "4b50f5f11fa5": "b79e828e9b4294c2",
-  "541b9347390d": "e8e4a18a9f3dbfca",
+  "541b9347390d": "718b6f4fa793fd38",
   "45d23f889d3e": "7d82a342ff5ad5b4",
   "a31f6cfad5ab": "db4fb41d4ab16aa0"
  },
- "actualizado": "2026-12-26 22:39",
- "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
- "motivos": {
-  "ya_respondida": 39,
-  "ya_procesada": 11
- },
- "revisado": "2026-12-26 22:40",
+ "actualizado": "2026-12-26 22:45",
+ "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
+ "motivos": {},
+ "revisado": "2026-12-26 22:45",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1856,7 +1853,7 @@
   "2026-12-23": 21,
   "2026-12-24": 68,
   "2026-12-25": 94,
-  "2026-12-26": 157
+  "2026-12-26": 162
  },
  "recordados": {
   "8843df551b43": "2026-12-16",
@@ -3039,16 +3036,16 @@
    }
   },
   "2026-12-26": {
-   "in": 166171,
-   "out": 362447,
-   "llamadas": 394,
-   "cache_w": 1513542,
-   "cache_r": 4916978,
-   "usd": 0.4362,
+   "in": 166592,
+   "out": 363963,
+   "llamadas": 396,
+   "cache_w": 1530004,
+   "cache_r": 4933440,
+   "usd": 0.4392,
    "por_tipo": {
     "dm": {
-     "llamadas": 305,
-     "usd": 0.2847
+     "llamadas": 307,
+     "usd": 0.2877
     },
     "comentario": {
      "llamadas": 55,
@@ -3070,7 +3067,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.012
+  "2026-12": 5.015
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3288,5 +3285,5 @@
  },
  "solicitudes_upd": {},
  "solicitudes_ts": "2026-12-27T01:40:56+0000",
- "pausa_ig_hasta": "2026-12-27T01:29:27"
+ "pausa_ig_hasta": "2026-12-27T02:06:19"
 }

@@ -151,7 +151,7 @@
    "errores": 38
   },
   "2026-12-27": {
-   "enviados": 12,
+   "enviados": 14,
    "nada": 3,
    "errores": 0
   }
@@ -985,7 +985,7 @@
   "57211fb76732": "11c2a53827016a0e",
   "cd1b794414f5": "9672292340492961",
   "d0697679473b": "d04083b271091148",
-  "6e892d2b5c24": "8b3167601696d2e7",
+  "6e892d2b5c24": "5277f23dba3de40e",
   "aca5f9e61c57": "45e6fe0960998bb1",
   "726c9eb9bd89": "bf2fb582f9b7d994",
   "ba5f4170b9d6": "1d3d2b3bf19eee1b",
@@ -1815,16 +1815,17 @@
   "93b023cd7844": "1ce08aa4293f0f30",
   "1c7675e18a9c": "b13b8e241fba5612",
   "52dc9bf38297": "066051c5e74767d1",
-  "0f1eaf2725cf": "2d7e3d8d6d8e409c"
+  "0f1eaf2725cf": "2d7e3d8d6d8e409c",
+  "c13a14b64063": "a39ea642572404d5"
  },
- "actualizado": "2026-12-27 00:56",
+ "actualizado": "2026-12-27 00:58",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "espera": 2,
   "ya_respondida": 38,
-  "ya_procesada": 10
+  "ya_procesada": 10,
+  "comentario": 1
  },
- "revisado": "2026-12-27 00:57",
+ "revisado": "2026-12-27 00:58",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2308,7 +2309,8 @@
   "18085615292751892": "2026-12-26",
   "18119941016174184": "2026-12-26",
   "18514889890097111": "2026-12-26",
-  "17953309542362176": "2026-12-27"
+  "17953309542362176": "2026-12-27",
+  "18669861490041895": "2026-12-27"
  },
  "crash": "26/12 20:25 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -3049,20 +3051,20 @@
    }
   },
   "2026-12-27": {
-   "in": 10351,
-   "out": 18059,
-   "llamadas": 17,
-   "cache_w": 98573,
-   "cache_r": 180532,
-   "usd": 0.0242,
+   "in": 11719,
+   "out": 21608,
+   "llamadas": 20,
+   "cache_w": 115077,
+   "cache_r": 213538,
+   "usd": 0.0285,
    "por_tipo": {
     "dm": {
-     "llamadas": 15,
-     "usd": 0.0201
+     "llamadas": 17,
+     "usd": 0.0221
     },
     "comentario": {
-     "llamadas": 1,
-     "usd": 0.003
+     "llamadas": 2,
+     "usd": 0.0053
     },
     "comentario_dm": {
      "llamadas": 1,
@@ -3072,7 +3074,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.068
+  "2026-12": 5.072
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3231,7 +3233,7 @@
  "avisos_juan": {
   "2026-12-25": 21,
   "2026-12-26": 22,
-  "2026-12-27": 1
+  "2026-12-27": 2
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -3299,5 +3301,5 @@
  "solicitudes_upd": {},
  "solicitudes_ts": "2026-12-27T03:54:09+0000",
  "pausa_ig_hasta": "2026-12-27T02:06:19",
- "comentarios_ts": "2026-12-27T03:52:58"
+ "comentarios_ts": "2026-12-27T03:59:07"
 }

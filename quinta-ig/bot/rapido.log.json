@@ -151,7 +151,7 @@
    "errores": 38
   },
   "2026-12-27": {
-   "enviados": 6,
+   "enviados": 8,
    "nada": 2,
    "errores": 0
   }
@@ -1091,7 +1091,7 @@
   "bec0dd08c0c1": "0087d29c64c0cf17",
   "1f76e351c0ce": "6d0a999a161487a3",
   "0732d048050a": "a402845ab131ea39",
-  "4b23caa79b90": "051eda16f4f32625",
+  "4b23caa79b90": "e8a852753e1e99d9",
   "b49198d0e518": "3f2234292067b11d",
   "5b2091300760": "f700ec388db7d8d9",
   "32cc2b4425a1": "1b46c7aaa1df2de4",
@@ -1802,7 +1802,7 @@
   "ec6e4582c3bb": "9e396db784e0a419",
   "669ca6574c73": "8c71ffebd91fe49f",
   "4b37855e3b2d": "cd634f4f2299182b",
-  "94eb668c1bf8": "8d5afe71a5515943",
+  "94eb668c1bf8": "b4d3fc17d544ae5c",
   "298a1962c86e": "65d57752d25a99e3",
   "4b50f5f11fa5": "63ed80ffb47a4c2d",
   "541b9347390d": "718b6f4fa793fd38",
@@ -1817,13 +1817,13 @@
   "52dc9bf38297": "066051c5e74767d1",
   "0f1eaf2725cf": "2d7e3d8d6d8e409c"
  },
- "actualizado": "2026-12-27 00:25",
+ "actualizado": "2026-12-27 00:32",
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
-  "ya_respondida": 39,
+  "ya_respondida": 37,
   "ya_procesada": 11
  },
- "revisado": "2026-12-27 00:31",
+ "revisado": "2026-12-27 00:32",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3048,16 +3048,16 @@
    }
   },
   "2026-12-27": {
-   "in": 4576,
-   "out": 11382,
-   "llamadas": 10,
-   "cache_w": 49177,
-   "cache_r": 114744,
-   "usd": 0.0134,
+   "in": 6130,
+   "out": 13136,
+   "llamadas": 12,
+   "cache_w": 65569,
+   "cache_r": 131136,
+   "usd": 0.0167,
    "por_tipo": {
     "dm": {
-     "llamadas": 8,
-     "usd": 0.0094
+     "llamadas": 10,
+     "usd": 0.0126
     },
     "comentario": {
      "llamadas": 1,
@@ -3071,7 +3071,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.057
+  "2026-12": 5.06
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3224,7 +3224,8 @@
  },
  "avisos_juan": {
   "2026-12-25": 21,
-  "2026-12-26": 22
+  "2026-12-26": 22,
+  "2026-12-27": 1
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -3289,7 +3290,7 @@
   "pending": "2026-12-27 20"
  },
  "solicitudes_upd": {},
- "solicitudes_ts": "2026-12-27T03:21:53+0000",
+ "solicitudes_ts": "2026-12-27T03:32:29+0000",
  "pausa_ig_hasta": "2026-12-27T02:06:19",
  "comentarios_ts": "2026-12-27T03:31:16"
 }

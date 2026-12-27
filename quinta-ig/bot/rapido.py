@@ -450,9 +450,11 @@ def main():
             if ped.get("pid"):
                 pid = str(ped["pid"])   # pedido por id (sin usuario en claro: el repo es público)
             else:
-                c = next((c for c in convs for pp in (c.get("participants") or {}).get("data", []) if pp.get("username") == ped.get("usuario")), None)
+                _h = lambda u: hashlib.sha256((u or "").encode()).hexdigest()[:16]
+                _ok = lambda pp: (ped.get("usuario") and pp.get("username") == ped.get("usuario")) or (ped.get("usuario_h") and _h(pp.get("username")) == ped["usuario_h"])
+                c = next((c for c in convs for pp in (c.get("participants") or {}).get("data", []) if _ok(pp)), None)
                 if not c: continue
-                pid = next(pp["id"] for pp in c["participants"]["data"] if pp.get("username") == ped["usuario"])
+                pid = next(pp["id"] for pp in c["participants"]["data"] if _ok(pp))
             hechos.append(clave_p)   # se marca antes de mandar: ante un error no se reintenta en loop
             try:
                 if ped.get("texto"):

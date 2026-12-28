@@ -153,7 +153,7 @@
   "2026-12-28": {
    "enviados": 121,
    "nada": 40,
-   "errores": 0
+   "errores": 1
   }
  },
  "ultimo": {
@@ -1988,14 +1988,12 @@
   "3804a0008a85": "16ba7e4cfabbfe8a",
   "56f2999b5ee8": "b428e81d5063ee6f"
  },
- "actualizado": "2026-12-28 20:22",
- "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
+ "actualizado": "2026-12-28 20:24",
+ "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "ya_respondida": 24,
-  "espera_saludo": 1,
-  "ya_procesada": 14
+  "ya_respondida": 5
  },
- "revisado": "2026-12-28 20:23",
+ "revisado": "2026-12-28 20:24",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3257,16 +3255,16 @@
    }
   },
   "2026-12-28": {
-   "in": 79416,
-   "out": 166552,
-   "llamadas": 173,
+   "in": 79473,
+   "out": 166949,
+   "llamadas": 174,
    "cache_w": 923474,
-   "cache_r": 1929692,
-   "usd": 0.2259,
+   "cache_r": 1946215,
+   "usd": 0.2263,
    "por_tipo": {
     "dm": {
-     "llamadas": 157,
-     "usd": 0.1977
+     "llamadas": 158,
+     "usd": 0.1981
     },
     "comentario": {
      "llamadas": 7,
@@ -3527,7 +3525,7 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTkwMzMyMDEzOTM0NDQ2MQZDZD": "2026-12-28T14:33:58+0000"
  },
  "solicitudes_ts": "2026-12-28T23:22:22+0000",
- "pausa_ig_hasta": "2026-12-28T00:10:16",
+ "pausa_ig_hasta": "2026-12-28T23:45:16",
  "comentarios_ts": "2026-12-28T23:22:44",
  "prueba_ntfy_ok": true
 }

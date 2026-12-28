@@ -151,8 +151,8 @@
    "errores": 38
   },
   "2026-12-27": {
-   "enviados": 198,
-   "nada": 40,
+   "enviados": 202,
+   "nada": 41,
    "errores": 6
   }
  },
@@ -1902,18 +1902,22 @@
   "37b38a167649": "5de7d1838ba5b345",
   "98f8c0e35e64": "7d149fcbd8b40c73",
   "f3d066d9f178": "121b318fd672ad20",
-  "7fc1ec22e028": "968d53fb790e6db3",
+  "7fc1ec22e028": "c29982f12d4fce06",
   "4e6c925a1a6e": "3776376eb0e8bd75",
   "d126f478b0a5": "75700f64579adeca",
   "6c0d5b218fd2": "db6149b0836489d8",
-  "9aa819813193": "f978152b5fc107c6"
+  "9aa819813193": "912838ed9013a7e6",
+  "99a560e7b252": "41e958f506e75cab",
+  "340a9d482750": "cf1962a86ab1faac",
+  "40bd6a99ef0b": "d2ba18e12bd4f353"
  },
- "actualizado": "2026-12-27 20:49",
+ "actualizado": "2026-12-27 21:10",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1
+  "ya_procesada": 11,
+  "ya_respondida": 34
  },
- "revisado": "2026-12-27 20:49",
+ "revisado": "2026-12-27 21:10",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -1955,7 +1959,7 @@
   "2026-12-24": 68,
   "2026-12-25": 94,
   "2026-12-26": 162,
-  "2026-12-27": 179
+  "2026-12-27": 184
  },
  "recordados": {
   "bfa969eb0241": "2026-12-17",
@@ -3161,16 +3165,16 @@
    }
   },
   "2026-12-27": {
-   "in": 114564,
-   "out": 255345,
-   "llamadas": 275,
-   "cache_w": 955444,
-   "cache_r": 3575439,
-   "usd": 0.2943,
+   "in": 116279,
+   "out": 259750,
+   "llamadas": 280,
+   "cache_w": 971967,
+   "cache_r": 3641531,
+   "usd": 0.2994,
    "por_tipo": {
     "dm": {
-     "llamadas": 243,
-     "usd": 0.2387
+     "llamadas": 248,
+     "usd": 0.2438
     },
     "comentario": {
      "llamadas": 22,
@@ -3192,7 +3196,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.338
+  "2026-12": 5.343
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3424,7 +3428,7 @@
   "pending": "2026-12-27 20"
  },
  "solicitudes_upd": {},
- "solicitudes_ts": "2026-12-27T23:43:08+0000",
+ "solicitudes_ts": "2026-12-28T00:10:37+0000",
  "pausa_ig_hasta": "2026-12-28T00:10:16",
- "comentarios_ts": "2026-12-27T23:48:56"
+ "comentarios_ts": "2026-12-28T00:11:36"
 }

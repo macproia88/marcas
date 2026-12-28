@@ -12,8 +12,8 @@ res = {}
 for u in CUENTAS:
     pubs, after = [], None
     try:
-        for _ in range(12):
-            med = "media.limit(50)" + (f".after({after})" if after else "")
+        for _ in range(1):
+            med = "media.limit(1)" + (f".after({after})" if after else "")
             campos = f"username,name,biography,website,followers_count,follows_count,media_count,{med}{{timestamp,like_count,comments_count,media_type,media_product_type,caption,permalink}}"
             q = urllib.parse.urlencode({"fields": f"business_discovery.username({u}){{{campos}}}", "access_token": T})
             b = json.load(urllib.request.urlopen(f"https://graph.facebook.com/v23.0/{IG}?{q}", timeout=40))["business_discovery"]

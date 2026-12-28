@@ -239,7 +239,7 @@ def registrar_sena(marca, usuario, pid, msgs):
             cal.append({"fecha": f, "quinta": quinta, "estado": "señado"})
     cal.sort(key=lambda c: (c["fecha"], c["quinta"]))
     json.dump(q, open(os.path.join(AQUI, "quinta.json"), "w"), ensure_ascii=False, indent=1)
-    aviso_whatsapp(f"💰 Seña recibida en Instagram\n@{usuario} ({nombre})\n{'Casa' if quinta == 'casa' else 'Quinta de día'}: {', '.join(fechas)}\nSeña: ${monto}\nRevisá la cuenta y avisale a Claude si llegó. El día quedó bloqueado como señado.")
+    aviso_whatsapp(f"💰 Seña recibida en Instagram\n{'Casa' if quinta == 'casa' else 'Quinta de día'}: {', '.join(fechas)}\nRevisá la cuenta y avisale a Claude si llegó. El día quedó bloqueado como señado.")
 
 RECORDATORIO = """
 TAREA ESPECIAL: esta charla quedó sin respuesta del cliente hace casi un día. Decidí si es un cliente TIBIO: alguien que mostró interés real

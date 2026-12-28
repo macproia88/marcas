@@ -627,21 +627,22 @@ def main():
         if not resp or resp.strip().upper().startswith("NADA"):
             nadas += 1; log["diag_nada"] = DIAG; continue
         try:
-            ms = re.search(r"\n?\s*SENA:\s*(.+?)\s*$", resp)
+            ms = re.search(r"^[ \t]*\**SENA:\**\s*(.+?)[ \t]*$", resp, re.M)
             if ms:
-                resp = resp[:ms.start()].rstrip()
+                resp = re.sub(r"^[ \t]*\**SENA:.*$\n?", "", resp, flags=re.M).strip()
                 try: registrar_sena(ms.group(1), cliente.get("username", "?"), pid, msgs); log.setdefault("senas", 0); log["senas"] += 1
                 except Exception as e: print("error seña:", type(e).__name__); log["ultimo_error"] = "seña " + type(e).__name__
-            mj = re.search(r"\n?\s*JUAN:\s*(.+?)\s*$", resp)
+            # La marca JUAN: puede venir en cualquier línea (antes o después de FOTOS:). Se saca siempre: nunca le llega al cliente.
+            mj = re.search(r"^[ \t]*\**JUAN:\**\s*(.+?)[ \t]*$", resp, re.M)
             if mj:
-                resp = resp[:mj.start()].rstrip()
+                resp = re.sub(r"^[ \t]*\**JUAN:.*$\n?", "", resp, flags=re.M).strip()
                 ok = aviso_whatsapp(f"❓ Consulta para vos en Instagram\n@{cliente.get('username', '?')}\n{mj.group(1)[:300]}\nRespondele por IG o pasale la respuesta a Claude.")
                 log.setdefault("avisos_juan", {}); log["avisos_juan"][hoy] = log["avisos_juan"].get(hoy, 0) + 1
                 if not ok: log["ultimo_error"] = "aviso a Juan no salió (falta CALLMEBOT_KEY?)"
-            m = re.search(r"\n?\s*FOTOS:\s*(dia|casa|ambas|interior|otra24)\s*$", resp, re.I)
+            m = re.search(r"^[ \t]*FOTOS:\s*(dia|casa|ambas|interior|otra24)[ \t]*$", resp, re.I | re.M)
             cuales = []
             if m:
-                k = m.group(1).lower(); resp = resp[:m.start()].rstrip()
+                k = m.group(1).lower(); resp = re.sub(r"^[ \t]*FOTOS:.*$\n?", "", resp, flags=re.I | re.M).strip()
                 cuales = ["reel-vecino-24-25.mp4"] if k == "otra24" else (FOTOS["dia"][:3] + FOTOS["casa"][:2] + FOTOS["interior"]) if k == "ambas" else (FOTOS["casa"][:2] + FOTOS["interior"]) if k == "casa" else list(FOTOS[k])
                 if k in ("dia", "ambas"): cuales.append("video-dia-emi.mp4")   # video original de la quinta de día (pedido de Juan 21/12)
             # Antes de mandar: si el cliente escribió algo nuevo mientras pensábamos, no mandar; se rehace con todo en la próxima vuelta.

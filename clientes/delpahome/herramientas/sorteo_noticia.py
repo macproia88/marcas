@@ -17,7 +17,7 @@ LUCES = ((255, 106, 19), (255, 150, 60), (120, 60, 20), (255, 190, 120), (200, 8
 TITULAR = ["Delpa lanza su", "PRIMER SORTEO:", "¡un flete gratis!"]
 REQ = [("1", "Seguí a @delpahome_"), ("2", "Dale me gusta al reel"), ("3", "Etiquetá a 2 amigos")]
 ZONAS = ["CABA", "3 de Febrero", "San Martín", "Vicente López", "Ramos Mejía", "San Justo", "Morón", "Hurlingham", "Castelar", "Ituzaingó", "Lomas del Mirador"]
-CINTA = "PRIMER SORTEO DE DELPA · UN FLETE GRATIS · 3 HORAS DE CAMIONETA SIN PEONES · SORTEO MARTES 30/12 · SEGUÍ A @DELPAHOME_ · "
+CINTA = "PRIMER SORTEO DE DELPA · UN FLETE GRATIS · 3 HORAS DE CAMIONETA SIN PEONES · SORTEO MARTES 13/1 · SEGUÍ A @DELPAHOME_ · "
 SALIDA = os.path.join(B, "videos", "sorteo-noticia-delpa.mp4")
 
 
@@ -52,7 +52,7 @@ def marco(L, t):
     # EN VIVO + hora
     if int(t * 2) % 2 == 0: d.ellipse((60, 92, 96, 128), fill=VIVO)
     d.text((112, 84), "EN VIVO", font=sans(46, "Bold"), fill=BLANCO)
-    hora = (datetime.datetime(2026, 12, 16, 21, 0) + datetime.timedelta(seconds=int(t))).strftime("%H:%M")
+    hora = (datetime.datetime(2026, 12, 28, 19, 30) + datetime.timedelta(seconds=int(t))).strftime("%H:%M")
     f = sans(46, "SemiBold"); w = d.textlength(hora, font=f); d.text((W - 60 - w, 84), hora, font=f, fill=BLANCO)
     # cinta inferior que corre
     d.rectangle((0, H - 250, W, H - 170), fill=AMAR)
@@ -131,7 +131,7 @@ def cuadros():
         if k > 0:
             d.text((60, 420 - (1 - k) * 60), "3 HORAS DE", font=sans(110, "Bold"), fill=BLANCO)
             d.text((60, 545 - (1 - k) * 60), "CAMIONETA", font=sans(140, "Bold"), fill=AMAR)
-            d.text((60, 715), "Sin peones · Sorteo martes 30/12", font=sans(52, "SemiBold"), fill=GRIS)
+            d.text((60, 715), "Sin peones · Sorteo martes 13/1", font=sans(52, "SemiBold"), fill=GRIS)
         if t > 1.4:
             d.text((60, 830), "VÁLIDO EN:", font=sans(60, "Bold"), fill=ROJO)
         for j, z in enumerate(ZONAS):

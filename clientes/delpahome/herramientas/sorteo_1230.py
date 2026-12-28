@@ -75,6 +75,6 @@ def hist(t1, t2, t3, nombre, fn=None):
     im.save(os.path.join(IMG, nombre), quality=90)
 hist("¡SORTEO!", "FLETE GRATIS", "3 horas de camioneta, sin peones. Entrá al reel y participá.", "h-sorteo-anuncio.jpg", "camion-07.jpg")
 hist("¿YA ESTÁS", "PARTICIPANDO?", "Seguinos, like y etiquetá a 2 amigos en el reel del sorteo.", "h-sorteo-recordatorio.jpg")
-hist("ÚLTIMOS DÍAS", "PARA PARTICIPAR", "El martes 30/12 sorteamos un flete gratis.", "h-sorteo-ultimos.jpg", "cargas-15.jpg")
+hist("ÚLTIMOS DÍAS", "PARA PARTICIPAR", "El martes 13/1 sorteamos un flete gratis.", "h-sorteo-ultimos.jpg", "cargas-15.jpg")
 hist("HOY", "SORTEAMOS", "Esta noche anunciamos al ganador en historias.", "h-sorteo-hoy.jpg")
 print("listo", round(dur, 1))

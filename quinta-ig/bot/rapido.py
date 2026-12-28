@@ -198,10 +198,21 @@ def leer_cifrado(nombre):
     if not kk or not os.path.exists(f): return []
     e = json.load(open(f)); u = base64.b64decode
     return json.loads(AESGCM(kk).decrypt(u(e["iv"]), u(e["data"]), None))
+def aviso_ntfy(texto):
+    """Aviso a Juan al celular con la app ntfy (pedido de Juan 28/12). Canal cifrado con el código de reservas (repo público). Sin usuario del cliente."""
+    try:
+        c = os.environ.get("RESERVAS_CODIGO", "").strip(); e = json.load(open(os.path.join(AQUI, "avisos.enc.json")))
+        kk = hashlib.pbkdf2_hmac("sha256", c.encode(), base64.b64decode(e["salt"]), e["iter"])
+        t = json.loads(AESGCM(kk).decrypt(base64.b64decode(e["iv"]), base64.b64decode(e["data"]), None))["ntfy"]
+        req = urllib.request.Request("https://ntfy.sh/" + t, data=texto.encode("utf-8"), headers={"Title": "Quinta El Florido", "Priority": "high"})
+        urllib.request.urlopen(req, timeout=30); return True
+    except Exception as e:
+        print("aviso ntfy falló:", type(e).__name__); return False
 def aviso_whatsapp(texto):
-    """Aviso a Juan por WhatsApp con CallMeBot (secreto CALLMEBOT_KEY). Si no está, no hace nada."""
+    """Aviso a Juan: app ntfy y, si algún día hay CALLMEBOT_KEY, también WhatsApp."""
+    ok_n = aviso_ntfy(texto)
     k = os.environ.get("CALLMEBOT_KEY", "").strip()
-    if not k: return False
+    if not k: return ok_n
     try:
         urllib.request.urlopen("https://api.callmebot.com/whatsapp.php?" + urllib.parse.urlencode(
             {"phone": "+5491138777015", "text": texto, "apikey": k}), timeout=30); return True
@@ -440,6 +451,8 @@ def main():
     # Charlas que Juan atiende a mano: el agente no les contesta nada (silenciados.json, lista de usuarios)
     _sil = set(leer("silenciados.json", []))
     convs = [c for c in convs if not any(hashlib.sha256((pp.get("username") or "").encode()).hexdigest()[:16] in _sil for pp in (c.get("participants") or {}).get("data", []))]
+    if os.path.exists(os.path.join(AQUI, "avisos.prueba")) and not log.get("prueba_ntfy_ok"):
+        if aviso_ntfy("✅ Prueba: los avisos de María (consultas para vos) te van a llegar acá."): log["prueba_ntfy_ok"] = True
     mf = os.path.join(AQUI, "mandar_fotos.json")
     if os.path.exists(mf):
         # pedido manual de Juan: mandar texto + fotos a un cliente por usuario. Se anota en el log para no repetir nunca.
@@ -636,7 +649,7 @@ def main():
             mj = re.search(r"^[ \t]*\**JUAN:\**\s*(.+?)[ \t]*$", resp, re.M)
             if mj:
                 resp = re.sub(r"^[ \t]*\**JUAN:.*$\n?", "", resp, flags=re.M).strip()
-                ok = aviso_whatsapp(f"❓ Consulta para vos en Instagram\n@{cliente.get('username', '?')}\n{mj.group(1)[:300]}\nRespondele por IG o pasale la respuesta a Claude.")
+                ok = aviso_whatsapp(f"❓ Consulta para vos en Instagram\n{mj.group(1)[:300]}\nEs el chat más reciente. Respondele por IG o pasale la respuesta a Claude.")
                 log.setdefault("avisos_juan", {}); log["avisos_juan"][hoy] = log["avisos_juan"].get(hoy, 0) + 1
                 if not ok: log["ultimo_error"] = "aviso a Juan no salió (falta CALLMEBOT_KEY?)"
             m = re.search(r"^[ \t]*FOTOS:\s*(dia|casa|ambas|interior|otra24)[ \t]*$", resp, re.I | re.M)

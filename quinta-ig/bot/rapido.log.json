@@ -1953,9 +1953,10 @@
  "ultimo_error": "aviso a Juan no salió (falta CALLMEBOT_KEY?)",
  "motivos": {
   "ya_respondida": 41,
-  "ya_procesada": 9
+  "ya_procesada": 9,
+  "espera": 1
  },
- "revisado": "2026-12-28 11:32",
+ "revisado": "2026-12-28 11:33",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3346,7 +3347,8 @@
   "2026-12-23": 6,
   "2026-12-24": 5,
   "2026-12-25": 8,
-  "2026-12-26": 8
+  "2026-12-26": 8,
+  "2026-12-28": 1
  },
  "recordatorios": {
   "2026-12-01": 1,
@@ -3464,8 +3466,10 @@
   "other": "2026-12-28 20",
   "pending": "2026-12-28 20"
  },
- "solicitudes_upd": {},
- "solicitudes_ts": "2026-12-28T14:23:45+0000",
+ "solicitudes_upd": {
+  "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTkwMzMyMDEzOTM0NDQ2MQZDZD": "2026-12-28T14:33:58+0000"
+ },
+ "solicitudes_ts": "2026-12-28T14:34:06+0000",
  "pausa_ig_hasta": "2026-12-28T00:10:16",
  "comentarios_ts": "2026-12-28T14:32:52"
 }

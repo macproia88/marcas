@@ -526,6 +526,9 @@ def main():
             AESGCM(kk).encrypt(iv, json.dumps(foto, ensure_ascii=False).encode(), None)).decode(), "hora": ahora.strftime("%H:%M")}
     sistema = None; enviados = nadas = errores = recordados = retomadas = 0; motivos = {}
     def salto(m): motivos[m] = motivos.get(m, 0) + 1
+    def limpiar(t):
+        """Saca las marcas internas (JUAN:/FOTOS:/SENA:) de cualquier línea: nunca le llegan al cliente."""
+        return re.sub(r"^[ \t]*\**(JUAN|FOTOS|SENA):.*$\n?", "", t or "", flags=re.M | re.I).strip()
     for c in convs:
         if (ahora - fecha(c["updated_time"])).total_seconds() > VENTANA_HS * 3600: salto("vieja"); continue
         msgs = (c.get("messages") or {}).get("data", [])   # el primero es el más nuevo
@@ -557,7 +560,7 @@ def main():
                 charla.append({"de": "sistema", "texto": nota, "hora": ""})
                 try:
                     sistema = sistema or instrucciones()
-                    resp = claude(sistema, charla, "retomada")
+                    resp = limpiar(claude(sistema, charla, "retomada"))
                     if resp and not resp.strip().upper().startswith("NADA"):
                         post(f"{IG}/messages", recipient=json.dumps({"id": pid}), message=json.dumps({"text": resp[:950]}))
                         enviados += 1; salto("retomada")
@@ -587,6 +590,7 @@ def main():
                         t = {"usuario": usuario}; tibios().append(t)
                     t.update({"cuando": hoy, "quinta": j.get("quinta", "?"), "fecha": j.get("fecha", "?"), "personas": j.get("personas", "?"),
                               "resumen": j.get("resumen", ""), "estado": "sin respuesta", "recordatorio": bool(j.get("mensaje"))})
+                    if j.get("mensaje"): j["mensaje"] = limpiar(str(j["mensaje"]))
                     if j.get("mensaje"):
                         try:
                             post(f"{IG}/messages", recipient=json.dumps({"id": pid}), message=json.dumps({"text": str(j["mensaje"])[:600]}))
@@ -666,6 +670,8 @@ def main():
                 _nuevo = None
             if _nuevo and _nuevo.get("id") != ult.get("id"):
                 log["ultimo"].pop(clave, None); salto("mensaje_nuevo_rehacer"); continue
+            resp = limpiar(resp)
+            if not resp: salto("vacio_tras_limpiar"); continue
             post(f"{IG}/messages", recipient=json.dumps({"id": pid}), message=json.dumps({"text": resp[:950]}))
             enviados += 1
             for f in cuales:
@@ -719,7 +725,7 @@ def main():
                         try:
                             dm = claude(sistema, [{"de": "sistema", "texto": "Esta persona comentó en una publicación nuestra y le dijimos en público que le escribíamos por privado. Este es el PRIMER mensaje privado: saludá, respondé lo que preguntó con precio y fechas libres si corresponde, corto, y terminá con una pregunta.", "hora": ""},
                                               {"de": "cliente", "texto": f"(comentario en la publicación \"{(md.get('caption') or '')[:120]}\"): {txt_c}", "hora": ""}], "comentario_dm")
-                            dm = re.sub(r"\n?\s*(FOTOS|JUAN|SENA):.*$", "", dm or "", flags=re.S).strip()
+                            dm = limpiar(dm)
                             if dm and not dm.upper().startswith("NADA"):
                                 post(f"{IG}/messages", recipient=json.dumps({"comment_id": cm["id"]}), message=json.dumps({"text": dm[:950]}))
                                 log.setdefault("privados_comentarios", {}); log["privados_comentarios"][hoy] = log["privados_comentarios"].get(hoy, 0) + 1

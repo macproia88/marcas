@@ -1,4 +1,4 @@
-"""Página para Juan: diciembre completo día a día, venta vs plan para empatar la inflación (+33,1% vs dic 2025).
+"""Página para Juan: diciembre completo día a día, venta vs plan para empatar la inflación (+31,9% vs dic 2025).
 Lee la venta sola de data/ventas_diarias.json. El plan está en data/plan_dic_mes.json.
 Uso: python3 tablero-auto/plan_mes.py
 """
@@ -39,7 +39,7 @@ tr.fin td{background:var(--fondo)} tr.hoy td{background:#FFF6D6} tr.sep td{borde
 .nota{font-size:12px;color:var(--gris);margin-top:12px;line-height:1.5}
 @media (max-width:480px){td,th{padding-left:3px;padding-right:3px} td{font-size:13px} td.g{font-size:11px} th{font-size:11px}}
 </style></head><body>
-<header><h1 id="nom">Diciembre · Los 3 locales</h1><p>Venta día a día contra el plan para empatar la inflación (+33,1% vs diciembre 2025)</p></header>
+<header><h1 id="nom">Diciembre · Los 3 locales</h1><p>Venta día a día contra el plan para empatar la inflación (+31,9% vs diciembre 2025)</p></header>
 <div class="wrap">
 <div class="selector" id="sel"><button data-l="Total">Los 3</button><button data-l="Florida">Florida</button><button data-l="Beccar">Beccar</button><button data-l="Paz">Paz</button></div>
 <div class="upd" id="upd">Cargando la venta…</div>
@@ -56,7 +56,7 @@ tr.fin td{background:var(--fondo)} tr.hoy td{background:#FFF6D6} tr.sep td{borde
 <div class="fila"><span>Diferencia</span><b id="a-dif">–</b></div>
 <div class="fila"><span>Crecimiento vs 2025 (mismos días)</span><b id="a-crec">–</b></div>
 </div>
-<p class="nota">En la tabla, M = millones. Plan de cada día = venta del mismo día de 2025 × ~1,33, para que el mes cierre en diciembre 2025 × 1,331 (inflación).
+<p class="nota">En la tabla, M = millones. Plan de cada día = venta del mismo día de 2025 × ~1,32, para que el mes cierre en diciembre 2025 × 1,319 (inflación).
 Del 1 al 20 se compara con el mismo día de la semana de 2025; del 21 al 31, con la misma fecha (Navidad y Año Nuevo). El 25/12 está cerrado.
 El viernes 19/12/25 Beccar cerró a la mañana: se usa la mañana real más una tarde normal. Venta total del día (mostrador + apps), de los cierres de Maxi.
 El día de hoy aparece en amarillo y no suma al acumulado hasta que cierra.</p>
@@ -103,7 +103,7 @@ function pintar(){
   if(ult){ document.getElementById("acum-tit").textContent=`Acumulado del 1/12 al ${DIAS[ult.getDay()]} ${String(ult.getDate()).padStart(2,"0")}/12`;
     document.getElementById("a-plan").textContent=fmt(ap); document.getElementById("a-real").textContent=fmt(ar);
     const e=document.getElementById("a-dif"); e.textContent=dif(ar-ap); e.className=ar>=ap?"ok":"no";
-    const c=document.getElementById("a-crec"); const g=ar/av-1; c.textContent=(g>=0?"+":"")+(g*100).toFixed(1).replace(".",",")+"%"; c.className=g>=0.331?"ok":"no"; }
+    const c=document.getElementById("a-crec"); const g=ar/av-1; c.textContent=(g>=0?"+":"")+(g*100).toFixed(1).replace(".",",")+"%"; c.className=g>=0.319?"ok":"no"; }
   for(const b of document.querySelectorAll("#sel button")) b.classList.toggle("on",b.dataset.l===SEL);
   const u=new URL(location.href); u.searchParams.set("local",SEL); history.replaceState(null,"",u);
 }

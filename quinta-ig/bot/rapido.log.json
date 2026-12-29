@@ -2045,9 +2045,10 @@
  "actualizado": "2026-12-29 18:43",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "ya_respondida": 8
+  "ya_respondida": 8,
+  "comentario": 1
  },
- "revisado": "2026-12-29 18:44",
+ "revisado": "2026-12-29 18:45",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2525,7 +2526,8 @@
   "17900515614653646": "2026-12-29",
   "17883039144634581": "2026-12-29",
   "17961108852292984": "2026-12-29",
-  "17916581946305657": "2026-12-29"
+  "17916581946305657": "2026-12-29",
+  "18152585914600082": "2026-12-29"
  },
  "crash": "28/12 15:11 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -3601,6 +3603,6 @@
  },
  "solicitudes_ts": "2026-12-29T21:42:30+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
- "comentarios_ts": "2026-12-29T21:40:17",
+ "comentarios_ts": "2026-12-29T21:45:53",
  "prueba_ntfy_ok": true
 }

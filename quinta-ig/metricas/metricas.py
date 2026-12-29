@@ -120,9 +120,9 @@ def main():
     if datos["cuenta"].get("followers_count") is not None:
         hist[hoy_txt] = datos["cuenta"]["followers_count"]
 
-    # Días: completa los que faltan de los últimos 30 y recalcula siempre los últimos 3 (Instagram los corrige)
+    # Días: completa los que faltan de los últimos 92 (antes 30) y recalcula siempre los últimos 3 (Instagram los corrige)
     dias = datos.setdefault("dias", {})
-    for i in range(1, 31):
+    for i in range(1, 93):
         d = (ahora - datetime.timedelta(days=i)).date()
         k = d.isoformat()
         if k not in dias or i <= 3:

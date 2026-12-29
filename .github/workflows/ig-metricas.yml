@@ -79,4 +79,4 @@ jobs:
           git config user.email "actions@github.com"
           git add quinta-ig/metricas/datos.json quinta-ig/metricas/ultima-corrida.txt clientes/ca7rielypaco/metricas clientes/tallerfatima/metricas clientes/carpintero/metricas clientes/delpahome/metricas clientes/lapresumida/metricas
           git commit -m "Metricas IG" || exit 0
-          for i in 1 2 3 4 5 6; do git pull --rebase -q -X ours && git push -q && break; sleep $((i*5)); done
+          for i in 1 2 3 4 5 6; do git pull --rebase -q -X theirs && git push -q && break; sleep $((i*5)); done

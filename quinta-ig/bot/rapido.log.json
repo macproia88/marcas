@@ -151,7 +151,7 @@
    "errores": 1
   },
   "2026-12-29": {
-   "enviados": 27,
+   "enviados": 28,
    "nada": 3,
    "errores": 0
   }
@@ -505,7 +505,7 @@
   "3e2a746ab8ae": "3791857e980d63df",
   "51b63ed910a5": "4cdc70653a6dd4da",
   "b3291086322b": "06431d120a12559d",
-  "d7b26f5ad5b1": "079d5b97fd54e5ef",
+  "d7b26f5ad5b1": "1b46327d11807d2d",
   "da2847b0f2e9": "0653c17f299ec8af",
   "b00782cb4e2c": "71e4bb3dfb18f182",
   "e46e7ec6d02d": "8525023b5f417513",
@@ -2008,14 +2008,13 @@
   "a4410696a307": "431a6393732b35c5",
   "d06f2f7055cc": "ec7e247c7807fe66"
  },
- "actualizado": "2026-12-29 10:03",
+ "actualizado": "2026-12-29 10:06",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
   "ya_respondida": 20,
   "ya_procesada": 9
  },
- "revisado": "2026-12-29 10:05",
+ "revisado": "2026-12-29 10:06",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3271,22 +3270,22 @@
    }
   },
   "2026-12-29": {
-   "in": 13361,
-   "out": 29822,
-   "llamadas": 30,
+   "in": 14014,
+   "out": 30445,
+   "llamadas": 31,
    "cache_w": 247305,
-   "cache_r": 247305,
-   "usd": 0.0496,
+   "cache_r": 263792,
+   "usd": 0.0502,
    "por_tipo": {
     "dm": {
-     "llamadas": 30,
-     "usd": 0.0497
+     "llamadas": 31,
+     "usd": 0.0502
     }
    }
   }
  },
  "costo_mes": {
-  "2026-12": 5.693
+  "2026-12": 5.694
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3460,7 +3459,7 @@
   "2026-12-26": 22,
   "2026-12-27": 21,
   "2026-12-28": 11,
-  "2026-12-29": 1
+  "2026-12-29": 2
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -3532,7 +3531,7 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAwNzcyNTExODI1Njk1NgZDZD": "2026-12-29T00:27:31+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI4ODkxOTIwMTY0NTU5MTM3MQZDZD": "2026-12-29T03:09:11+0000"
  },
- "solicitudes_ts": "2026-12-29T12:56:15+0000",
+ "solicitudes_ts": "2026-12-29T13:06:57+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
  "comentarios_ts": "2026-12-29T13:02:13",
  "prueba_ntfy_ok": true

@@ -151,7 +151,7 @@
    "errores": 1
   },
   "2026-12-29": {
-   "enviados": 103,
+   "enviados": 104,
    "nada": 13,
    "errores": 0
   }
@@ -2031,7 +2031,7 @@
   "e6f5665303c0": "20d10e980da97219",
   "f334cfa1aa59": "d61a8516babff871",
   "457f95f6fc0a": "efe7f0786dc9d395",
-  "f0c8769953e8": "79d1382cfcb613dc",
+  "f0c8769953e8": "1c36b4bf9b550d5e",
   "2087a0d3bbca": "d7281de58282f9d2",
   "8b289658d6da": "b7b3b87002785e33",
   "d7ee5a269e6f": "6e450913ac779921",
@@ -2047,13 +2047,13 @@
   "d582b19fa8ce": "474ce63bbf5e7b10",
   "f379ee720725": "aaca9de9948380e1"
  },
- "actualizado": "2026-12-29 19:35",
+ "actualizado": "2026-12-29 19:38",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "ya_respondida": 14,
+  "ya_respondida": 13,
   "ya_procesada": 1
  },
- "revisado": "2026-12-29 19:36",
+ "revisado": "2026-12-29 19:38",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2097,7 +2097,7 @@
   "2026-12-26": 162,
   "2026-12-27": 214,
   "2026-12-28": 118,
-  "2026-12-29": 40
+  "2026-12-29": 45
  },
  "recordados": {
   "842d9031d716": "2026-12-19",
@@ -3333,16 +3333,16 @@
    }
   },
   "2026-12-29": {
-   "in": 54608,
-   "out": 121466,
-   "llamadas": 128,
+   "in": 55169,
+   "out": 122847,
+   "llamadas": 129,
    "cache_w": 923649,
-   "cache_r": 1187990,
-   "usd": 0.1935,
+   "cache_r": 1204662,
+   "usd": 0.1944,
    "por_tipo": {
     "dm": {
-     "llamadas": 115,
-     "usd": 0.1699
+     "llamadas": 116,
+     "usd": 0.1708
     },
     "comentario": {
      "llamadas": 8,
@@ -3360,7 +3360,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.837
+  "2026-12": 5.838
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3534,7 +3534,7 @@
   "2026-12-26": 22,
   "2026-12-27": 21,
   "2026-12-28": 11,
-  "2026-12-29": 11
+  "2026-12-29": 12
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -3612,6 +3612,6 @@
  },
  "solicitudes_ts": "2026-12-29T22:37:04+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
- "comentarios_ts": "2026-12-29T22:32:27",
+ "comentarios_ts": "2026-12-29T22:38:33",
  "prueba_ntfy_ok": true
 }

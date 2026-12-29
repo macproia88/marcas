@@ -25,3 +25,6 @@ for i,f in enumerate(fs):
     im.save(f"c{i+1}.jpg",quality=93)
 # historia
 im=foto(P("premium-1.jpg"),1080,1920); cartel(im,["Enero libre en la quinta!!","Lunes a jueves $150.000","Hasta 15 personas","Escribinos!"],1180,caja=ROJO,s=46); im.save("h1.jpg",quality=93)
+# 29/12: slide final con el sorteo
+im=foto(os.path.join(B,"fotos-casa","casa-pileta-noche.jpg"),1080,1350,0.5)
+cartel(im,["Seguinos!!","Si llegamos a 20.000","sorteamos 2 noches GRATIS","en la casa con pileta"],420,caja=ROJO,s=44); im.save("c7.jpg",quality=93)

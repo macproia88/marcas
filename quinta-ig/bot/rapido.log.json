@@ -151,7 +151,7 @@
    "errores": 1
   },
   "2026-12-29": {
-   "enviados": 94,
+   "enviados": 95,
    "nada": 12,
    "errores": 0
   }
@@ -482,7 +482,7 @@
   "f58f7c83a966": "54f7c49298ca56c5",
   "55bf87b22111": "b9f4afa2beb95f86",
   "70741dd7d80e": "3441223f9c7ece70",
-  "cb618df6ace0": "3eebb8b56e2bc6fd",
+  "cb618df6ace0": "e654987e2a743d39",
   "ed63d4ba56b7": "be607c2c8f698e6b",
   "4369ced78ac4": "915b60e509d5bc67",
   "5fe65ed1bbcb": "bf0c232d8c48725a",
@@ -2043,14 +2043,12 @@
   "5e4f7541064f": "4c308bfaab91dc80",
   "7415a76ea18e": "c643054b308f2588"
  },
- "actualizado": "2026-12-29 18:50",
+ "actualizado": "2026-12-29 18:52",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
-  "ya_respondida": 8,
-  "comentario": 1
+  "ya_respondida": 8
  },
- "revisado": "2026-12-29 18:51",
+ "revisado": "2026-12-29 18:52",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3327,16 +3325,16 @@
    }
   },
   "2026-12-29": {
-   "in": 48176,
-   "out": 109763,
-   "llamadas": 116,
+   "in": 49240,
+   "out": 110921,
+   "llamadas": 117,
    "cache_w": 873817,
-   "cache_r": 1038682,
-   "usd": 0.1793,
+   "cache_r": 1055169,
+   "usd": 0.1802,
    "por_tipo": {
     "dm": {
-     "llamadas": 105,
-     "usd": 0.1591
+     "llamadas": 106,
+     "usd": 0.16
     },
     "comentario": {
      "llamadas": 7,
@@ -3354,7 +3352,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.823
+  "2026-12": 5.824
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3604,7 +3602,7 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTE3MzIwMTgyMzU5MjkwMAZDZD": "2026-12-29T20:26:19+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAyNzQ5OTI3MzEwMjM2MwZDZD": "2026-12-29T21:20:50+0000"
  },
- "solicitudes_ts": "2026-12-29T21:42:30+0000",
+ "solicitudes_ts": "2026-12-29T21:52:47+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
  "comentarios_ts": "2026-12-29T21:51:33",
  "prueba_ntfy_ok": true

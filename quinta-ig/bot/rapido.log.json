@@ -151,7 +151,7 @@
    "errores": 1
   },
   "2026-12-29": {
-   "enviados": 44,
+   "enviados": 45,
    "nada": 8,
    "errores": 0
   }
@@ -1599,7 +1599,7 @@
   "0cbf01c9ed03": "18e62c44cf11b078",
   "172827be438e": "c02822e989025551",
   "5aad87dd8f64": "551ee22d994195b7",
-  "3fd48a426c33": "e27cc87275e9f0f6",
+  "3fd48a426c33": "dc730d066ebdc611",
   "b90aefbb36f8": "3896e6b8795342db",
   "980c24e73b90": "f1442031965d9a12",
   "7fa958a1bceb": "fa67b5ae84963f43",
@@ -2016,14 +2016,13 @@
   "af12de764028": "7384a9a843837aad",
   "b14846d4e0ee": "d7fdc55aa4224773"
  },
- "actualizado": "2026-12-29 12:56",
+ "actualizado": "2026-12-29 13:00",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
   "ya_respondida": 23,
   "ya_procesada": 13
  },
- "revisado": "2026-12-29 12:58",
+ "revisado": "2026-12-29 13:00",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3280,16 +3279,16 @@
    }
   },
   "2026-12-29": {
-   "in": 23032,
-   "out": 51089,
-   "llamadas": 53,
+   "in": 24104,
+   "out": 51960,
+   "llamadas": 54,
    "cache_w": 445150,
-   "cache_r": 428662,
-   "usd": 0.0878,
+   "cache_r": 445149,
+   "usd": 0.0885,
    "por_tipo": {
     "dm": {
-     "llamadas": 52,
-     "usd": 0.0854
+     "llamadas": 53,
+     "usd": 0.0861
     },
     "comentario": {
      "llamadas": 1,
@@ -3299,7 +3298,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 5.731
+  "2026-12": 5.732
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3545,7 +3544,7 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAwNzcyNTExODI1Njk1NgZDZD": "2026-12-29T00:27:31+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI4ODkxOTIwMTY0NTU5MTM3MQZDZD": "2026-12-29T03:09:11+0000"
  },
- "solicitudes_ts": "2026-12-29T15:49:34+0000",
+ "solicitudes_ts": "2026-12-29T16:00:07+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
  "comentarios_ts": "2026-12-29T15:57:48",
  "prueba_ntfy_ok": true

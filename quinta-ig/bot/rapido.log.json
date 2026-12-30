@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-30": {
-   "enviados": 73,
+   "enviados": 74,
    "nada": 16,
    "errores": 0
   }
@@ -1995,7 +1995,7 @@
   "d143c3795153": "4125befb5a581fd8",
   "290bf7dc27f6": "7298076eaf310091",
   "0c9d3ea26fac": "99f9cff4271cb384",
-  "2a6099d52fdd": "c232be43c74fd2f7",
+  "2a6099d52fdd": "11e70c064c8a4b6c",
   "db72491dbae8": "a6f41ad29ce58f7b",
   "bc7a1e81437d": "c297d90d036a2109",
   "271497e9562c": "88bd158b592a6c05",
@@ -2109,14 +2109,13 @@
   "418f2cb31548": "5e6219c2442a42bf",
   "c422ef902f97": "03ef13dd9fa2b8cf"
  },
- "actualizado": "2026-12-30 18:53",
+ "actualizado": "2026-12-30 18:54",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
-  "ya_respondida": 5,
+  "ya_respondida": 6,
   "ya_procesada": 1
  },
- "revisado": "2026-12-30 18:53",
+ "revisado": "2026-12-30 18:54",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3430,16 +3429,16 @@
    }
   },
   "2026-12-30": {
-   "in": 48821,
-   "out": 101413,
-   "llamadas": 105,
+   "in": 49563,
+   "out": 102739,
+   "llamadas": 106,
    "cache_w": 797001,
-   "cache_r": 946429,
-   "usd": 0.1647,
+   "cache_r": 963033,
+   "usd": 0.1656,
    "por_tipo": {
     "dm": {
-     "llamadas": 91,
-     "usd": 0.1347
+     "llamadas": 92,
+     "usd": 0.1356
     },
     "comentario": {
      "llamadas": 9,
@@ -3461,7 +3460,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 6.101
+  "2026-12": 6.102
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3716,9 +3715,9 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDE3Mjk4NDE3NTMyNzIwMQZDZD": "2026-12-30T19:54:33+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTg1MTA4MTUxNDYzOTAwMQZDZD": "2026-12-30T20:51:48+0000"
  },
- "solicitudes_ts": "2026-12-30T21:43:35+0000",
+ "solicitudes_ts": "2026-12-30T21:55:02+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
- "comentarios_ts": "2026-12-30T21:49:12",
+ "comentarios_ts": "2026-12-30T21:55:12",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [
@@ -3738,7 +3737,8 @@
    "99ec1c13da",
    "418f2cb315",
    "c422ef902f",
-   "e3f67c5b62"
+   "e3f67c5b62",
+   "2a6099d52f"
   ]
  }
 }

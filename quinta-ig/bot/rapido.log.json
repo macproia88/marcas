@@ -151,7 +151,7 @@
    "errores": 1
   },
   "2026-12-29": {
-   "enviados": 115,
+   "enviados": 116,
    "nada": 18,
    "errores": 0
   }
@@ -2052,16 +2052,17 @@
   "30816b8eb8d6": "3b6d65ce60647d44",
   "5ca57b594972": "e59f0f68926e9799",
   "b91799f82fab": "f9091b54e2870673",
-  "8e888747a95c": "d7e6acf553d8803e",
+  "8e888747a95c": "798fa014c0a9a93e",
   "173221cd4fc5": "af3fd4d41c592454"
  },
- "actualizado": "2026-12-29 21:11",
+ "actualizado": "2026-12-29 21:12",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
   "ya_respondida": 21,
-  "ya_procesada": 4
+  "ya_procesada": 4,
+  "comentario": 1
  },
- "revisado": "2026-12-29 21:11",
+ "revisado": "2026-12-29 21:12",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2549,7 +2550,8 @@
   "18140696098814147": "2026-12-29",
   "18185014291478828": "2026-12-29",
   "18023545607972183": "2026-12-29",
-  "18160368655527126": "2026-12-29"
+  "18160368655527126": "2026-12-29",
+  "18025289069969660": "2026-12-29"
  },
  "crash": "28/12 15:11 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -3346,34 +3348,34 @@
    }
   },
   "2026-12-29": {
-   "in": 66775,
-   "out": 145945,
-   "llamadas": 152,
+   "in": 68062,
+   "out": 151679,
+   "llamadas": 155,
    "cache_w": 1090372,
-   "cache_r": 1421399,
-   "usd": 0.2302,
+   "cache_r": 1471416,
+   "usd": 0.2337,
    "por_tipo": {
     "dm": {
-     "llamadas": 132,
-     "usd": 0.189
+     "llamadas": 133,
+     "usd": 0.1904
     },
     "comentario": {
-     "llamadas": 12,
-     "usd": 0.0269
+     "llamadas": 13,
+     "usd": 0.0281
     },
     "retomada": {
      "llamadas": 3,
      "usd": 0.002
     },
     "comentario_dm": {
-     "llamadas": 5,
-     "usd": 0.0123
+     "llamadas": 6,
+     "usd": 0.0132
     }
    }
   }
  },
  "costo_mes": {
-  "2026-12": 5.874
+  "2026-12": 5.877
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3609,7 +3611,7 @@
   "2026-12-26": 25,
   "2026-12-27": 9,
   "2026-12-28": 5,
-  "2026-12-29": 5
+  "2026-12-29": 6
  },
  "solicitudes_ok": {
   "other": "2026-12-29 20",
@@ -3623,8 +3625,8 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTE3MzIwMTgyMzU5MjkwMAZDZD": "2026-12-29T20:26:19+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAyNzQ5OTI3MzEwMjM2MwZDZD": "2026-12-29T21:20:50+0000"
  },
- "solicitudes_ts": "2026-12-30T00:02:10+0000",
+ "solicitudes_ts": "2026-12-30T00:12:55+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
- "comentarios_ts": "2026-12-30T00:07:39",
+ "comentarios_ts": "2026-12-30T00:13:11",
  "prueba_ntfy_ok": true
 }

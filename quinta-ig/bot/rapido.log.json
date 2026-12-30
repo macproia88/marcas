@@ -2107,9 +2107,10 @@
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
   "ya_respondida": 35,
-  "ya_procesada": 14
+  "ya_procesada": 14,
+  "comentario": 1
  },
- "revisado": "2026-12-30 15:35",
+ "revisado": "2026-12-30 15:41",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2596,7 +2597,8 @@
   "17869528029692132": "2026-12-30",
   "17877917169644547": "2026-12-30",
   "18128299955023356": "2026-12-30",
-  "18355384948255908": "2026-12-30"
+  "18355384948255908": "2026-12-30",
+  "18366900217269646": "2026-12-30"
  },
  "crash": "30/12 01:58 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -3419,24 +3421,24 @@
    }
   },
   "2026-12-30": {
-   "in": 40732,
-   "out": 87004,
-   "llamadas": 88,
-   "cache_w": 581145,
+   "in": 41575,
+   "out": 89231,
+   "llamadas": 90,
+   "cache_w": 614354,
    "cache_r": 880013,
-   "usd": 0.129,
+   "usd": 0.1344,
    "por_tipo": {
     "dm": {
      "llamadas": 79,
      "usd": 0.1113
     },
     "comentario": {
-     "llamadas": 6,
-     "usd": 0.0141
+     "llamadas": 7,
+     "usd": 0.0168
     },
     "comentario_dm": {
-     "llamadas": 2,
-     "usd": 0.0034
+     "llamadas": 3,
+     "usd": 0.006
     },
     "retomada": {
      "llamadas": 1,
@@ -3446,7 +3448,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 6.065
+  "2026-12": 6.071
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3684,7 +3686,7 @@
   "2026-12-27": 9,
   "2026-12-28": 5,
   "2026-12-29": 8,
-  "2026-12-30": 2
+  "2026-12-30": 3
  },
  "solicitudes_ok": {
   "other": "2026-12-30 20",
@@ -3698,9 +3700,9 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTE3MzIwMTgyMzU5MjkwMAZDZD": "2026-12-29T20:26:19+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAyNzQ5OTI3MzEwMjM2MwZDZD": "2026-12-29T21:20:50+0000"
  },
- "solicitudes_ts": "2026-12-30T18:30:49+0000",
+ "solicitudes_ts": "2026-12-30T18:41:20+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
- "comentarios_ts": "2026-12-30T18:35:40",
+ "comentarios_ts": "2026-12-30T18:41:20",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [

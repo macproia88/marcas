@@ -2084,9 +2084,10 @@
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
   "ya_respondida": 37,
-  "ya_procesada": 10
+  "ya_procesada": 10,
+  "comentario": 1
  },
- "revisado": "2026-12-30 03:25",
+ "revisado": "2026-12-30 03:30",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2565,7 +2566,8 @@
   "18349441828275238": "2026-12-29",
   "18125741921065638": "2026-12-29",
   "18022027310752962": "2026-12-29",
-  "18101935964252585": "2026-12-29"
+  "18101935964252585": "2026-12-29",
+  "17884020588562511": "2026-12-30"
  },
  "crash": "30/12 01:58 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -3388,22 +3390,30 @@
    }
   },
   "2026-12-30": {
-   "in": 11996,
-   "out": 21647,
-   "llamadas": 20,
-   "cache_w": 99624,
+   "in": 12861,
+   "out": 24906,
+   "llamadas": 22,
+   "cache_w": 132833,
    "cache_r": 232456,
-   "usd": 0.0268,
+   "usd": 0.0327,
    "por_tipo": {
     "dm": {
      "llamadas": 20,
      "usd": 0.0269
+    },
+    "comentario": {
+     "llamadas": 1,
+     "usd": 0.0031
+    },
+    "comentario_dm": {
+     "llamadas": 1,
+     "usd": 0.0028
     }
    }
   }
  },
  "costo_mes": {
-  "2026-12": 5.963
+  "2026-12": 5.969
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3640,7 +3650,8 @@
   "2026-12-26": 25,
   "2026-12-27": 9,
   "2026-12-28": 5,
-  "2026-12-29": 8
+  "2026-12-29": 8,
+  "2026-12-30": 1
  },
  "solicitudes_ok": {
   "other": "2026-12-30 20",
@@ -3654,8 +3665,8 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTE3MzIwMTgyMzU5MjkwMAZDZD": "2026-12-29T20:26:19+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAyNzQ5OTI3MzEwMjM2MwZDZD": "2026-12-29T21:20:50+0000"
  },
- "solicitudes_ts": "2026-12-30T06:20:56+0000",
+ "solicitudes_ts": "2026-12-30T06:31:06+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
- "comentarios_ts": "2026-12-30T06:25:25",
+ "comentarios_ts": "2026-12-30T06:31:06",
  "prueba_ntfy_ok": true
 }

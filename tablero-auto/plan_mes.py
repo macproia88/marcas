@@ -56,9 +56,9 @@ tr.fin td{background:var(--fondo)} tr.hoy td{background:#FFF6D6} tr.sep td{borde
 <div class="fila"><span>Diferencia</span><b id="a-dif">–</b></div>
 <div class="fila"><span>Crecimiento vs 2025 (mismos días)</span><b id="a-crec">–</b></div>
 </div>
-<p class="nota">En la tabla, M = millones. Plan de cada día = venta del mismo día de 2025 × ~1,32, para que el mes cierre en diciembre 2025 × 1,319 (inflación).
-Del 1 al 20 se compara con el mismo día de la semana de 2025; del 21 al 31, con la misma fecha (Navidad y Año Nuevo). El 25/12 está cerrado.
-El viernes 19/12/25 Beccar cerró a la mañana: se usa la mañana real más una tarde normal. Venta total del día (mostrador + apps), de los cierres de Maxi.
+<p class="nota">En la tabla, M = millones. Plan de cada día = venta de la misma fecha de 2025 × 1,319, para que el mes cierre en diciembre 2025 × 1,319 (inflación).
+Cada día se compara con la misma fecha de 2025 (1/12 contra 1/12), con la venta real de ese día. El 25/12 está cerrado.
+Venta total del día (mostrador + apps), de los cierres de Maxi.
 El día de hoy aparece en amarillo y no suma al acumulado hasta que cierra.</p>
 </div>
 <script>

@@ -6,7 +6,9 @@ Uso: python3 tablero-auto/plan_diciembre.py
 """
 import json, pathlib
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-PLAN = json.loads((RAIZ / 'tablero-auto/data/plan_dic_14al31.json').read_text(encoding='utf-8'))
+import sys; sys.path.insert(0, str(RAIZ / 'tablero-auto'))
+from plan_objetivo import planes
+PLAN = planes()
 NOM = {'Florida': 'La Presumida Florida', 'Beccar': 'La Presumida Beccar', 'Paz': 'Pastas Paz'}
 ARCH = {'Florida': 'plan-florida.html', 'Beccar': 'plan-beccar.html', 'Paz': 'plan-paz.html'}
 
@@ -121,7 +123,7 @@ function pintar(real,upd){
   }
   document.getElementById("filas").innerHTML=html;
   if(ult){
-    document.getElementById("acum-tit").textContent=`Acumulado del 14/12 al ${DIAS[ult.getDay()].toLowerCase()} ${String(ult.getDate()).padStart(2,"0")}/12`;
+    document.getElementById("acum-tit").textContent=`Acumulado del 1/12 al ${DIAS[ult.getDay()].toLowerCase()} ${String(ult.getDate()).padStart(2,"0")}/12`;
     document.getElementById("a-plan").textContent=fmt(ap);
     document.getElementById("a-real").textContent=fmt(ar);
     const e=document.getElementById("a-dif"); e.textContent=dif(ar-ap); e.className=ar>=ap?"ok":"no";
@@ -135,7 +137,7 @@ function elegir(L){
   const u=new URL(location.href); u.searchParams.set("local",L); history.replaceState(null,"",u);
   pintarFlanes(); pintarVend();
   if(!DATOS) return;
-  const real={}; for(const x of DATOS.V){ if(x.local===L && x.fecha>="2026-12-14" && x.fecha<="2026-12-31") real[x.fecha]=x.venta; }
+  const real={}; for(const x of DATOS.V){ if(x.local===L && x.fecha>="2026-12-01" && x.fecha<="2026-12-31") real[x.fecha]=x.venta; }
   pintar(real,DATOS.upd);
 }
 let VEND=null;
@@ -162,7 +164,7 @@ function pintarFlanes(){
     `${c(b.cada100_hoy)} flanes cada 100 clientes.<br>El objetivo para los 3 locales es el mismo: <b>${c(FLAN.cada100)} flanes cada 100 clientes</b> (1 de cada 7). `+
     `Acá son <b>${meta} flanes por día</b>.`;
   let ap=0,ar=0,ult=null,html="";
-  for(const [f] of PLAN){
+  for(const [f] of PLAN.filter(x=>x[0]>="2026-12-14")){
     const d=new Date(f+"T12:00:00"), r=real[f], fc=cerro(f,hoy), esHoy=f===hoy&&!fc, cerrado=r!=null&&fc;
     let cls=(d.getDay()===0||d.getDay()===6)?"fin":""; if(esHoy) cls="hoy";
     let v='<span class="vacio">—</span>', df="";

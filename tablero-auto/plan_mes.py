@@ -5,6 +5,12 @@ Uso: python3 tablero-auto/plan_mes.py
 import json, pathlib
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 PLAN = json.loads((RAIZ / 'tablero-auto/data/plan_dic_mes.json').read_text(encoding='utf-8'))
+import sys; sys.path.insert(0, str(RAIZ / 'tablero-auto'))
+from plan_objetivo import planes
+_PO = planes()
+for _L, _m in PLAN.items():
+    _p = dict(_PO[_L])
+    for _x in _m['dias']: _x[3] = _p[_x[0]]
 
 H = r'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8">

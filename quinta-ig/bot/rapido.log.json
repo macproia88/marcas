@@ -2069,10 +2069,11 @@
  "actualizado": "2026-12-29 22:45",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
+  "retomada_nada": 1,
   "ya_respondida": 29,
   "ya_procesada": 7
  },
- "revisado": "2026-12-29 22:45",
+ "revisado": "2026-12-29 22:46",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2348,7 +2349,8 @@
   "4bc513aa9cf7": "2026-12-28",
   "e8684d186c44": "2026-12-29",
   "1a30432b1514": "2026-12-29",
-  "a60f8b150dba": "2026-12-29"
+  "a60f8b150dba": "2026-12-29",
+  "5bd06065bd7b": "2026-12-29"
  },
  "comentarios_resp": {
   "17895326049620045": "2026-12-22",
@@ -3362,12 +3364,12 @@
    }
   },
   "2026-12-29": {
-   "in": 78858,
-   "out": 182623,
-   "llamadas": 183,
+   "in": 79709,
+   "out": 183209,
+   "llamadas": 184,
    "cache_w": 1207079,
-   "cache_r": 1821528,
-   "usd": 0.2683,
+   "cache_r": 1838200,
+   "usd": 0.2688,
    "por_tipo": {
     "dm": {
      "llamadas": 156,
@@ -3378,8 +3380,8 @@
      "usd": 0.0364
     },
     "retomada": {
-     "llamadas": 3,
-     "usd": 0.002
+     "llamadas": 4,
+     "usd": 0.0025
     },
     "comentario_dm": {
      "llamadas": 8,

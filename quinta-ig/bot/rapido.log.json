@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-30": {
-   "enviados": 56,
+   "enviados": 57,
    "nada": 7,
    "errores": 0
   }
@@ -2096,17 +2096,16 @@
   "e2b8570899b4": "3b429a1755c4790e",
   "b8295bef8989": "0fde990e39a5dc4c",
   "f5f2bab79cea": "1ea719b4c19fce22",
-  "854b87f3a017": "31b66f8a67f4cb30"
+  "854b87f3a017": "31b66f8a67f4cb30",
+  "a83be9e1dfa7": "c40bc31a6393ef25"
  },
- "actualizado": "2026-12-30 14:10",
+ "actualizado": "2026-12-30 14:16",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
-  "vacio_tras_limpiar": 1,
-  "ya_respondida": 37,
-  "ya_procesada": 10
+  "ya_procesada": 11,
+  "ya_respondida": 37
  },
- "revisado": "2026-12-30 14:15",
+ "revisado": "2026-12-30 14:16",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3414,16 +3413,16 @@
    }
   },
   "2026-12-30": {
-   "in": 34192,
-   "out": 72476,
-   "llamadas": 72,
+   "in": 34525,
+   "out": 74710,
+   "llamadas": 73,
    "cache_w": 464915,
-   "cache_r": 730577,
-   "usd": 0.1051,
+   "cache_r": 747181,
+   "usd": 0.1064,
    "por_tipo": {
     "dm": {
-     "llamadas": 65,
-     "usd": 0.0923
+     "llamadas": 66,
+     "usd": 0.0936
     },
     "comentario": {
      "llamadas": 4,
@@ -3441,7 +3440,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 6.041
+  "2026-12": 6.042
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3693,7 +3692,7 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTE3MzIwMTgyMzU5MjkwMAZDZD": "2026-12-29T20:26:19+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAyNzQ5OTI3MzEwMjM2MwZDZD": "2026-12-29T21:20:50+0000"
  },
- "solicitudes_ts": "2026-12-30T17:06:00+0000",
+ "solicitudes_ts": "2026-12-30T17:16:28+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
  "comentarios_ts": "2026-12-30T17:15:15",
  "prueba_ntfy_ok": true,
@@ -3705,7 +3704,8 @@
    "b8295bef89",
    "f5f2bab79c",
    "854b87f3a0",
-   "880ec7d0a9"
+   "880ec7d0a9",
+   "a83be9e1df"
   ]
  }
 }

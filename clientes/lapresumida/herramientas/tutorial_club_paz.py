@@ -4,7 +4,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import reel_club as rc
 AZUL, ROJO, CREMA, TX = (28, 45, 110), (210, 40, 45), (250, 251, 255), (30, 40, 70)
-rc.MOSTAZA, rc.MOSTAZA2, rc.CREMA, rc.BORDO, rc.TX = (205, 218, 242), (190, 205, 234), CREMA, AZUL, TX
+rc.MOSTAZA, rc.MOSTAZA2, rc.CREMA, rc.BORDO, rc.TX = (28, 45, 110), (40, 62, 140), CREMA, AZUL, TX
 rc.LOGO_CLUB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo_paz_club_circ.png")
 import tutorial_club as tc
 from PIL import Image, ImageDraw

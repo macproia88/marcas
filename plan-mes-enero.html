@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enero: venta vs inflación</title>
+<style>
+:root{--rojo:#B5473A;--osc:#3B2E2A;--verde:#2F6B2F;--gris:#6b6b6b;--fondo:#FAF5EF}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 10px 24px}
+header{background:var(--rojo);color:#fff;padding:18px 16px 16px}
+header h1{margin:0;font-size:22px} header p{margin:4px 0 0;font-size:14px;opacity:.95}
+.selector{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.selector button{flex:1;min-width:70px;padding:10px 6px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;border:2px solid var(--rojo);background:#fff;color:var(--rojo);border-radius:8px;cursor:pointer}
+.selector button.on{background:var(--rojo);color:#fff}
+.upd{font-size:12px;color:var(--gris);text-align:right;padding:6px 4px 0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.card{border:1px solid #e5ded6;border-radius:10px;padding:10px 12px;background:var(--fondo)}
+.card span{display:block;font-size:12px;color:var(--gris)} .card b{font-size:19px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+th{background:var(--osc);color:#fff;font-size:12px;font-weight:600;padding:8px 5px;text-align:right}
+th:first-child{text-align:left}
+td{padding:8px 5px;border-bottom:1px solid #e5ded6;text-align:right;white-space:nowrap}
+td:first-child{text-align:left;font-weight:600}
+td.g{color:var(--gris);font-size:13px}
+tr.fin td{background:var(--fondo)} tr.hoy td{background:#FFF6D6} tr.sep td{border-top:2px solid var(--osc)}
+.meta{font-weight:700;color:var(--rojo)} .ok{color:var(--verde);font-weight:700} .no{color:var(--rojo);font-weight:700} .vacio{color:#bbb}
+.acum{margin-top:16px;border:2px solid var(--osc);border-radius:10px;overflow:hidden}
+.acum h2{margin:0;background:var(--osc);color:#fff;font-size:15px;padding:9px 12px}
+.acum .fila{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid #e5ded6}
+.acum .fila:last-child{border-bottom:0} .acum .fila b{font-variant-numeric:tabular-nums}
+.nota{font-size:12px;color:var(--gris);margin-top:12px;line-height:1.5}
+@media (max-width:480px){td,th{padding-left:3px;padding-right:3px} td{font-size:13px} td.g{font-size:11px} th{font-size:11px}}
+</style></head><body>
+<div id="lp-upd" style="font:12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;color:#6b6b6b;text-align:right;padding:6px 16px">Última actualización: 30/12/2026 a las 13:36 (hora Argentina)</div>
+
+<header><h1 id="nom">Enero · Los 3 locales</h1><p>Venta día a día contra el plan para empatar la inflación (+31,9% vs enero 2026)</p></header>
+<div class="wrap">
+<div class="selector" id="sel"><button data-l="Total">Los 3</button><button data-l="Florida">Florida</button><button data-l="Beccar">Beccar</button><button data-l="Paz">Paz</button></div>
+<div class="upd" id="upd">Cargando la venta…</div>
+<div class="cards">
+<div class="card"><span>Meta del mes</span><b id="c-meta">–</b></div>
+<div class="card"><span>Vendido en el mes</span><b id="c-vend">–</b></div>
+<div class="card"><span>Falta vender</span><b id="c-falta">–</b></div>
+<div class="card"><span id="c-pdl">Por día que queda</span><b id="c-pd">–</b></div>
+</div>
+<table><thead><tr><th>Día</th><th>2026</th><th>Plan</th><th>Vendimos</th><th>Diferencia</th></tr></thead><tbody id="filas"></tbody></table>
+<div class="acum"><h2 id="acum-tit">Acumulado</h2>
+<div class="fila"><span>Había que vender</span><b id="a-plan">–</b></div>
+<div class="fila"><span>Vendimos</span><b id="a-real">–</b></div>
+<div class="fila"><span>Diferencia</span><b id="a-dif">–</b></div>
+<div class="fila"><span>Crecimiento vs 2026 (días comparados)</span><b id="a-crec">–</b></div>
+</div>
+<p class="nota">En la tabla, M = millones. Meta del mes = enero 2026 × 1,319 (inflación), repartida día a día según lo que se vendió el día comparado de 2026.
+De lunes a viernes se compara con la misma fecha de 2026 (29 contra 29); sábados contra sábados y domingos contra domingos. Los lunes 4, 11, 18 y 25 se comparan con el lunes de 2026 (esa fecha cayó domingo). El 1/1 está cerrado. Paz 4 y 5/1: sin dato del lunes 5/1/2026, se usa el promedio de los otros lunes.
+Venta total del día (mostrador + apps), de los cierres de Maxi.
+El día de hoy aparece en amarillo y no suma al acumulado hasta que cierra.</p>
+</div>
+<script>
+const PL={"Florida": {"meta": 160431708, "ene26": 121631318.01, "k": 1.326822832948011, "dias": [["2027-01-01", "2026-01-01", 0, 0], ["2027-01-02", "2026-01-03", 3597842.8, 4774000], ["2027-01-03", "2026-01-04", 4269181.4, 5664000], ["2027-01-04", "2026-01-05", 4180032.3, 5546000], ["2027-01-05", "2026-01-05", 4180032.3, 5546000], ["2027-01-06", "2026-01-06", 3841031.5, 5096000], ["2027-01-07", "2026-01-07", 4531975.2, 6013000], ["2027-01-08", "2026-01-08", 4553218.0, 6041000], ["2027-01-09", "2026-01-10", 5228843.9, 6938000], ["2027-01-10", "2026-01-11", 3869108.71, 5134000], ["2027-01-11", "2026-01-12", 3770359.7, 5003000], ["2027-01-12", "2026-01-12", 3770359.7, 5003000], ["2027-01-13", "2026-01-13", 3360857.2, 4459000], ["2027-01-14", "2026-01-14", 3745146.7, 4969000], ["2027-01-15", "2026-01-15", 3296423.4, 4374000], ["2027-01-16", "2026-01-17", 3334302.8, 4424000], ["2027-01-17", "2026-01-18", 3293653.8, 4370000], ["2027-01-18", "2026-01-19", 4008335.3, 5318000], ["2027-01-19", "2026-01-19", 4008335.3, 5318000], ["2027-01-20", "2026-01-20", 3661510.9, 4858000], ["2027-01-21", "2026-01-21", 4127625.0, 5477000], ["2027-01-22", "2026-01-22", 4095055.3, 5433000], ["2027-01-23", "2026-01-24", 3852222.5, 5111000], ["2027-01-24", "2026-01-25", 3467156.8, 4600000], ["2027-01-25", "2026-01-26", 3944034.2, 5233000], ["2027-01-26", "2026-01-26", 3944034.2, 5233000], ["2027-01-27", "2026-01-27", 4218637.0, 5597000], ["2027-01-28", "2026-01-28", 4229293.1, 5612000], ["2027-01-29", "2026-01-29", 6316391.0, 8381000], ["2027-01-30", "2026-01-31", 4007596.3, 5317000], ["2027-01-31", "2026-02-01", 4211593.6, 5588000]]}, "Beccar": {"meta": 116701421, "ene26": 88477195.58, "k": 1.3187696003502631, "dias": [["2027-01-01", "2026-01-01", 0, 0], ["2027-01-02", "2026-01-03", 3074905.95, 4055000], ["2027-01-03", "2026-01-04", 3708547.75, 4891000], ["2027-01-04", "2026-01-05", 2507650.5, 3307000], ["2027-01-05", "2026-01-05", 2507650.5, 3307000], ["2027-01-06", "2026-01-06", 2451699.8, 3233000], ["2027-01-07", "2026-01-07", 3274581.05, 4318000], ["2027-01-08", "2026-01-08", 3275477.0, 4320000], ["2027-01-09", "2026-01-10", 3630056.85, 4787000], ["2027-01-10", "2026-01-11", 3060927.6, 4037000], ["2027-01-11", "2026-01-12", 2765398.75, 3647000], ["2027-01-12", "2026-01-12", 2765398.75, 3647000], ["2027-01-13", "2026-01-13", 2298699.5, 3031000], ["2027-01-14", "2026-01-14", 2751295.25, 3628000], ["2027-01-15", "2026-01-15", 2240131.45, 2954000], ["2027-01-16", "2026-01-17", 2283549.75, 3011000], ["2027-01-17", "2026-01-18", 3878536.0, 5115000], ["2027-01-18", "2026-01-19", 3439909.75, 4536000], ["2027-01-19", "2026-01-19", 3439909.75, 4536000], ["2027-01-20", "2026-01-20", 1966028.05, 2593000], ["2027-01-21", "2026-01-21", 2891825.0, 3814000], ["2027-01-22", "2026-01-22", 2769159.5, 3652000], ["2027-01-23", "2026-01-24", 2814286.3, 3711000], ["2027-01-24", "2026-01-25", 3218755.2, 4245000], ["2027-01-25", "2026-01-26", 2550458.9, 3363000], ["2027-01-26", "2026-01-26", 2550458.9, 3363000], ["2027-01-27", "2026-01-27", 2109996.0, 2783000], ["2027-01-28", "2026-01-28", 2842891.4, 3749000], ["2027-01-29", "2026-01-29", 4507044.33, 5944000], ["2027-01-30", "2026-01-31", 3194874.25, 4213000], ["2027-01-31", "2026-02-01", 3722549.5, 4909000]]}, "Paz": {"meta": 104329684, "ene26": 79097561.47, "k": 1.2924678925858264, "dias": [["2027-01-01", "2026-01-01", 0, 0], ["2027-01-02", "2026-01-03", 3075763.02, 3975000], ["2027-01-03", "2026-01-04", 3816761.0, 4933000], ["2027-01-04", "2026-01-05", 2106307, 2722000], ["2027-01-05", "2026-01-05", 2106307, 2722000], ["2027-01-06", "2026-01-06", 1763084.5, 2279000], ["2027-01-07", "2026-01-07", 2403593.6, 3107000], ["2027-01-08", "2026-01-08", 3198374.3, 4134000], ["2027-01-09", "2026-01-10", 3720239.9, 4808000], ["2027-01-10", "2026-01-11", 3252444.5, 4204000], ["2027-01-11", "2026-01-12", 2256755.45, 2917000], ["2027-01-12", "2026-01-12", 2256755.45, 2917000], ["2027-01-13", "2026-01-13", 2079713.1, 2688000], ["2027-01-14", "2026-01-14", 2215991.5, 2864000], ["2027-01-15", "2026-01-15", 2268193.0, 2932000], ["2027-01-16", "2026-01-17", 3111341.0, 4021000], ["2027-01-17", "2026-01-18", 4270131.45, 5519000], ["2027-01-18", "2026-01-19", 2233378.75, 2887000], ["2027-01-19", "2026-01-19", 2233378.75, 2887000], ["2027-01-20", "2026-01-20", 2658250.8, 3436000], ["2027-01-21", "2026-01-21", 2290941.5, 2961000], ["2027-01-22", "2026-01-22", 2271429.65, 2936000], ["2027-01-23", "2026-01-24", 3188284.5, 4121000], ["2027-01-24", "2026-01-25", 3453997.95, 4464000], ["2027-01-25", "2026-01-26", 1828788.0, 2364000], ["2027-01-26", "2026-01-26", 1828788.0, 2364000], ["2027-01-27", "2026-01-27", 2032520.0, 2627000], ["2027-01-28", "2026-01-28", 2295208.1, 2966000], ["2027-01-29", "2026-01-29", 3511744.55, 4539000], ["2027-01-30", "2026-01-31", 3022726.85, 3907000], ["2027-01-31", "2026-02-01", 3970103.35, 5131000]]}};
+const NOMS={Total:"Los 3 locales",Florida:"La Presumida Florida",Beccar:"La Presumida Beccar",Paz:"Pastas Paz"};
+const COR=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"], DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const fmt=n=>"$"+Math.round(n).toLocaleString("es-AR"), mill=n=>"$"+(n/1e6).toLocaleString("es-AR",{minimumFractionDigits:1,maximumFractionDigits:1})+"M";
+const dif=n=>(n>=0?"+":"−")+fmt(Math.abs(n));
+const corto=n=>Math.abs(n)>=1e6?"$"+(n/1e6).toLocaleString("es-AR",{minimumFractionDigits:1,maximumFractionDigits:1})+"M":"$"+Math.round(n/1e3).toLocaleString("es-AR")+" mil";
+const difc=n=>(n>=0?"+":"−")+corto(Math.abs(n));
+const hoyAR=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Argentina/Buenos_Aires"}).format(new Date());
+const horaAR=()=>+new Intl.DateTimeFormat("en-GB",{timeZone:"America/Argentina/Buenos_Aires",hour:"2-digit",hour12:false}).format(new Date());
+const cerro=(f,hoy)=>f<hoy||(f===hoy&&horaAR()>=(new Date(f+"T12:00:00").getDay()===0?14:23));
+let SEL=new URLSearchParams(location.search).get("local")||"Total"; if(!NOMS[SEL]) SEL="Total";
+let DATOS=null;
+function filas(L){ // [fecha, ref, v25, plan, real]
+  const locs=L==="Total"?["Florida","Beccar","Paz"]:[L]; const m={};
+  for(const l of locs) for(const [f,ref,v,p] of PL[l].dias){ if(!m[f]) m[f]={f,ref,v:0,p:0,r:null,n:0};
+    m[f].v+=v; m[f].p+=p; const rr=DATOS&&DATOS.real[l][f]; if(rr!=null){m[f].r=(m[f].r||0)+rr; m[f].n++;} }
+  for(const k in m) if(m[k].n<locs.length) m[k].r=(m[k].n?m[k].r:null), m[k].parcial=m[k].n>0&&m[k].n<locs.length;
+  return {rows:Object.values(m).sort((a,b)=>a.f<b.f?-1:1), meta:locs.reduce((s,l)=>s+PL[l].meta,0)};
+}
+function pintar(){
+  const {rows,meta}=filas(SEL), hoy=hoyAR(); let ap=0,ar=0,av=0,ult=null,vend=0,html="",quedan=0;
+  for(const x of rows){
+    const d=new Date(x.f+"T12:00:00"), rf=new Date(x.ref+"T12:00:00");
+    const fc=cerro(x.f,hoy), cerrado=x.r!=null && fc && !x.parcial, esHoy=x.f===hoy&&!fc;
+    if(x.r!=null) vend+=x.r; if(!cerrado) quedan++;
+    let cls=(d.getDay()===0||d.getDay()===6)?"fin":""; if(esHoy) cls="hoy"; 
+    let v='<span class="vacio">—</span>',df="";
+    if(x.r!=null){ v=corto(x.r)+((esHoy||x.parcial)?'<br><span style="font-size:11px;color:#6b6b6b">'+(x.parcial?"falta un local":"en curso")+'</span>':"");
+      if(cerrado){df=`<span class="${x.r>=x.p?"ok":"no"}">${difc(x.r-x.p)}</span>`; ap+=x.p; ar+=x.r; av+=x.v; ult=d;} }
+    html+=`<tr class="${cls}"><td>${COR[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}/01</td><td class="g">${corto(x.v)}<br>${COR[rf.getDay()]} ${String(rf.getDate()).padStart(2,"0")}/${String(rf.getMonth()+1).padStart(2,"0")}/26</td><td class="meta">${x.p?corto(x.p):"Cerrado"}</td><td>${v}</td><td>${df}</td></tr>`;
+  }
+  document.getElementById("filas").innerHTML=html;
+  document.getElementById("nom").textContent="Enero · "+NOMS[SEL];
+  document.getElementById("c-meta").textContent=mill(meta);
+  document.getElementById("c-vend").textContent=mill(ar);
+  const falta=Math.max(meta-ar,0); document.getElementById("c-falta").textContent=mill(falta);
+  document.getElementById("c-pdl").textContent=`Por día que queda (${quedan} días)`;
+  document.getElementById("c-pd").textContent=quedan?mill(falta/quedan):"–";
+  if(ult){ document.getElementById("acum-tit").textContent=`Acumulado del 1/01 al ${DIAS[ult.getDay()]} ${String(ult.getDate()).padStart(2,"0")}/01`;
+    document.getElementById("a-plan").textContent=fmt(ap); document.getElementById("a-real").textContent=fmt(ar);
+    const e=document.getElementById("a-dif"); e.textContent=dif(ar-ap); e.className=ar>=ap?"ok":"no";
+    const c=document.getElementById("a-crec"); const g=ar/av-1; c.textContent=(g>=0?"+":"")+(g*100).toFixed(1).replace(".",",")+"%"; c.className=g>=0.319?"ok":"no"; }
+  for(const b of document.querySelectorAll("#sel button")) b.classList.toggle("on",b.dataset.l===SEL);
+  const u=new URL(location.href); u.searchParams.set("local",SEL); history.replaceState(null,"",u);
+}
+for(const b of document.querySelectorAll("#sel button")) b.onclick=()=>{SEL=b.dataset.l; pintar();};
+pintar();
+fetch("tablero-auto/data/ventas_diarias.json?t="+Date.now(),{cache:"no-store"}).then(r=>{
+  const lm=r.headers.get("Last-Modified"), t=lm?new Date(lm):new Date();
+  const upd=new Intl.DateTimeFormat("es-AR",{timeZone:"America/Argentina/Buenos_Aires",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(t).replace(",", " a las");
+  return r.json().then(V=>({V,upd}));
+}).then(({V,upd})=>{
+  const real={Florida:{},Beccar:{},Paz:{}}; for(const x of V) if(real[x.local] && x.fecha>="2027-01-01" && x.fecha<="2027-01-31") real[x.local][x.fecha]=x.venta;
+  DATOS={real}; document.getElementById("upd").textContent="Última actualización: "+upd+" (hora Argentina)"; pintar();
+}).catch(()=>{document.getElementById("upd").textContent="No se pudo cargar la venta. Probá recargar la página.";});
+</script>
+<nav id="lp-nav" style="font:13px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;max-width:1180px;margin:24px auto 16px;padding:12px 16px;border-top:1px solid rgba(128,128,128,.35);color:#6b6b6b"><div style="font-weight:600;margin-bottom:4px">Páginas del negocio</div><a href="tablero-presumida-v2.html" style="color:#b85042;text-decoration:none;white-space:nowrap">Tablero La Presumida</a> · <a href="plan-mes.html" style="color:#b85042;text-decoration:none;white-space:nowrap">Diciembre: venta vs inflación</a> · <b style="color:inherit">Enero: venta vs inflación</b> · <a href="plan-enero.html" style="color:#b85042;text-decoration:none;white-space:nowrap">Plan de venta enero (locales)</a> · <a href="mostrador.html" style="color:#b85042;text-decoration:none;white-space:nowrap">Tablero de mostrador</a> · <a href="apps.html" style="color:#b85042;text-decoration:none;white-space:nowrap">Tablero de apps</a> · <a href="tablero-club.html" style="color:#b85042;text-decoration:none;white-space:nowrap">Tablero del club</a> · <a href="reconocimiento.html" style="color:#b85042;text-decoration:none;white-space:nowrap">Agenda de reconocimiento</a> · <a href="ranking-anual.html" style="color:#b85042;text-decoration:none;white-space:nowrap">Ranking del año</a> · <a href="ranking-mostrador.html" style="color:#b85042;text-decoration:none;white-space:nowrap">Ranking de mostrador</a> · <a href="produccion.html" style="color:#b85042;text-decoration:none;white-space:nowrap">Producción por datos</a> · <a href="competencia.html" style="color:#b85042;text-decoration:none;white-space:nowrap">Competencia zona norte</a> · <a href="pedidos.html" style="color:#b85042;text-decoration:none;white-space:nowrap">Pedidos de compras</a> · <a href="https://macproia88.github.io/sel-oct26-presumida/" style="color:#b85042;text-decoration:none;white-space:nowrap">Selección de personal (CVs)</a> · <a href="https://macproia88.github.io/marcas/arca.html" style="color:#b85042;text-decoration:none;white-space:nowrap">Tablero ARCA (con clave)</a></nav>
+</body></html>

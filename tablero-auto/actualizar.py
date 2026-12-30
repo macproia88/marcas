@@ -225,7 +225,7 @@ if __name__ == '__main__':
         print('AVISO: no se armaron los flanes del plan:', e)
     try:  # plan diario para cubrir la inflación del mes: rearma los días que faltan con la venta real
         import runpy, pathlib as _pl
-        for _s in ('plan_mes.py', 'plan_diciembre.py'): runpy.run_path(str(_pl.Path(__file__).resolve().parent / _s), run_name='__main__')
+        for _s in ('plan_mes.py', 'plan_diciembre.py', 'plan_mes_enero.py', 'plan_enero.py'): runpy.run_path(str(_pl.Path(__file__).resolve().parent / _s), run_name='__main__')
     except Exception as e:
         print('AVISO: no se rearmó el plan del mes:', e)
     import nav; nav.main()  # links a las otras páginas del negocio, abajo de cada una

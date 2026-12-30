@@ -4,8 +4,8 @@ Días cerrados: venta de la misma fecha de 2025 × 1,319. Días que faltan: lo q
 import json, pathlib, datetime as dt
 from zoneinfo import ZoneInfo
 D = pathlib.Path(__file__).resolve().parent / 'data'
-def planes():
-    M = json.loads((D / 'plan_dic_mes.json').read_text(encoding='utf-8'))
+def planes(archivo='plan_dic_mes.json'):
+    M = json.loads((D / archivo).read_text(encoding='utf-8'))
     V = json.loads((D / 'ventas_diarias.json').read_text(encoding='utf-8'))
     hoy = dt.datetime.now(ZoneInfo('America/Argentina/Buenos_Aires')).strftime('%Y-%m-%d')
     out = {}

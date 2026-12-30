@@ -675,6 +675,9 @@ def main():
             if not resp: salto("vacio_tras_limpiar"); continue
             post(f"{IG}/messages", recipient=json.dumps({"id": pid}), message=json.dumps({"text": resp[:950]}))
             enviados += 1
+            _pp = log.setdefault("personas", {}); _hp = hashlib.sha256(pid.encode()).hexdigest()[:10]
+            _pp.setdefault(hoy, []); (_hp in _pp[hoy]) or _pp[hoy].append(_hp)
+            for _d in [d for d in _pp if d < (ahora - datetime.timedelta(days=30)).strftime("%Y-%m-%d")]: _pp.pop(_d)
             for f in cuales:
                 try:
                     post(f"{IG}/messages", recipient=json.dumps({"id": pid}),

@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-30": {
-   "enviados": 54,
+   "enviados": 55,
    "nada": 7,
    "errores": 0
   }
@@ -2085,7 +2085,7 @@
   "a4cee018ebed": "c53c7e8949a66688",
   "815f83b756a7": "3f86dda3e71b9570",
   "c613257c6988": "5648cf678aa8a93f",
-  "880ec7d0a9fc": "4a7628537e6fd025",
+  "880ec7d0a9fc": "a67a941eea6390d4",
   "5696485497ba": "327c22192726f1df",
   "1212a2274590": "9590031ba6102915",
   "3af6f880ea30": "c619018156c13b6f",
@@ -2098,14 +2098,13 @@
   "f5f2bab79cea": "1ea719b4c19fce22",
   "854b87f3a017": "84ff901960afffad"
  },
- "actualizado": "2026-12-30 13:47",
+ "actualizado": "2026-12-30 13:51",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
   "ya_respondida": 37,
   "ya_procesada": 11
  },
- "revisado": "2026-12-30 13:50",
+ "revisado": "2026-12-30 13:51",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2150,7 +2149,7 @@
   "2026-12-27": 214,
   "2026-12-28": 118,
   "2026-12-29": 109,
-  "2026-12-30": 48
+  "2026-12-30": 53
  },
  "recordados": {
   "d8f721f71d9d": "2026-12-20",
@@ -3412,16 +3411,16 @@
    }
   },
   "2026-12-30": {
-   "in": 32515,
-   "out": 70048,
-   "llamadas": 68,
+   "in": 33036,
+   "out": 71244,
+   "llamadas": 69,
    "cache_w": 448311,
-   "cache_r": 680765,
-   "usd": 0.1011,
+   "cache_r": 697369,
+   "usd": 0.1019,
    "por_tipo": {
     "dm": {
-     "llamadas": 62,
-     "usd": 0.0887
+     "llamadas": 63,
+     "usd": 0.0895
     },
     "comentario": {
      "llamadas": 4,
@@ -3435,7 +3434,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 6.037
+  "2026-12": 6.038
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3689,7 +3688,7 @@
  },
  "solicitudes_ts": "2026-12-30T16:44:02+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
- "comentarios_ts": "2026-12-30T16:46:16",
+ "comentarios_ts": "2026-12-30T16:52:24",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [
@@ -3698,7 +3697,8 @@
    "e2b8570899",
    "b8295bef89",
    "f5f2bab79c",
-   "854b87f3a0"
+   "854b87f3a0",
+   "880ec7d0a9"
   ]
  }
 }

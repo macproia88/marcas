@@ -2079,10 +2079,11 @@
  "actualizado": "2026-12-30 00:35",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "ya_respondida": 37,
-  "ya_procesada": 7
+  "espera": 1,
+  "ya_procesada": 8,
+  "ya_respondida": 36
  },
- "revisado": "2026-12-30 00:35",
+ "revisado": "2026-12-30 00:36",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3652,6 +3653,6 @@
  },
  "solicitudes_ts": "2026-12-30T03:33:04+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
- "comentarios_ts": "2026-12-30T03:30:26",
+ "comentarios_ts": "2026-12-30T03:36:25",
  "prueba_ntfy_ok": true
 }

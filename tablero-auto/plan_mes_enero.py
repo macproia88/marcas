@@ -63,7 +63,7 @@ tr.fin td{background:var(--fondo)} tr.hoy td{background:#FFF6D6} tr.sep td{borde
 <div class="fila"><span>Crecimiento vs 2026 (días comparados)</span><b id="a-crec">–</b></div>
 </div>
 <p class="nota">En la tabla, M = millones. Meta del mes = enero 2026 × 1,319 (inflación), repartida día a día según lo que se vendió el día comparado de 2026.
-De lunes a viernes se compara con la misma fecha de 2026 (29 contra 29); sábados contra sábados y domingos contra domingos. Los lunes 4, 11, 18 y 25 se comparan con el lunes de 2026 (esa fecha cayó domingo). El 1/1 está cerrado. Paz 4 y 5/1: sin dato del lunes 5/1/2026, se usa el promedio de los otros lunes.
+De lunes a viernes se compara con la misma fecha de 2026 (29 contra 29); sábados contra sábados y domingos contra domingos. Los lunes 4, 11, 18 y 25 se comparan con el lunes de 2026 (esa fecha cayó domingo). El 1/1 está cerrado. Paz 4 y 5/1: Paz no abrió el lunes 5/1/2026, se usa el promedio de los otros lunes de enero.
 Venta total del día (mostrador + apps), de los cierres de Maxi.
 El día de hoy aparece en amarillo y no suma al acumulado hasta que cierra.</p>
 </div>

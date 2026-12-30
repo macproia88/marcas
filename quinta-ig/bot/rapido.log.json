@@ -2089,9 +2089,10 @@
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
   "ya_respondida": 37,
-  "ya_procesada": 11
+  "ya_procesada": 11,
+  "comentario": 1
  },
- "revisado": "2026-12-30 07:39",
+ "revisado": "2026-12-30 07:44",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2571,7 +2572,8 @@
   "18125741921065638": "2026-12-29",
   "18022027310752962": "2026-12-29",
   "18101935964252585": "2026-12-29",
-  "17884020588562511": "2026-12-30"
+  "17884020588562511": "2026-12-30",
+  "18184801510480422": "2026-12-30"
  },
  "crash": "30/12 01:58 TimeoutError línea 1138: return self._sslobj.read(len, buffer)",
  "costo": {
@@ -3671,6 +3673,6 @@
  },
  "solicitudes_ts": "2026-12-30T10:35:00+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
- "comentarios_ts": "2026-12-30T10:39:29",
+ "comentarios_ts": "2026-12-30T10:45:02",
  "prueba_ntfy_ok": true
 }

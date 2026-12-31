@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-30": {
-   "enviados": 89,
+   "enviados": 90,
    "nada": 21,
    "errores": 0
   }
@@ -2112,15 +2112,16 @@
   "a5b043ced5b3": "4de2e11fd8dacaa0",
   "51040413dcdf": "5be227d069dfbaeb",
   "328bf65c2d78": "b25e470df2ff903a",
-  "bec81f0fad8e": "feedf7f65049336c"
+  "bec81f0fad8e": "feedf7f65049336c",
+  "19f012f508fa": "980b71b3f7fb9c3f"
  },
- "actualizado": "2026-12-30 22:10",
+ "actualizado": "2026-12-30 23:57",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
   "ya_respondida": 13,
   "ya_procesada": 2
  },
- "revisado": "2026-12-30 23:56",
+ "revisado": "2026-12-30 23:57",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2165,7 +2166,7 @@
   "2026-12-27": 214,
   "2026-12-28": 118,
   "2026-12-29": 109,
-  "2026-12-30": 82
+  "2026-12-30": 87
  },
  "recordados": {
   "d8f721f71d9d": "2026-12-20",
@@ -3439,16 +3440,16 @@
    }
   },
   "2026-12-30": {
-   "in": 64005,
-   "out": 131058,
-   "llamadas": 136,
-   "cache_w": 988151,
+   "in": 64255,
+   "out": 132987,
+   "llamadas": 137,
+   "cache_w": 1005528,
    "cache_r": 1293198,
-   "usd": 0.2084,
+   "usd": 0.2115,
    "por_tipo": {
     "dm": {
-     "llamadas": 114,
-     "usd": 0.1623
+     "llamadas": 115,
+     "usd": 0.1655
     },
     "comentario": {
      "llamadas": 14,
@@ -3470,7 +3471,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 6.144
+  "2026-12": 6.148
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3725,7 +3726,7 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDE3Mjk4NDE3NTMyNzIwMQZDZD": "2026-12-30T19:54:33+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTg1MTA4MTUxNDYzOTAwMQZDZD": "2026-12-30T20:51:48+0000"
  },
- "solicitudes_ts": "2026-12-31T02:46:28+0000",
+ "solicitudes_ts": "2026-12-31T02:57:31+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
  "comentarios_ts": "2026-12-31T02:56:21",
  "prueba_ntfy_ok": true,
@@ -3755,7 +3756,8 @@
    "51040413dc",
    "328bf65c2d",
    "1269144fa3",
-   "bec81f0fad"
+   "bec81f0fad",
+   "19f012f508"
   ]
  }
 }

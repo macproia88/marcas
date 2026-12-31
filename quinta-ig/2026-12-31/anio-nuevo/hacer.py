@@ -26,7 +26,7 @@ H=[("s1",P("premium-1.jpg"),["Último día del 2026!!","¿Dónde arrancás el a�
    ("s2",L("limpia-02.jpg"),["Enero...","¿en casa o en una quinta?","Respondé esta historia!"],NEG),
    ("s3",P("premium-4.jpg"),["¿Para qué fecha","estás buscando quinta?","Escribinos y te pasamos info"],NEG),
    ("s4",P("premium-8.jpg"),["Enero: quinta para pasar el día","Findes libres: 10, 17, 23, 24, 30 y 31","Etiquetá a tu grupo!"],NEG),
-   ("s5",C("casa-frente-pileta.jpg"),["Última semana libre de la casa","Del 25 al 29 de enero","Escribinos!"],NEG),
+   ("s5",C("casa-pileta-parque.jpg"),["Última semana libre de la casa","Del 25 al 29 de enero","Escribinos!"],NEG),
    ("s6",C("casa-pileta-brindis.jpg"),["Feliz 2027!!","Gracias por este año","Quinta El Florido"],ROJO),
    ("s7",L("limpia-09.jpg"),["¿Ya planeaste enero?","Casa: 25 al 29","Quinta de día: findes libres"],NEG)]
 for n,f,t,c in H:

@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-31": {
-   "enviados": 42,
+   "enviados": 43,
    "nada": 13,
    "errores": 0
   }
@@ -2134,16 +2134,17 @@
   "c19e64eb8d71": "31419321ec446dbc",
   "f6008ff8823b": "ed87c18686598ac6",
   "e3cc50d029f3": "56c29d894b2bdee5",
-  "77de9dcda1f2": "28304993612dd005"
+  "77de9dcda1f2": "28304993612dd005",
+  "a76c29c03f34": "677d2ee0ecacd59b"
  },
- "actualizado": "2026-12-31 19:00",
+ "actualizado": "2026-12-31 20:01",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "ya_respondida": 25,
+  "ya_respondida": 23,
   "ya_procesada": 9,
-  "vieja": 2
+  "vieja": 3
  },
- "revisado": "2026-12-31 20:00",
+ "revisado": "2026-12-31 20:01",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2189,7 +2190,7 @@
   "2026-12-28": 118,
   "2026-12-29": 109,
   "2026-12-30": 87,
-  "2026-12-31": 43
+  "2026-12-31": 48
  },
  "recordados": {
   "bc4d1b994ddd": "2026-12-21",
@@ -3503,16 +3504,16 @@
    }
   },
   "2026-12-31": {
-   "in": 36240,
-   "out": 67001,
-   "llamadas": 75,
-   "cache_w": 623871,
+   "in": 36419,
+   "out": 67755,
+   "llamadas": 76,
+   "cache_w": 641214,
    "cache_r": 675996,
-   "usd": 0.1219,
+   "usd": 0.1244,
    "por_tipo": {
     "dm": {
-     "llamadas": 55,
-     "usd": 0.0815
+     "llamadas": 56,
+     "usd": 0.0841
     },
     "recordatorio": {
      "llamadas": 12,
@@ -3534,7 +3535,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 6.269
+  "2026-12": 6.272
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3792,7 +3793,7 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDE3Mjk4NDE3NTMyNzIwMQZDZD": "2026-12-30T19:54:33+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTg1MTA4MTUxNDYzOTAwMQZDZD": "2026-12-30T20:51:48+0000"
  },
- "solicitudes_ts": "2026-12-31T22:51:18+0000",
+ "solicitudes_ts": "2026-12-31T23:01:56+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
  "comentarios_ts": "2026-12-31T23:00:45",
  "prueba_ntfy_ok": true,
@@ -3846,7 +3847,8 @@
    "c19e64eb8d",
    "f6008ff882",
    "e3cc50d029",
-   "77de9dcda1"
+   "77de9dcda1",
+   "a76c29c03f"
   ]
  }
 }

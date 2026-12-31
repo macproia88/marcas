@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2026-12-31": {
-   "enviados": 7,
+   "enviados": 8,
    "nada": 0,
    "errores": 0
   }
@@ -2117,16 +2117,16 @@
   "7ba31c388a06": "c42fa153d8fd55f0",
   "5eec62353418": "371a8c40eabf7e76",
   "1afa0ce41b83": "37855e7cd2581a0d",
-  "47cb8a7dc513": "023d8bba655dfece"
+  "47cb8a7dc513": "023d8bba655dfece",
+  "cd6fce156cb4": "12ac8e8bcc66d7c8"
  },
- "actualizado": "2026-12-31 11:14",
+ "actualizado": "2026-12-31 11:45",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
   "ya_respondida": 18,
   "ya_procesada": 2
  },
- "revisado": "2026-12-31 11:44",
+ "revisado": "2026-12-31 11:45",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3467,16 +3467,16 @@
    }
   },
   "2026-12-31": {
-   "in": 2424,
-   "out": 6748,
-   "llamadas": 8,
-   "cache_w": 121157,
+   "in": 2703,
+   "out": 8127,
+   "llamadas": 9,
+   "cache_w": 138465,
    "cache_r": 17308,
-   "usd": 0.0189,
+   "usd": 0.0218,
    "por_tipo": {
     "dm": {
-     "llamadas": 7,
-     "usd": 0.0163
+     "llamadas": 8,
+     "usd": 0.0192
     },
     "recordatorio": {
      "llamadas": 1,
@@ -3486,7 +3486,7 @@
   }
  },
  "costo_mes": {
-  "2026-12": 6.167
+  "2026-12": 6.169
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3741,9 +3741,9 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDE3Mjk4NDE3NTMyNzIwMQZDZD": "2026-12-30T19:54:33+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTg1MTA4MTUxNDYzOTAwMQZDZD": "2026-12-30T20:51:48+0000"
  },
- "solicitudes_ts": "2026-12-31T14:34:34+0000",
+ "solicitudes_ts": "2026-12-31T14:45:41+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
- "comentarios_ts": "2026-12-31T14:40:07",
+ "comentarios_ts": "2026-12-31T14:45:50",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [
@@ -3778,7 +3778,8 @@
    "7ba31c388a",
    "5eec623534",
    "1afa0ce41b",
-   "47cb8a7dc5"
+   "47cb8a7dc5",
+   "cd6fce156c"
   ]
  }
 }

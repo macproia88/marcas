@@ -151,8 +151,8 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 146,
-   "nada": 28,
+   "enviados": 148,
+   "nada": 29,
    "errores": 15
   }
  },
@@ -2245,20 +2245,21 @@
   "3e2095aa2a7a": "307c9a44bd188363",
   "c8189f69a6f1": "c78b0d6b6d3ecc82",
   "20211e3d663e": "c1ffd86bd5b3cbc9",
-  "233867a82c33": "f045fd4d78548dc6",
-  "92d95868c58a": "6e592381d58e94d3",
+  "233867a82c33": "33e9d34d58497609",
+  "92d95868c58a": "486b35e9567d3a45",
   "11d45de09399": "b42c286cdc810116",
   "a224abf290a8": "2581dcf0e5011c8c",
-  "c8829814a835": "dd4d5e94ac5409ba"
+  "c8829814a835": "dd4d5e94ac5409ba",
+  "a1b6de62cffb": "08cb433de9c61e0b"
  },
- "actualizado": "2027-01-01 20:01",
+ "actualizado": "2027-01-01 20:06",
  "ultimo_error": "privado comentario HTTPError",
  "motivos": {
-  "espera": 2,
-  "ya_respondida": 35,
+  "espera": 1,
+  "ya_respondida": 33,
   "ya_procesada": 13
  },
- "revisado": "2027-01-01 20:05",
+ "revisado": "2027-01-01 20:06",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2305,7 +2306,7 @@
   "2026-12-29": 109,
   "2026-12-30": 87,
   "2026-12-31": 48,
-  "2027-01-01": 56
+  "2027-01-01": 60
  },
  "recordados": {
   "1747c59a562c": "2026-12-22",
@@ -3785,12 +3786,12 @@
    }
   },
   "2027-01-01": {
-   "in": 184893,
-   "out": 366194,
-   "llamadas": 432,
+   "in": 186083,
+   "out": 368460,
+   "llamadas": 435,
    "cache_w": 932760,
-   "cache_r": 6550942,
-   "usd": 0.3837,
+   "cache_r": 6602965,
+   "usd": 0.3855,
    "por_tipo": {
     "comentario": {
      "llamadas": 130,
@@ -3801,8 +3802,8 @@
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 190,
-     "usd": 0.1782
+     "llamadas": 193,
+     "usd": 0.18
     },
     "comentario_dm": {
      "llamadas": 103,
@@ -3816,7 +3817,7 @@
   }
  },
  "costo_mes": {
-  "2027-01": 0.384
+  "2027-01": 0.386
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3997,7 +3998,7 @@
   "2026-12-29": 20,
   "2026-12-30": 12,
   "2026-12-31": 8,
-  "2027-01-01": 11
+  "2027-01-01": 12
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -4248,7 +4249,8 @@
    "20211e3d66",
    "233867a82c",
    "92d95868c5",
-   "11d45de093"
+   "11d45de093",
+   "a1b6de62cf"
   ]
  },
  "solicitudes_reset_0101": true

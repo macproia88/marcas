@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 49,
+   "enviados": 57,
    "nada": 10,
    "errores": 3
   }
@@ -2166,17 +2166,25 @@
   "a321f6b4396c": "35a4c039e1d705e4",
   "856c2bca517b": "26001d975239431b",
   "3eb9571af7cd": "d20021cce501fe3c",
-  "d93d3bc49325": "e3581fada448f0af",
+  "d93d3bc49325": "54c721a8c9457a57",
   "83d6881028f1": "f32048a0e284c4e9",
-  "b880d5fc7687": "8710a35c3080224e"
+  "b880d5fc7687": "8710a35c3080224e",
+  "92ebc9464c5b": "32123e7c2fb28c56",
+  "afa8bb22a97c": "24470d9eea2028e6",
+  "c8d97186dc55": "3cd0bd7697b91ca7",
+  "5b3d2cd36c3b": "fdfd574633610a4b",
+  "00115cd9b49f": "176abc26457a2eed",
+  "8b9c71139cfc": "b42993b1961ef65d",
+  "741650a6efe8": "0eebfccd086745fd"
  },
- "actualizado": "2027-01-01 13:39",
- "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
+ "actualizado": "2027-01-01 14:00",
+ "ultimo_error": "privado comentario HTTPError",
  "motivos": {
-  "espera": 1,
-  "ya_respondida": 11
+  "ya_respondida": 35,
+  "ya_procesada": 7,
+  "comentario": 8
  },
- "revisado": "2027-01-01 13:39",
+ "revisado": "2027-01-01 14:00",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2687,7 +2695,15 @@
   "18046953641659456": "2027-01-01",
   "18207106369387656": "2027-01-01",
   "18115346702189633": "2027-01-01",
-  "18138574885834611": "2027-01-01"
+  "18138574885834611": "2027-01-01",
+  "17905046730681723": "2027-01-01",
+  "17924171790534762": "2027-01-01",
+  "17984914511923024": "2027-01-01",
+  "18477961360188523": "2027-01-01",
+  "18592630675072797": "2027-01-01",
+  "18154036714561308": "2027-01-01",
+  "18138012238829111": "2027-01-01",
+  "18125635678981926": "2027-01-01"
  },
  "crash": "31/12 18:42 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -3570,28 +3586,28 @@
    }
   },
   "2027-01-01": {
-   "in": 55707,
-   "out": 100599,
-   "llamadas": 133,
-   "cache_w": 429666,
-   "cache_r": 1865677,
-   "usd": 0.1282,
+   "in": 63958,
+   "out": 119024,
+   "llamadas": 157,
+   "cache_w": 464261,
+   "cache_r": 2246218,
+   "usd": 0.1464,
    "por_tipo": {
     "comentario": {
-     "llamadas": 35,
-     "usd": 0.0278
+     "llamadas": 43,
+     "usd": 0.0346
     },
     "recordatorio": {
      "llamadas": 8,
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 62,
-     "usd": 0.0647
+     "llamadas": 70,
+     "usd": 0.0714
     },
     "comentario_dm": {
-     "llamadas": 27,
-     "usd": 0.0144
+     "llamadas": 35,
+     "usd": 0.0191
     },
     "retomada": {
      "llamadas": 1,
@@ -3601,7 +3617,7 @@
   }
  },
  "costo_mes": {
-  "2027-01": 0.128
+  "2027-01": 0.146
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3846,7 +3862,7 @@
   "2026-12-29": 8,
   "2026-12-30": 6,
   "2026-12-31": 1,
-  "2027-01-01": 15
+  "2027-01-01": 16
  },
  "solicitudes_ok": {
   "other": "2027-01-01 20",
@@ -3862,9 +3878,9 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDE3Mjk4NDE3NTMyNzIwMQZDZD": "2026-12-30T19:54:33+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTg1MTA4MTUxNDYzOTAwMQZDZD": "2026-12-30T20:51:48+0000"
  },
- "solicitudes_ts": "2027-01-01T16:34:50+0000",
+ "solicitudes_ts": "2027-01-01T17:00:17+0000",
  "pausa_ig_hasta": "2027-01-01T16:59:58",
- "comentarios_ts": "2027-01-01T16:37:06",
+ "comentarios_ts": "2027-01-01T17:01:19",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [
@@ -3959,7 +3975,13 @@
    "856c2bca51",
    "90046eaa23",
    "d93d3bc493",
-   "83d6881028"
+   "83d6881028",
+   "92ebc9464c",
+   "afa8bb22a9",
+   "c8d97186dc",
+   "5b3d2cd36c",
+   "00115cd9b4",
+   "8b9c71139c"
   ]
  }
 }

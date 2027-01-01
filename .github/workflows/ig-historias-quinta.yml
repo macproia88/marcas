@@ -1,0 +1,21 @@
+name: IG - insights historias quinta
+on:
+  workflow_dispatch:
+  push:
+    paths: ['quinta-ig/metricas/historias.trigger']
+permissions:
+  contents: write
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          export POSTS="$(cat quinta-ig/metricas/historias.trigger | tail -1)"
+          python3 quinta-ig/metricas/historias.py
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add quinta-ig/metricas/historias.json; git commit -m "Insights historias quinta [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

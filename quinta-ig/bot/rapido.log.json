@@ -151,8 +151,8 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 139,
-   "nada": 26,
+   "enviados": 146,
+   "nada": 28,
    "errores": 15
   }
  },
@@ -1706,7 +1706,7 @@
   "13ac965aba92": "53a03f5be7cd48ca",
   "fa0fc16ed3bc": "bdb877e4cb622dde",
   "245e8481db5f": "605653a9e122f582",
-  "0e879ecdac72": "0d2bc20083c27090",
+  "0e879ecdac72": "b264f0a172c4dd6a",
   "c1a0aa7bf7ab": "fdfa426af2e371c9",
   "ecf78c60c6f8": "40b1819b902116f3",
   "1d7d838041ef": "a40b215fbf0f03b9",
@@ -2228,7 +2228,7 @@
   "caf5b2576591": "7518139df5319332",
   "e9fbb89a2b46": "4991c56220fbf34f",
   "34a1c98d9935": "4a53e46100154493",
-  "77597b3c334c": "53a7a02178f05ad2",
+  "77597b3c334c": "b1975233be6abba2",
   "5fceb3b541a8": "7a5a2b3e96f5aec6",
   "204111f8449c": "67eb79a16e18afd7",
   "b7c3ee210312": "abf63355e34e6c93",
@@ -2242,15 +2242,23 @@
   "2c4bb8c30fdf": "c7b1002597fef1dd",
   "f746182e1cad": "b9d7f4d75b8cca59",
   "93fdd10bc089": "b999df3a3ed6f275",
-  "3e2095aa2a7a": "307c9a44bd188363"
+  "3e2095aa2a7a": "307c9a44bd188363",
+  "c8189f69a6f1": "c78b0d6b6d3ecc82",
+  "20211e3d663e": "c1ffd86bd5b3cbc9",
+  "233867a82c33": "f045fd4d78548dc6",
+  "92d95868c58a": "6e592381d58e94d3",
+  "11d45de09399": "b42c286cdc810116",
+  "a224abf290a8": "2581dcf0e5011c8c",
+  "c8829814a835": "dd4d5e94ac5409ba"
  },
- "actualizado": "2027-01-01 19:39",
+ "actualizado": "2027-01-01 20:01",
  "ultimo_error": "privado comentario HTTPError",
  "motivos": {
-  "ya_respondida": 5,
-  "comentario": 3
+  "ya_respondida": 31,
+  "ya_procesada": 10,
+  "comentario": 1
  },
- "revisado": "2027-01-01 19:39",
+ "revisado": "2027-01-01 20:01",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2893,7 +2901,8 @@
   "18121361492165095": "2027-01-01",
   "17996626475859782": "2027-01-01",
   "18125110376051527": "2027-01-01",
-  "17994685341092031": "2027-01-01"
+  "17994685341092031": "2027-01-01",
+  "18142740760644488": "2027-01-01"
  },
  "crash": "31/12 18:42 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -3776,28 +3785,28 @@
    }
   },
   "2027-01-01": {
-   "in": 179933,
-   "out": 355367,
-   "llamadas": 421,
-   "cache_w": 898077,
-   "cache_r": 6394873,
-   "usd": 0.3719,
+   "in": 184893,
+   "out": 366194,
+   "llamadas": 432,
+   "cache_w": 932760,
+   "cache_r": 6550942,
+   "usd": 0.3837,
    "por_tipo": {
     "comentario": {
-     "llamadas": 129,
-     "usd": 0.1156
+     "llamadas": 130,
+     "usd": 0.1186
     },
     "recordatorio": {
      "llamadas": 8,
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 181,
-     "usd": 0.1707
+     "llamadas": 190,
+     "usd": 0.1782
     },
     "comentario_dm": {
-     "llamadas": 102,
-     "usd": 0.0644
+     "llamadas": 103,
+     "usd": 0.0657
     },
     "retomada": {
      "llamadas": 1,
@@ -3807,7 +3816,7 @@
   }
  },
  "costo_mes": {
-  "2027-01": 0.372
+  "2027-01": 0.384
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3988,7 +3997,7 @@
   "2026-12-29": 20,
   "2026-12-30": 12,
   "2026-12-31": 8,
-  "2027-01-01": 10
+  "2027-01-01": 11
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -4053,7 +4062,7 @@
   "2026-12-29": 8,
   "2026-12-30": 6,
   "2026-12-31": 1,
-  "2027-01-01": 25
+  "2027-01-01": 26
  },
  "solicitudes_ok": {
   "other": "2027-01-01 20",
@@ -4062,9 +4071,9 @@
  "solicitudes_upd": {
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTIzMDAzOTM4ODA3MjY2NwZDZD": "2027-01-01T22:39:46+0000"
  },
- "solicitudes_ts": "2027-01-01T22:39:56+0000",
+ "solicitudes_ts": "2027-01-01T23:01:36+0000",
  "pausa_ig_hasta": "2027-01-01T23:00:28",
- "comentarios_ts": "2027-01-01T22:40:28",
+ "comentarios_ts": "2027-01-01T23:02:42",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [
@@ -4234,7 +4243,12 @@
    "9903024fc0",
    "4715d436f6",
    "93fdd10bc0",
-   "3e2095aa2a"
+   "3e2095aa2a",
+   "c8189f69a6",
+   "20211e3d66",
+   "233867a82c",
+   "92d95868c5",
+   "11d45de093"
   ]
  },
  "solicitudes_reset_0101": true

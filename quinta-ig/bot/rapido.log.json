@@ -151,9 +151,9 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 110,
+   "enviados": 113,
    "nada": 16,
-   "errores": 12
+   "errores": 13
   }
  },
  "ultimo": {
@@ -2217,15 +2217,18 @@
   "1f0b8e877106": "2f2c1c1363ec2bd0",
   "22b29071b8d9": "afce8ae140cdcef9",
   "1196612f2aec": "e77b601a0b01aa97",
-  "95cd992bfcaa": "5600092b348dfb0c"
+  "95cd992bfcaa": "5600092b348dfb0c",
+  "8edfd29bc409": "07c94af587407d43",
+  "a181025dcfd7": "a503d68605f0ce4a",
+  "dff51c398aef": "41c56c2b2d415eb3"
  },
- "actualizado": "2027-01-01 17:46",
+ "actualizado": "2027-01-01 18:24",
  "ultimo_error": "privado comentario HTTPError",
  "motivos": {
   "espera": 1,
-  "comentario": 8
+  "comentario": 5
  },
- "revisado": "2027-01-01 17:46",
+ "revisado": "2027-01-01 18:24",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2837,7 +2840,23 @@
   "18127144127280013": "2027-01-01",
   "18110081414533865": "2027-01-01",
   "18134179312657481": "2027-01-01",
-  "18163879051513221": "2027-01-01"
+  "18163879051513221": "2027-01-01",
+  "18127705501995770": "2027-01-01",
+  "18126963437074247": "2027-01-01",
+  "18123337199026787": "2027-01-01",
+  "18009071211041671": "2027-01-01",
+  "18156828085601131": "2027-01-01",
+  "18675528385011274": "2027-01-01",
+  "18122542133272317": "2027-01-01",
+  "18042600299896655": "2027-01-01",
+  "18003191298060110": "2027-01-01",
+  "17908071426477260": "2027-01-01",
+  "18030064043714990": "2027-01-01",
+  "18110269067021842": "2027-01-01",
+  "17990074911124716": "2027-01-01",
+  "18367879120219604": "2027-01-01",
+  "18106982684532172": "2027-01-01",
+  "17974723608212138": "2027-01-01"
  },
  "crash": "31/12 18:42 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -3720,28 +3739,28 @@
    }
   },
   "2027-01-01": {
-   "in": 148669,
-   "out": 290477,
-   "llamadas": 349,
-   "cache_w": 759429,
-   "cache_r": 5285777,
-   "usd": 0.3079,
+   "in": 153685,
+   "out": 302202,
+   "llamadas": 362,
+   "cache_w": 794084,
+   "cache_r": 5476378,
+   "usd": 0.3205,
    "por_tipo": {
     "comentario": {
-     "llamadas": 111,
-     "usd": 0.0959
+     "llamadas": 116,
+     "usd": 0.1009
     },
     "recordatorio": {
      "llamadas": 8,
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 139,
-     "usd": 0.1362
+     "llamadas": 143,
+     "usd": 0.1409
     },
     "comentario_dm": {
-     "llamadas": 90,
-     "usd": 0.0547
+     "llamadas": 94,
+     "usd": 0.0576
     },
     "retomada": {
      "llamadas": 1,
@@ -3751,7 +3770,7 @@
   }
  },
  "costo_mes": {
-  "2027-01": 0.308
+  "2027-01": 0.321
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -4002,19 +4021,10 @@
   "other": "2027-01-01 20",
   "pending": "2027-01-01 20"
  },
- "solicitudes_upd": {
-  "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTkwMzMyMDEzOTM0NDQ2MQZDZD": "2026-12-28T14:33:58+0000",
-  "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAwNzcyNTExODI1Njk1NgZDZD": "2026-12-29T00:27:31+0000",
-  "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI4ODkxOTIwMTY0NTU5MTM3MQZDZD": "2026-12-29T03:09:11+0000",
-  "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTM0MTY1Njg5NjY4MzkzMgZDZD": "2026-12-29T19:24:25+0000",
-  "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTE3MzIwMTgyMzU5MjkwMAZDZD": "2026-12-29T20:26:19+0000",
-  "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDAyNzQ5OTI3MzEwMjM2MwZDZD": "2026-12-29T21:20:50+0000",
-  "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDE3Mjk4NDE3NTMyNzIwMQZDZD": "2026-12-30T19:54:33+0000",
-  "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTg1MTA4MTUxNDYzOTAwMQZDZD": "2026-12-30T20:51:48+0000"
- },
- "solicitudes_ts": "2027-01-01T20:46:27+0000",
- "pausa_ig_hasta": "2027-01-01T21:07:25",
- "comentarios_ts": "2027-01-01T20:47:25",
+ "solicitudes_upd": {},
+ "solicitudes_ts": "2027-01-01T21:24:32+0000",
+ "pausa_ig_hasta": "2027-01-01T21:45:00",
+ "comentarios_ts": "2027-01-01T21:25:00",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [
@@ -4161,7 +4171,11 @@
    "1f0b8e8771",
    "22b29071b8",
    "1196612f2a",
-   "95cd992bfc"
+   "95cd992bfc",
+   "8edfd29bc4",
+   "a181025dcf",
+   "dff51c398a"
   ]
- }
+ },
+ "solicitudes_reset_0101": true
 }

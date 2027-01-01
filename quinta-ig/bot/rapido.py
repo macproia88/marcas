@@ -433,6 +433,9 @@ def main():
         if _c not in log.setdefault("reprocesados", []):
             log["ultimo"].pop(_c, None); log["reprocesados"].append(_c)
     pendientes_bot = {x.get("para_id") for x in leer("responder.json", []) if x.get("estado") == "pendiente"}
+    # 1/1/2027: solicitudes marcadas como vistas mientras Instagram nos frenaba nunca se contestaron. Se revisan de nuevo una vez.
+    if not log.get("solicitudes_reset_0101"):
+        log["solicitudes_upd"] = {}; log["solicitudes_ts"] = "2000-01-01T00:00:00+0000"; log["solicitudes_reset_0101"] = True
     convs = get(f"{IG}/conversations", platform="instagram", limit=50,
                 fields="id,updated_time,participants,messages.limit(12){id,from,message,created_time,story}").get("data", [])
     # Solicitudes de mensaje (gente que no nos sigue): probar la carpeta "other"; si la API no la acepta, se ignora.

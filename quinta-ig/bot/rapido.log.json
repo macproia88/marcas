@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 29,
+   "enviados": 31,
    "nada": 4,
    "errores": 0
   }
@@ -2157,16 +2157,19 @@
   "a977336b5d2f": "2c03626a03e0703c",
   "678025a6a40b": "9a34507674e6751a",
   "01b5d903d22c": "f0c6e8fb589451f2",
-  "9f23a3c50cb6": "dd98a1bdc421d8da"
+  "9f23a3c50cb6": "dd98a1bdc421d8da",
+  "c4f3282e6d4e": "bfcba94ad9533f97",
+  "b880d5fc7687": "c04a85282988074b"
  },
- "actualizado": "2027-01-01 12:44",
+ "actualizado": "2027-01-01 12:45",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "ya_respondida": 36,
-  "ya_procesada": 9,
+  "retomada_nada": 1,
+  "ya_respondida": 35,
+  "ya_procesada": 8,
   "espera": 1
  },
- "revisado": "2027-01-01 12:44",
+ "revisado": "2027-01-01 12:45",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2432,7 +2435,8 @@
   "1b007b74a9f3": "2026-12-29",
   "a34e50abb188": "2026-12-30",
   "1219caea20d7": "2026-12-31",
-  "e06d042df414": "2026-12-31"
+  "e06d042df414": "2026-12-31",
+  "0c7ba0ac6e39": "2027-01-01"
  },
  "comentarios_resp": {
   "18135404017691665": "2026-12-25",
@@ -3541,12 +3545,12 @@
    }
   },
   "2027-01-01": {
-   "in": 29553,
-   "out": 53687,
-   "llamadas": 67,
+   "in": 30201,
+   "out": 55900,
+   "llamadas": 70,
    "cache_w": 343178,
-   "cache_r": 810545,
-   "usd": 0.0808,
+   "cache_r": 862436,
+   "usd": 0.0825,
    "por_tipo": {
     "comentario": {
      "llamadas": 17,
@@ -3557,18 +3561,22 @@
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 33,
-     "usd": 0.0433
+     "llamadas": 35,
+     "usd": 0.0445
     },
     "comentario_dm": {
      "llamadas": 9,
      "usd": 0.0048
+    },
+    "retomada": {
+     "llamadas": 1,
+     "usd": 0.0004
     }
    }
   }
  },
  "costo_mes": {
-  "2027-01": 0.081
+  "2027-01": 0.083
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3912,7 +3920,9 @@
    "a977336b5d",
    "678025a6a4",
    "01b5d903d2",
-   "9f23a3c50c"
+   "9f23a3c50c",
+   "c4f3282e6d",
+   "b880d5fc76"
   ]
  }
 }

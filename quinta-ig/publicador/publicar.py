@@ -184,6 +184,16 @@ def main():
         if not os.path.exists(COLA):
             print("  Sin cola todavía")
             continue
+        # 1/1/2027 (límite de pedidos de Instagram): si no hay nada para publicar ahora, no se consulta a Instagram.
+        try:
+            _h = COLA[:-5] + ".hechos.json"; _hh = json.load(open(_h, encoding="utf-8")) if os.path.exists(_h) else {}
+            _ahora = datetime.datetime.now(ART)
+            if not any(i.get("estado") == "pendiente" and i.get("id") not in _hh and
+                       datetime.datetime.strptime(i["fecha"], "%Y-%m-%d %H:%M").replace(tzinfo=ART) <= _ahora
+                       for i in json.load(open(COLA, encoding="utf-8"))):
+                print("  Nada para publicar ahora"); continue
+        except Exception as e:
+            print("  precheck:", e)
         # Candado: la llave tiene que ser de la cuenta que dice cuentas.json
         try:
             quien = llamar("GET", IG_ID, fields="username").get("username", "")
@@ -258,7 +268,13 @@ def probar():
 def respuestas_clientes():
     """Respuestas automáticas por cliente (cada script controla su propia frecuencia). Hoy: El carpintero3."""
     import glob, subprocess
+    import time
     for script in sorted(glob.glob(os.path.join(REPO, "clientes", "*", "herramientas", "responder.py"))):
+        # 1/1/2027, pedido de Juan: los otros clientes contestan cada 1 hora para dejarle el cupo de Instagram a la quinta
+        marca = "/tmp/resp_" + script.split(os.sep)[-3]
+        if os.path.exists(marca) and time.time() - os.path.getmtime(marca) < 3600:
+            continue
+        open(marca, "w").write(str(time.time()))
         try:
             subprocess.run([sys.executable, script], timeout=240)
         except Exception as e:

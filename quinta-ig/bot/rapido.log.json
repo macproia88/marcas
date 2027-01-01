@@ -151,9 +151,9 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 75,
-   "nada": 14,
-   "errores": 4
+   "enviados": 76,
+   "nada": 15,
+   "errores": 5
   }
  },
  "ultimo": {
@@ -2181,7 +2181,7 @@
   "5961610a20e1": "e84175700294cfc4",
   "bc4cbb060884": "3bc5edd6198f213c",
   "77b4350ddd1e": "d99f071381150264",
-  "309b3f498f16": "71746dd6ad3f8b49",
+  "309b3f498f16": "540b907e46717fb4",
   "1ab03cd5abb2": "3282afbd04fab2b7",
   "e89fefac4498": "ac92ca27dcc12acb",
   "8658a4af9dfe": "35f37d011da50207",
@@ -2192,17 +2192,15 @@
   "4f292a22f19b": "b89fec9b66eb999b",
   "137db1760afb": "cf7e1f8c1f68686d",
   "e1c6b95b593d": "a218bf2743987a52",
-  "359450e52bde": "91a843ce51dc8c23"
+  "359450e52bde": "91a843ce51dc8c23",
+  "d1dca2c2091f": "81e3d7b0450c45bc"
  },
- "actualizado": "2027-01-01 14:40",
- "ultimo_error": "privado comentario HTTPError",
+ "actualizado": "2027-01-01 14:46",
+ "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
-  "ya_respondida": 27,
-  "ya_procesada": 1,
-  "comentario": 8
+  "ya_respondida": 20
  },
- "revisado": "2027-01-01 14:40",
+ "revisado": "2027-01-01 14:46",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3627,12 +3625,12 @@
    }
   },
   "2027-01-01": {
-   "in": 83005,
-   "out": 164637,
-   "llamadas": 204,
+   "in": 84342,
+   "out": 167488,
+   "llamadas": 207,
    "cache_w": 533871,
-   "cache_r": 2994514,
-   "usd": 0.1873,
+   "cache_r": 3046720,
+   "usd": 0.1894,
    "por_tipo": {
     "comentario": {
      "llamadas": 55,
@@ -3643,8 +3641,8 @@
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 94,
-     "usd": 0.0931
+     "llamadas": 97,
+     "usd": 0.0952
     },
     "comentario_dm": {
      "llamadas": 46,
@@ -3658,7 +3656,7 @@
   }
  },
  "costo_mes": {
-  "2027-01": 0.187
+  "2027-01": 0.189
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3920,7 +3918,7 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTg1MTA4MTUxNDYzOTAwMQZDZD": "2026-12-30T20:51:48+0000"
  },
  "solicitudes_ts": "2027-01-01T17:41:10+0000",
- "pausa_ig_hasta": "2027-01-01T17:40:43",
+ "pausa_ig_hasta": "2027-01-01T18:07:09",
  "comentarios_ts": "2027-01-01T17:44:25",
  "prueba_ntfy_ok": true,
  "personas": {
@@ -4038,7 +4036,8 @@
    "4f292a22f1",
    "137db1760a",
    "e1c6b95b59",
-   "359450e52b"
+   "359450e52b",
+   "d1dca2c209"
   ]
  }
 }

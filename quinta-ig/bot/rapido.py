@@ -108,7 +108,7 @@ Además:
 - OTRA QUINTA 24 Y 25 DE DICIEMBRE (lo dijo Juan, vence 2026-12-25): Juan tiene disponible OTRA quinta en General Rodríguez (no es El Florido) para el 24 y 25 de diciembre de 2026, con pileta, parrilla y parque; duermen 10 personas. Precio: $800.000 los 2 días (24 y 25 juntos). Si en esa misma charla ya le dijimos $900.000, no lo cambies ni lo corrijas: si pregunta, decí que Juan le confirma. Si preguntan por la historia "24 y 25 quinta libre", por Nochebuena o Navidad, o por el 24 o el 25, ofrecé esta, pasá el precio y agregá al final, en una línea sola, la marca FOTOS:otra24 para que el sistema mande el video de esa quinta (pileta, parrilla con horno de barro, comedor, metegol, entrepiso con cuchetas, cocina). Podés decir "te paso un video". No inventes otros detalles que no estén acá (camas, baños, etc.): si preguntan, decí que Juan les confirma.
 - CASA MIÉRCOLES 30/12 LIBRE (lo dijo Juan el 27/12, vence 2026-12-30): la CASA está libre el miércoles 30 de diciembre (el 28 y 29 está alquilada, y del 31 en adelante también). Sale $160.000 ese día. Ofrecela solo si preguntan por dormir o por la casa esa semana.
 - PROMO LUNES 28/12 (lo dijo Juan el 26/12, vence 2026-12-28): la QUINTA PARA PASAR EL DÍA el lunes 28 de diciembre sale $150.000, hasta 15 personas. Este precio manda sobre el calculado.
-- FINDE 2 Y 3 DE ENERO (lo dijo Juan el 1/1/2027, vence 2027-01-04): la QUINTA PARA PASAR EL DÍA ya está ALQUILADA el sábado 2 y el domingo 3. Queda libre el LUNES 4 de enero (precio de enero de lunes). Si preguntan por las publicaciones o historias de "se liberó" el sábado o el domingo, decí que ya se ocuparon y ofrecé el lunes 4, corto, y preguntá si se la reservás.
+- FINDE 2 Y 3 DE ENERO (lo dijo Juan el 1/1/2027, vence 2027-01-04): la QUINTA PARA PASAR EL DÍA ya está ALQUILADA el sábado 2 y el domingo 3. Queda libre el LUNES 4 de enero: $150.000, de 10 a 19 h, hasta 15 personas. Si preguntan por las publicaciones o historias de "se liberó" el sábado o el domingo, decí que ya se ocuparon y ofrecé el lunes 4, corto, y preguntá si se la reservás.
 - PRECIOS DE ENERO 2027 DE LA QUINTA PARA PASAR EL DÍA (lo dijo Juan el 27/12, mandan sobre la lista y sobre cualquier otra promo de enero): lunes a jueves $150.000; viernes $175.000; sábados, domingos y feriados $195.000. Siempre hasta 15 personas. No aplica a la casa.
 - PROMO QUINTA DE DÍA (lo dijo Juan, vence 2026-12-23): el miércoles 23/12 ya está ALQUILADA (no la ofrezcas). Si preguntan por el 23, decí que se ocupó y ofrecé otra fecha.
 - PROMO MAÑANA (lo dijo Juan, vence 2026-12-18): para el viernes 18 de diciembre de 2026 ofrecer la QUINTA DE DÍA a $120.000 y la CASA para pasar el día (10 a 19 h) a $140.000. Si preguntan por la historia de "mañana libre desde $140.000", es esto.
@@ -307,6 +307,8 @@ def precio_de(f):
                 l27 = dd.get("lunes a jueves DESDE EL 1/1/2027")
                 if d27 and (es_fer or f.weekday() >= 5): dia = d27
                 elif l27 and f.weekday() <= 3: dia = l27
+            if datetime.date(2027, 1, 1) <= f <= datetime.date(2027, 1, 31):   # lo dijo Juan el 27/12 y lo confirmó el 1/1: enero quinta de día
+                dia = "$195.000" if (es_fer or f.weekday() >= 5) else "$175.000" if f.weekday() == 4 else "$150.000"
             tc = t["casa"]
             fer_c = tc.get("feriados") or tc.get("viernes y feriados")
             vie_c = tc.get("viernes") or tc.get("viernes y feriados")

@@ -151,9 +151,9 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 98,
+   "enviados": 108,
    "nada": 16,
-   "errores": 9
+   "errores": 10
   }
  },
  "ultimo": {
@@ -1027,7 +1027,6 @@
   "27473349074d": "7c447d9550faf57f",
   "96688b546ad0": "0980e7c3ca14436c",
   "8b148f5d72e7": "2d5a9bf7c80fa91d",
-  "5e578fdd9e3c": "01df4cac6f82b4d4",
   "3e95dddbc928": "a0cf7954371255a7",
   "95cbe248b6bf": "0f37f194ab5da038",
   "60dc19020e8c": "ef4a99f69a751399",
@@ -2207,14 +2206,26 @@
   "7dd29ab49da0": "d25210f6aa7b258b",
   "f59bf57e3c24": "a2c1fceaa88973fe",
   "52c06f7aa9c1": "4e568eb3e66a5bb1",
-  "d2aec99429f6": "de164bb843c27fc8"
+  "d2aec99429f6": "de164bb843c27fc8",
+  "1cf3ccf35122": "d8e312c4da6ace35",
+  "b5ee1ee3dc21": "42abff11265e0624",
+  "5cfb46d3db22": "03f428bea3ab0257",
+  "befd939daa56": "4eb9e6dae42e3b97",
+  "fd36f4851dad": "a701ab22d10aa966",
+  "40ab1603bf5a": "1bfde75e5d1db22b",
+  "cb4b381b6f79": "879b6ee52d60f2e3",
+  "1f0b8e877106": "2f2c1c1363ec2bd0",
+  "22b29071b8d9": "afce8ae140cdcef9",
+  "1196612f2aec": "e77b601a0b01aa97"
  },
- "actualizado": "2027-01-01 16:29",
+ "actualizado": "2027-01-01 16:56",
  "ultimo_error": "privado comentario HTTPError",
  "motivos": {
+  "espera": 1,
+  "ya_respondida": 19,
   "comentario": 8
  },
- "revisado": "2027-01-01 16:29",
+ "revisado": "2027-01-01 16:56",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2261,7 +2272,7 @@
   "2026-12-29": 109,
   "2026-12-30": 87,
   "2026-12-31": 48,
-  "2027-01-01": 33
+  "2027-01-01": 43
  },
  "recordados": {
   "1747c59a562c": "2026-12-22",
@@ -2802,7 +2813,15 @@
   "17986327149149287": "2027-01-01",
   "18034860386871992": "2027-01-01",
   "18023240357966441": "2027-01-01",
-  "17923620918346040": "2027-01-01"
+  "17923620918346040": "2027-01-01",
+  "18107986640667841": "2027-01-01",
+  "18122273732522730": "2027-01-01",
+  "18141142679506829": "2027-01-01",
+  "18124715957136489": "2027-01-01",
+  "17985018737918956": "2027-01-01",
+  "18661271656014339": "2027-01-01",
+  "17940358911148006": "2027-01-01",
+  "18175240441465487": "2027-01-01"
  },
  "crash": "31/12 18:42 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -3685,28 +3704,28 @@
    }
   },
   "2027-01-01": {
-   "in": 121272,
-   "out": 237546,
-   "llamadas": 291,
-   "cache_w": 672791,
-   "cache_r": 4367425,
-   "usd": 0.2587,
+   "in": 133760,
+   "out": 259466,
+   "llamadas": 316,
+   "cache_w": 690119,
+   "cache_r": 4783280,
+   "usd": 0.2772,
    "por_tipo": {
     "comentario": {
-     "llamadas": 87,
-     "usd": 0.0749
+     "llamadas": 95,
+     "usd": 0.0814
     },
     "recordatorio": {
      "llamadas": 8,
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 124,
-     "usd": 0.1208
+     "llamadas": 135,
+     "usd": 0.1291
     },
     "comentario_dm": {
-     "llamadas": 71,
-     "usd": 0.0418
+     "llamadas": 77,
+     "usd": 0.0455
     },
     "retomada": {
      "llamadas": 1,
@@ -3716,7 +3735,7 @@
   }
  },
  "costo_mes": {
-  "2027-01": 0.259
+  "2027-01": 0.277
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3961,7 +3980,7 @@
   "2026-12-29": 8,
   "2026-12-30": 6,
   "2026-12-31": 1,
-  "2027-01-01": 20
+  "2027-01-01": 21
  },
  "solicitudes_ok": {
   "other": "2027-01-01 20",
@@ -3977,9 +3996,9 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDE3Mjk4NDE3NTMyNzIwMQZDZD": "2026-12-30T19:54:33+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTg1MTA4MTUxNDYzOTAwMQZDZD": "2026-12-30T20:51:48+0000"
  },
- "solicitudes_ts": "2027-01-01T19:29:59+0000",
- "pausa_ig_hasta": "2027-01-01T19:50:07",
- "comentarios_ts": "2027-01-01T19:30:07",
+ "solicitudes_ts": "2027-01-01T19:57:06+0000",
+ "pausa_ig_hasta": "2027-01-01T20:19:02",
+ "comentarios_ts": "2027-01-01T19:59:02",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [
@@ -4115,7 +4134,17 @@
    "f59bf57e3c",
    "419615c4a7",
    "52c06f7aa9",
-   "d2aec99429"
+   "d2aec99429",
+   "1cf3ccf351",
+   "b5ee1ee3dc",
+   "5cfb46d3db",
+   "befd939daa",
+   "fd36f4851d",
+   "40ab1603bf",
+   "cb4b381b6f",
+   "1f0b8e8771",
+   "22b29071b8",
+   "1196612f2a"
   ]
  }
 }

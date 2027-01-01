@@ -10,7 +10,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 # Pedido de Juan (1/1/2027): revisar DMs cada 7 minutos para no pasar el límite de pedidos de Instagram.
 # El loop del workflow llama cada 60 s; acá salimos si la última vuelta fue hace menos de INTERVALO segundos.
 import time as _t
-_INTERVALO = int(os.environ.get("RAPIDO_INTERVALO", "420"))
+_INTERVALO = int(os.environ.get("RAPIDO_INTERVALO", "60"))
 _MARCA = "/tmp/rapido_ultima_vuelta"
 try:
     if _t.time() - os.path.getmtime(_MARCA) < _INTERVALO: raise SystemExit(0)

@@ -44,3 +44,11 @@ cuántos respondiste y la lista de los que quieren reservar o dejaron teléfono 
 
 
 - No apurar ni presionar al cliente: nada de "conviene reservar cuanto antes", "se llena rápido", "quedan pocas fechas" ni parecidos. Dar la info y dejar que el cliente decida.
+
+
+## PRECIOS Y FECHAS QUE MANDAN (agregado 1/1/2027, lo pidió Juan)
+- Antes de contestar, leé en `quinta-ig/bot/rapido.py` las reglas que dicen "lo dijo Juan" (precios de enero 2027, promos, fechas liberadas o alquiladas). MANDAN sobre `bot.py precios` y sobre cualquier lista vieja.
+- Quinta para pasar el día en enero 2027: lunes a jueves $150.000; viernes $175.000; sábados, domingos y feriados $195.000; hasta 15 personas. NO digas 180 ni 185.
+- El calendario (`quinta.json`) es la única fuente de qué está libre: el sábado 2 y el domingo 3 de enero ya están alquilados. El lunes 4 está libre.
+- En COMENTARIOS públicos nunca des precios ni montos: solo "te escribimos por privado".
+- No mandes respuestas armadas hace más de 1 hora sin volver a mirar el calendario: si una fecha se alquiló en el medio, la respuesta ya no sirve.

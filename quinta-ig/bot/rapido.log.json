@@ -151,9 +151,9 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 88,
+   "enviados": 98,
    "nada": 16,
-   "errores": 6
+   "errores": 7
   }
  },
  "ultimo": {
@@ -1427,7 +1427,7 @@
   "152d1b92afec": "32a0baf558916026",
   "2b5f6fe4666e": "f140b3f739a70697",
   "cc451a4de4f1": "bd9a32f8040cd296",
-  "419615c4a7b2": "c7a03d1159f6c33a",
+  "419615c4a7b2": "8ee43f9a1e590312",
   "5d9de02566c4": "d2be32078223595f",
   "1b7d3ea0d59b": "0a6cf22b016cb11b",
   "f16da7a62580": "f75bfccc59dfe8f1",
@@ -2198,19 +2198,24 @@
   "43830cbc62b0": "e4a1df8d1f2db863",
   "3181466aeb76": "b7eb22d4a5b9f551",
   "75e9267ba5fd": "4ebbe8e01c37a78b",
-  "ab8995f07274": "f54a4c7b7528ee17",
-  "6757c6315058": "8292b64f1a0c0e1a",
-  "c26b3e462f0c": "c2644d7f881d2a53",
-  "c3642a9b517a": "6867b586142ed278",
-  "a9e7b36dbfed": "4a28bb9b0aa4b9fb"
+  "ab8995f07274": "2c6b355b1a5727bc",
+  "c26b3e462f0c": "5a1a594c34e00943",
+  "c3642a9b517a": "4494d71c1b176218",
+  "a9e7b36dbfed": "4a28bb9b0aa4b9fb",
+  "36efe0866b46": "174a9b7f9dc42e81",
+  "e127ae6ea3bf": "94927082433d189b",
+  "7dd29ab49da0": "d25210f6aa7b258b",
+  "f59bf57e3c24": "a2c1fceaa88973fe",
+  "52c06f7aa9c1": "4e568eb3e66a5bb1",
+  "d2aec99429f6": "de164bb843c27fc8"
  },
- "actualizado": "2027-01-01 15:07",
+ "actualizado": "2027-01-01 15:29",
  "ultimo_error": "privado comentario HTTPError",
  "motivos": {
-  "espera": 1,
+  "ya_respondida": 1,
   "comentario": 8
  },
- "revisado": "2027-01-01 15:07",
+ "revisado": "2027-01-01 15:29",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2257,7 +2262,7 @@
   "2026-12-29": 109,
   "2026-12-30": 87,
   "2026-12-31": 48,
-  "2027-01-01": 23
+  "2027-01-01": 33
  },
  "recordados": {
   "1747c59a562c": "2026-12-22",
@@ -2760,7 +2765,15 @@
   "18139935193666663": "2027-01-01",
   "18135629395880989": "2027-01-01",
   "18045937808852914": "2027-01-01",
-  "18126271018976780": "2027-01-01"
+  "18126271018976780": "2027-01-01",
+  "18134274793888690": "2027-01-01",
+  "18061990460805895": "2027-01-01",
+  "18089051954706581": "2027-01-01",
+  "17902162497414656": "2027-01-01",
+  "18671537407044396": "2027-01-01",
+  "18508227838129936": "2027-01-01",
+  "18138922411749606": "2027-01-01",
+  "18127581181945007": "2027-01-01"
  },
  "crash": "31/12 18:42 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -3643,28 +3656,28 @@
    }
   },
   "2027-01-01": {
-   "in": 96873,
-   "out": 188491,
-   "llamadas": 236,
-   "cache_w": 568676,
-   "cache_r": 3516581,
-   "usd": 0.2102,
+   "in": 108494,
+   "out": 208713,
+   "llamadas": 262,
+   "cache_w": 603481,
+   "cache_r": 3934236,
+   "usd": 0.23,
    "por_tipo": {
     "comentario": {
-     "llamadas": 63,
-     "usd": 0.0532
+     "llamadas": 71,
+     "usd": 0.0602
     },
     "recordatorio": {
      "llamadas": 8,
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 111,
-     "usd": 0.1062
+     "llamadas": 122,
+     "usd": 0.1153
     },
     "comentario_dm": {
-     "llamadas": 53,
-     "usd": 0.0296
+     "llamadas": 60,
+     "usd": 0.0333
     },
     "retomada": {
      "llamadas": 1,
@@ -3674,7 +3687,7 @@
   }
  },
  "costo_mes": {
-  "2027-01": 0.21
+  "2027-01": 0.23
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3854,7 +3867,7 @@
   "2026-12-29": 20,
   "2026-12-30": 12,
   "2026-12-31": 8,
-  "2027-01-01": 3
+  "2027-01-01": 4
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -3919,7 +3932,7 @@
   "2026-12-29": 8,
   "2026-12-30": 6,
   "2026-12-31": 1,
-  "2027-01-01": 18
+  "2027-01-01": 19
  },
  "solicitudes_ok": {
   "other": "2027-01-01 20",
@@ -3935,9 +3948,9 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDE3Mjk4NDE3NTMyNzIwMQZDZD": "2026-12-30T19:54:33+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTg1MTA4MTUxNDYzOTAwMQZDZD": "2026-12-30T20:51:48+0000"
  },
- "solicitudes_ts": "2027-01-01T18:07:30+0000",
- "pausa_ig_hasta": "2027-01-01T18:29:12",
- "comentarios_ts": "2027-01-01T18:09:12",
+ "solicitudes_ts": "2027-01-01T18:29:34+0000",
+ "pausa_ig_hasta": "2027-01-01T18:51:20",
+ "comentarios_ts": "2027-01-01T18:31:20",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [
@@ -4066,7 +4079,14 @@
    "6757c63150",
    "c26b3e462f",
    "c3642a9b51",
-   "a9e7b36dbf"
+   "a9e7b36dbf",
+   "36efe0866b",
+   "e127ae6ea3",
+   "7dd29ab49d",
+   "f59bf57e3c",
+   "419615c4a7",
+   "52c06f7aa9",
+   "d2aec99429"
   ]
  }
 }

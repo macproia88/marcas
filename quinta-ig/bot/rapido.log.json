@@ -151,9 +151,9 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 108,
+   "enviados": 110,
    "nada": 16,
-   "errores": 11
+   "errores": 12
   }
  },
  "ultimo": {
@@ -2212,19 +2212,20 @@
   "5cfb46d3db22": "03f428bea3ab0257",
   "befd939daa56": "4eb9e6dae42e3b97",
   "fd36f4851dad": "a701ab22d10aa966",
-  "40ab1603bf5a": "1bfde75e5d1db22b",
+  "40ab1603bf5a": "c791b13c5c794b1f",
   "cb4b381b6f79": "879b6ee52d60f2e3",
   "1f0b8e877106": "2f2c1c1363ec2bd0",
   "22b29071b8d9": "afce8ae140cdcef9",
-  "1196612f2aec": "e77b601a0b01aa97"
+  "1196612f2aec": "e77b601a0b01aa97",
+  "95cd992bfcaa": "5600092b348dfb0c"
  },
- "actualizado": "2027-01-01 17:19",
+ "actualizado": "2027-01-01 17:46",
  "ultimo_error": "privado comentario HTTPError",
  "motivos": {
-  "ya_respondida": 2,
+  "espera": 1,
   "comentario": 8
  },
- "revisado": "2027-01-01 17:19",
+ "revisado": "2027-01-01 17:46",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2271,7 +2272,7 @@
   "2026-12-29": 109,
   "2026-12-30": 87,
   "2026-12-31": 48,
-  "2027-01-01": 43
+  "2027-01-01": 47
  },
  "recordados": {
   "1747c59a562c": "2026-12-22",
@@ -2828,7 +2829,15 @@
   "18103130561189209": "2027-01-01",
   "17890600413513454": "2027-01-01",
   "18462809230121668": "2027-01-01",
-  "18130446622700642": "2027-01-01"
+  "18130446622700642": "2027-01-01",
+  "18008453930798067": "2027-01-01",
+  "18112971986199454": "2027-01-01",
+  "18136410340843197": "2027-01-01",
+  "18090064709334962": "2027-01-01",
+  "18127144127280013": "2027-01-01",
+  "18110081414533865": "2027-01-01",
+  "18134179312657481": "2027-01-01",
+  "18163879051513221": "2027-01-01"
  },
  "crash": "31/12 18:42 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -3711,28 +3720,28 @@
    }
   },
   "2027-01-01": {
-   "in": 140129,
-   "out": 271751,
-   "llamadas": 331,
-   "cache_w": 724774,
-   "cache_r": 5008538,
-   "usd": 0.2906,
+   "in": 148669,
+   "out": 290477,
+   "llamadas": 349,
+   "cache_w": 759429,
+   "cache_r": 5285777,
+   "usd": 0.3079,
    "por_tipo": {
     "comentario": {
-     "llamadas": 103,
-     "usd": 0.0884
+     "llamadas": 111,
+     "usd": 0.0959
     },
     "recordatorio": {
      "llamadas": 8,
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 136,
-     "usd": 0.1317
+     "llamadas": 139,
+     "usd": 0.1362
     },
     "comentario_dm": {
-     "llamadas": 83,
-     "usd": 0.0493
+     "llamadas": 90,
+     "usd": 0.0547
     },
     "retomada": {
      "llamadas": 1,
@@ -3742,7 +3751,7 @@
   }
  },
  "costo_mes": {
-  "2027-01": 0.291
+  "2027-01": 0.308
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3922,7 +3931,7 @@
   "2026-12-29": 20,
   "2026-12-30": 12,
   "2026-12-31": 8,
-  "2027-01-01": 4
+  "2027-01-01": 5
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -3987,7 +3996,7 @@
   "2026-12-29": 8,
   "2026-12-30": 6,
   "2026-12-31": 1,
-  "2027-01-01": 21
+  "2027-01-01": 22
  },
  "solicitudes_ok": {
   "other": "2027-01-01 20",
@@ -4003,9 +4012,9 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDE3Mjk4NDE3NTMyNzIwMQZDZD": "2026-12-30T19:54:33+0000",
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTg1MTA4MTUxNDYzOTAwMQZDZD": "2026-12-30T20:51:48+0000"
  },
- "solicitudes_ts": "2027-01-01T20:19:38+0000",
- "pausa_ig_hasta": "2027-01-01T20:39:44",
- "comentarios_ts": "2027-01-01T20:19:44",
+ "solicitudes_ts": "2027-01-01T20:46:27+0000",
+ "pausa_ig_hasta": "2027-01-01T21:07:25",
+ "comentarios_ts": "2027-01-01T20:47:25",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [
@@ -4151,7 +4160,8 @@
    "cb4b381b6f",
    "1f0b8e8771",
    "22b29071b8",
-   "1196612f2a"
+   "1196612f2a",
+   "95cd992bfc"
   ]
  }
 }

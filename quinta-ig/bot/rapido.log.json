@@ -151,9 +151,9 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 48,
-   "nada": 9,
-   "errores": 2
+   "enviados": 49,
+   "nada": 10,
+   "errores": 3
   }
  },
  "ultimo": {
@@ -1589,7 +1589,7 @@
   "6f470433e48b": "c573b42675fcd878",
   "08a8d05038f9": "ff2fc2e742c243d3",
   "5a1c6c1f45aa": "c96c4789170178cb",
-  "847b6a60f7b6": "4119098267924863",
+  "847b6a60f7b6": "e44750752858b4f2",
   "bf756a89ebe2": "f4a2d1e69e93966c",
   "1d4015eeabf4": "c832401f3b15b789",
   "16549c5d2796": "31c91ad651709ef2",
@@ -2162,8 +2162,7 @@
   "b9b1a726e9f6": "e8eb5fd3cf4d5210",
   "7853e79f769e": "3c7e27613fd1981c",
   "e1974952a8d0": "600e28bce81a8297",
-  "b40e3e168f8a": "223881a6e91e4ed8",
-  "741650a6efe8": "9c7c28ae3607b6ba",
+  "b40e3e168f8a": "4eca030b9119cd16",
   "a321f6b4396c": "35a4c039e1d705e4",
   "856c2bca517b": "26001d975239431b",
   "3eb9571af7cd": "d20021cce501fe3c",
@@ -2171,14 +2170,13 @@
   "83d6881028f1": "f32048a0e284c4e9",
   "b880d5fc7687": "8710a35c3080224e"
  },
- "actualizado": "2027-01-01 13:34",
- "ultimo_error": "privado comentario HTTPError",
+ "actualizado": "2027-01-01 13:39",
+ "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "ya_respondida": 26,
-  "ya_procesada": 6,
-  "comentario": 8
+  "espera": 1,
+  "ya_respondida": 11
  },
- "revisado": "2027-01-01 13:34",
+ "revisado": "2027-01-01 13:39",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3572,12 +3570,12 @@
    }
   },
   "2027-01-01": {
-   "in": 54502,
-   "out": 98507,
-   "llamadas": 130,
+   "in": 55707,
+   "out": 100599,
+   "llamadas": 133,
    "cache_w": 429666,
-   "cache_r": 1813786,
-   "usd": 0.1265,
+   "cache_r": 1865677,
+   "usd": 0.1282,
    "por_tipo": {
     "comentario": {
      "llamadas": 35,
@@ -3588,8 +3586,8 @@
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 59,
-     "usd": 0.063
+     "llamadas": 62,
+     "usd": 0.0647
     },
     "comentario_dm": {
      "llamadas": 27,
@@ -3603,7 +3601,7 @@
   }
  },
  "costo_mes": {
-  "2027-01": 0.127
+  "2027-01": 0.128
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3783,7 +3781,7 @@
   "2026-12-29": 20,
   "2026-12-30": 12,
   "2026-12-31": 8,
-  "2027-01-01": 1
+  "2027-01-01": 2
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -3865,7 +3863,7 @@
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTg1MTA4MTUxNDYzOTAwMQZDZD": "2026-12-30T20:51:48+0000"
  },
  "solicitudes_ts": "2027-01-01T16:34:50+0000",
- "pausa_ig_hasta": "2027-01-01T16:34:25",
+ "pausa_ig_hasta": "2027-01-01T16:59:58",
  "comentarios_ts": "2027-01-01T16:37:06",
  "prueba_ntfy_ok": true,
  "personas": {

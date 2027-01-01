@@ -151,8 +151,8 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 18,
-   "nada": 2,
+   "enviados": 19,
+   "nada": 3,
    "errores": 0
   }
  },
@@ -2145,19 +2145,21 @@
   "b0300f969228": "27e4ca3410a36bc7",
   "a941edccaa5e": "07880cbd67be5a03",
   "59fcc67d17bb": "116bcbe0a98fda68",
-  "ca86044efa9f": "d3b13faa183fe438",
+  "ca86044efa9f": "a603d2d3c7c07303",
   "6f9d226f4eb5": "220a030883369451",
   "9eb4483c5635": "75a25253e6a99bc5",
-  "66a77e201acb": "60a88b57af09cd44"
+  "66a77e201acb": "60a88b57af09cd44",
+  "62f11114d451": "3f0a2d2d8215fd73"
  },
- "actualizado": "2027-01-01 12:23",
+ "actualizado": "2027-01-01 12:26",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 3,
   "ya_respondida": 33,
-  "ya_procesada": 9
+  "ya_procesada": 9,
+  "espera": 1,
+  "comentario": 1
  },
- "revisado": "2027-01-01 12:25",
+ "revisado": "2027-01-01 12:26",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2643,7 +2645,8 @@
   "17931948603444644": "2027-01-01",
   "18125146936972400": "2027-01-01",
   "18105893048431395": "2027-01-01",
-  "18115310375213132": "2027-01-01"
+  "18115310375213132": "2027-01-01",
+  "17923074543549309": "2027-01-01"
  },
  "crash": "31/12 18:42 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -3526,34 +3529,34 @@
    }
   },
   "2027-01-01": {
-   "in": 20718,
-   "out": 33459,
-   "llamadas": 42,
+   "in": 22232,
+   "out": 35608,
+   "llamadas": 46,
    "cache_w": 325880,
-   "cache_r": 395412,
-   "usd": 0.0635,
+   "cache_r": 464601,
+   "usd": 0.0654,
    "por_tipo": {
     "comentario": {
-     "llamadas": 11,
-     "usd": 0.0067
+     "llamadas": 12,
+     "usd": 0.0072
     },
     "recordatorio": {
      "llamadas": 8,
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 20,
-     "usd": 0.0344
+     "llamadas": 22,
+     "usd": 0.0353
     },
     "comentario_dm": {
-     "llamadas": 3,
-     "usd": 0.0016
+     "llamadas": 4,
+     "usd": 0.0021
     }
    }
   }
  },
  "costo_mes": {
-  "2027-01": 0.064
+  "2027-01": 0.065
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3797,7 +3800,7 @@
   "2026-12-29": 8,
   "2026-12-30": 6,
   "2026-12-31": 1,
-  "2027-01-01": 3
+  "2027-01-01": 4
  },
  "solicitudes_ok": {
   "other": "2027-01-01 20",
@@ -3815,7 +3818,7 @@
  },
  "solicitudes_ts": "2027-01-01T15:21:32+0000",
  "pausa_ig_hasta": "2026-12-28T23:45:16",
- "comentarios_ts": "2027-01-01T15:21:54",
+ "comentarios_ts": "2027-01-01T15:27:06",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [

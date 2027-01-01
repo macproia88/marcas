@@ -36,7 +36,7 @@ jobs:
               git commit -qm "Reloj: publicador y bot [skip ci]"
               for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 5; done
             fi
-            sleep 300
+            sleep 420
           done
       - name: Relanzarse
         if: always()

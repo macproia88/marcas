@@ -7,6 +7,15 @@ El repo y los logs de Actions son públicos: acá nunca se imprimen mensajes, no
 Los comentarios de publicaciones los sigue contestando el bot de cada 3 horas."""
 import random, re, os, json, base64, datetime, hashlib, urllib.request, urllib.parse, urllib.error
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+# Pedido de Juan (1/1/2027): revisar DMs cada 7 minutos para no pasar el límite de pedidos de Instagram.
+# El loop del workflow llama cada 60 s; acá salimos si la última vuelta fue hace menos de INTERVALO segundos.
+import time as _t
+_INTERVALO = int(os.environ.get("RAPIDO_INTERVALO", "420"))
+_MARCA = "/tmp/rapido_ultima_vuelta"
+try:
+    if _t.time() - os.path.getmtime(_MARCA) < _INTERVALO: raise SystemExit(0)
+except FileNotFoundError: pass
+open(_MARCA, "w").write(str(_t.time()))
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 IG = "17841454960836233"; YO = "quintaelflorido"; API = "https://graph.facebook.com/v23.0"

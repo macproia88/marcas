@@ -151,7 +151,7 @@
    "errores": 21
   },
   "2027-01-02": {
-   "enviados": 1,
+   "enviados": 2,
    "nada": 0,
    "errores": 0
   }
@@ -2257,7 +2257,7 @@
   "92e557d550b6": "c7dc4026c78eb26f",
   "159e655ac724": "1f49982e80bb302f",
   "5ffd4ab48f36": "5502a6bb4b70e694",
-  "1e4354bd8fe8": "e70d5f079bbae326",
+  "1e4354bd8fe8": "ff565fee5502cc64",
   "a3e57b866b78": "e85e301df971e010",
   "f9409a3bf4ab": "e99b4b0393f3cb57",
   "ff9878d5fba5": "7ddb917d3d8c559b",
@@ -2272,16 +2272,17 @@
   "5c94c9a47760": "ec88ef925674a2f4",
   "0ac73f8b3b00": "bcb4613a45218342",
   "ba4adb1e13ee": "9716ba0791448db8",
-  "c8d9b6076eec": "daba974e46b25be9"
+  "c8d9b6076eec": "daba974e46b25be9",
+  "6bcae4c23743": "ac04711cdb26463f"
  },
- "actualizado": "2027-01-02 00:00",
+ "actualizado": "2027-01-02 00:09",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
-  "ya_respondida": 38,
-  "ya_procesada": 11
+  "vacio_tras_limpiar": 1,
+  "ya_respondida": 37,
+  "ya_procesada": 10
  },
- "revisado": "2027-01-02 00:08",
+ "revisado": "2027-01-02 00:09",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3774,12 +3775,12 @@
    }
   },
   "2027-01-02": {
-   "in": 1997,
-   "out": 3001,
-   "llamadas": 3,
-   "cache_w": 34543,
-   "cache_r": 17271,
-   "usd": 0.0062,
+   "in": 3579,
+   "out": 4571,
+   "llamadas": 5,
+   "cache_w": 51814,
+   "cache_r": 34542,
+   "usd": 0.0095,
    "por_tipo": {
     "retomada": {
      "llamadas": 1,
@@ -3792,12 +3793,16 @@
     "comentario_dm": {
      "llamadas": 1,
      "usd": 0.0006
+    },
+    "dm": {
+     "llamadas": 2,
+     "usd": 0.0033
     }
    }
   }
  },
  "costo_mes": {
-  "2027-01": 0.49
+  "2027-01": 0.494
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3978,7 +3983,8 @@
   "2026-12-29": 20,
   "2026-12-30": 12,
   "2026-12-31": 8,
-  "2027-01-01": 22
+  "2027-01-01": 22,
+  "2027-01-02": 1
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -4256,6 +4262,9 @@
    "77407d1fb3",
    "c1268893f2",
    "ba4adb1e13"
+  ],
+  "2027-01-02": [
+   "6bcae4c237"
   ]
  },
  "solicitudes_reset_0101": true

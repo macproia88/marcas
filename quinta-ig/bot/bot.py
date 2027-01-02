@@ -96,11 +96,15 @@ elif modo == "enviar":
     import hashlib
     lista = leer_json("responder.json", [])
     env = leer_json("enviados.json", {})
+    privados_esta_vuelta = 0
     for x in lista:
         if x.get("estado") != "pendiente": continue
         dest = x.get("para_id") or x.get("comment_id")
         clave = hashlib.sha256(f"{x['tipo']}|{dest}|{x['texto']}".encode()).hexdigest()[:16]
         if clave in env: continue
+        if x["tipo"] == "privado":   # de a 8 por vuelta para no pasar el límite de pedidos de Instagram (1/1/2027)
+            if privados_esta_vuelta >= 8: continue
+            privados_esta_vuelta += 1
         # Último control justo antes de mandar: si Juan ya contestó a mano, no mandamos nada.
         try:
             if x["tipo"] == "dm" and not x.get("seguimiento"):

@@ -151,7 +151,7 @@
    "errores": 21
   },
   "2027-01-02": {
-   "enviados": 11,
+   "enviados": 13,
    "nada": 1,
    "errores": 5
   }
@@ -2278,15 +2278,17 @@
   "69afd7640c87": "6ba75253aa4328ad",
   "976a53a334f4": "3d2dedd983bc4d7c",
   "c8267f422533": "6e9ce2c76799032c",
-  "444402acdd48": "b40c56cacb5691eb"
+  "444402acdd48": "b40c56cacb5691eb",
+  "d174960ef9b9": "b8ebe16fc09eafab",
+  "363f1f0f9850": "5d6a56b5715770cc"
  },
- "actualizado": "2027-01-02 03:20",
+ "actualizado": "2027-01-02 03:41",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
-  "ya_respondida": 5
+  "ya_respondida": 47,
+  "ya_procesada": 1
  },
- "revisado": "2027-01-02 03:20",
+ "revisado": "2027-01-02 03:41",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3783,12 +3785,12 @@
    }
   },
   "2027-01-02": {
-   "in": 13515,
-   "out": 23821,
-   "llamadas": 25,
-   "cache_w": 259069,
-   "cache_r": 172710,
-   "usd": 0.0474,
+   "in": 15031,
+   "out": 25336,
+   "llamadas": 27,
+   "cache_w": 276340,
+   "cache_r": 189981,
+   "usd": 0.0506,
    "por_tipo": {
     "retomada": {
      "llamadas": 1,
@@ -3803,14 +3805,14 @@
      "usd": 0.0042
     },
     "dm": {
-     "llamadas": 17,
-     "usd": 0.0297
+     "llamadas": 19,
+     "usd": 0.0329
     }
    }
   }
  },
  "costo_mes": {
-  "2027-01": 0.532
+  "2027-01": 0.535
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -4067,9 +4069,9 @@
  "solicitudes_upd": {
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTIzMDAzOTM4ODA3MjY2NwZDZD": "2027-01-01T22:39:46+0000"
  },
- "solicitudes_ts": "2027-01-02T06:20:57+0000",
+ "solicitudes_ts": "2027-01-02T06:41:28+0000",
  "pausa_ig_hasta": "2027-01-02T06:41:02",
- "comentarios_ts": "2027-01-02T06:21:02",
+ "comentarios_ts": "2027-01-02T06:41:45",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [
@@ -4278,7 +4280,9 @@
    "69afd7640c",
    "976a53a334",
    "c8267f4225",
-   "444402acdd"
+   "444402acdd",
+   "d174960ef9",
+   "363f1f0f98"
   ]
  },
  "solicitudes_reset_0101": true

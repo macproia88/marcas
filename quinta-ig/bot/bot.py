@@ -109,7 +109,7 @@ elif modo == "enviar":
                 if ult and (ult.get("from") or {}).get("username") == YO:
                     env[clave] = {"estado": "salteado", "motivo": "ya respondió Juan", "hora": ahora.strftime("%d/%m %H:%M")}
                     guardar_json(env, "enviados.json"); continue
-            else:
+            elif x["tipo"] == "comentario":
                 rs = get(f"{x['comment_id']}", fields="replies{username}").get("replies", {}).get("data", [])
                 if any(r.get("username") == YO for r in rs):
                     env[clave] = {"estado": "salteado", "motivo": "comentario ya respondido", "hora": ahora.strftime("%d/%m %H:%M")}
@@ -119,6 +119,8 @@ elif modo == "enviar":
         try:
             if x["tipo"] == "dm":
                 post(f"{IG}/messages", recipient=json.dumps({"id": x["para_id"]}), message=json.dumps({"text": x["texto"]}))
+            elif x["tipo"] == "privado":   # respuesta privada (DM) a un comentario: Instagram la deja hasta 7 días después
+                post(f"{IG}/messages", recipient=json.dumps({"comment_id": x["comment_id"]}), message=json.dumps({"text": x["texto"]}))
             else:
                 post(f"{x['comment_id']}/replies", message=x["texto"])
             env[clave] = {"estado": "enviado", "hora": ahora.strftime("%d/%m %H:%M")}

@@ -14,7 +14,7 @@ jobs:
       - name: Responder y leer
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          N_POSTS: "4"
+          N_POSTS: "12"
         run: |
           python3 quinta-ig/comentarios/comentarios.py responder
           python3 quinta-ig/comentarios/comentarios.py leer

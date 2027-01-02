@@ -151,8 +151,8 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 159,
-   "nada": 33,
+   "enviados": 161,
+   "nada": 34,
    "errores": 16
   }
  },
@@ -2255,16 +2255,18 @@
   "c8d9b6076eec": "ea4d5eb833028496",
   "605d82cfb735": "4093d7be20114ff0",
   "d7c898961790": "d4c55480e5479da7",
-  "ead165b013ec": "fa1968adcad24452"
+  "ead165b013ec": "4f3070d6ec082971",
+  "92e557d550b6": "b93b1cb60cbc40f9",
+  "159e655ac724": "1f49982e80bb302f"
  },
- "actualizado": "2027-01-01 21:08",
+ "actualizado": "2027-01-01 21:09",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 2,
-  "ya_respondida": 36,
+  "retomada_nada": 1,
+  "ya_respondida": 35,
   "ya_procesada": 11
  },
- "revisado": "2027-01-01 21:08",
+ "revisado": "2027-01-01 21:09",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2532,7 +2534,8 @@
   "1219caea20d7": "2026-12-31",
   "e06d042df414": "2026-12-31",
   "0c7ba0ac6e39": "2027-01-01",
-  "b89d45e7db56": "2027-01-01"
+  "b89d45e7db56": "2027-01-01",
+  "2ccc92113f0f": "2027-01-01"
  },
  "comentarios_resp": {
   "18135404017691665": "2026-12-25",
@@ -3799,12 +3802,12 @@
    }
   },
   "2027-01-01": {
-   "in": 198409,
-   "out": 389914,
-   "llamadas": 459,
+   "in": 200730,
+   "out": 392884,
+   "llamadas": 463,
    "cache_w": 1071492,
-   "cache_r": 6880422,
-   "usd": 0.4175,
+   "cache_r": 6949786,
+   "usd": 0.4199,
    "por_tipo": {
     "comentario": {
      "llamadas": 135,
@@ -3815,22 +3818,22 @@
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 208,
-     "usd": 0.1974
+     "llamadas": 211,
+     "usd": 0.1989
     },
     "comentario_dm": {
      "llamadas": 106,
      "usd": 0.0679
     },
     "retomada": {
-     "llamadas": 2,
-     "usd": 0.0017
+     "llamadas": 3,
+     "usd": 0.0026
     }
    }
   }
  },
  "costo_mes": {
-  "2027-01": 0.417
+  "2027-01": 0.42
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -4267,7 +4270,9 @@
    "c8d9b6076e",
    "605d82cfb7",
    "d7c8989617",
-   "ead165b013"
+   "ead165b013",
+   "92e557d550",
+   "159e655ac7"
   ]
  },
  "solicitudes_reset_0101": true

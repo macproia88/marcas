@@ -151,7 +151,7 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 168,
+   "enviados": 169,
    "nada": 37,
    "errores": 16
   }
@@ -2259,16 +2259,16 @@
   "92e557d550b6": "c7dc4026c78eb26f",
   "159e655ac724": "1f49982e80bb302f",
   "5ffd4ab48f36": "5502a6bb4b70e694",
-  "1e4354bd8fe8": "e019f1df9f7295de"
+  "1e4354bd8fe8": "e019f1df9f7295de",
+  "a3e57b866b78": "105a038602ff08a7"
  },
- "actualizado": "2027-01-01 21:28",
+ "actualizado": "2027-01-01 21:29",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "espera": 1,
-  "ya_procesada": 14,
-  "ya_respondida": 34
+  "ya_respondida": 35,
+  "ya_procesada": 14
  },
- "revisado": "2027-01-01 21:28",
+ "revisado": "2027-01-01 21:29",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -3805,12 +3805,12 @@
    }
   },
   "2027-01-01": {
-   "in": 206638,
-   "out": 402916,
-   "llamadas": 475,
+   "in": 207538,
+   "out": 405280,
+   "llamadas": 476,
    "cache_w": 1088834,
-   "cache_r": 7140537,
-   "usd": 0.4296,
+   "cache_r": 7157878,
+   "usd": 0.4311,
    "por_tipo": {
     "comentario": {
      "llamadas": 136,
@@ -3821,8 +3821,8 @@
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 221,
-     "usd": 0.2049
+     "llamadas": 222,
+     "usd": 0.2063
     },
     "comentario_dm": {
      "llamadas": 107,
@@ -3836,7 +3836,7 @@
   }
  },
  "costo_mes": {
-  "2027-01": 0.43
+  "2027-01": 0.431
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -4093,7 +4093,7 @@
  },
  "solicitudes_ts": "2027-01-02T00:24:05+0000",
  "pausa_ig_hasta": "2027-01-01T23:28:27",
- "comentarios_ts": "2027-01-02T00:24:05",
+ "comentarios_ts": "2027-01-02T00:29:48",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [
@@ -4278,7 +4278,8 @@
    "159e655ac7",
    "5ffd4ab48f",
    "1e4354bd8f",
-   "e511fe08f5"
+   "e511fe08f5",
+   "a3e57b866b"
   ]
  },
  "solicitudes_reset_0101": true

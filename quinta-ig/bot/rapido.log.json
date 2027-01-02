@@ -151,9 +151,9 @@
    "errores": 21
   },
   "2027-01-02": {
-   "enviados": 10,
+   "enviados": 11,
    "nada": 0,
-   "errores": 2
+   "errores": 3
   }
  },
  "ultimo": {
@@ -2277,14 +2277,15 @@
   "03f4db0fb172": "6839cf81214e4863",
   "69afd7640c87": "6ba75253aa4328ad",
   "976a53a334f4": "3d2dedd983bc4d7c",
-  "c8267f422533": "6e9ce2c76799032c"
+  "c8267f422533": "6e9ce2c76799032c",
+  "444402acdd48": "b40c56cacb5691eb"
  },
- "actualizado": "2027-01-02 02:18",
+ "actualizado": "2027-01-02 02:39",
  "ultimo_error": "instagram 403 4/None (#4) Application request limit reached",
  "motivos": {
-  "ya_respondida": 9
+  "ya_respondida": 24
  },
- "revisado": "2027-01-02 02:18",
+ "revisado": "2027-01-02 02:39",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2331,7 +2332,8 @@
   "2026-12-29": 109,
   "2026-12-30": 87,
   "2026-12-31": 48,
-  "2027-01-01": 109
+  "2027-01-01": 109,
+  "2027-01-02": 4
  },
  "recordados": {
   "34cc27acb016": "2026-12-23",
@@ -3780,12 +3782,12 @@
    }
   },
   "2027-01-02": {
-   "in": 10062,
-   "out": 20033,
-   "llamadas": 20,
-   "cache_w": 207256,
-   "cache_r": 138168,
-   "usd": 0.0383,
+   "in": 11509,
+   "out": 22350,
+   "llamadas": 22,
+   "cache_w": 224527,
+   "cache_r": 155439,
+   "usd": 0.0419,
    "por_tipo": {
     "retomada": {
      "llamadas": 1,
@@ -3800,14 +3802,14 @@
      "usd": 0.0042
     },
     "dm": {
-     "llamadas": 12,
-     "usd": 0.0206
+     "llamadas": 14,
+     "usd": 0.0242
     }
    }
   }
  },
  "costo_mes": {
-  "2027-01": 0.522
+  "2027-01": 0.526
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -3989,7 +3991,7 @@
   "2026-12-30": 12,
   "2026-12-31": 8,
   "2027-01-01": 22,
-  "2027-01-02": 3
+  "2027-01-02": 4
  },
  "manual_fail": [
   "ff4370e680937159",
@@ -4064,9 +4066,9 @@
  "solicitudes_upd": {
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTIzMDAzOTM4ODA3MjY2NwZDZD": "2027-01-01T22:39:46+0000"
  },
- "solicitudes_ts": "2027-01-02T05:18:43+0000",
- "pausa_ig_hasta": "2027-01-02T05:38:52",
- "comentarios_ts": "2027-01-02T05:18:52",
+ "solicitudes_ts": "2027-01-02T05:39:13+0000",
+ "pausa_ig_hasta": "2027-01-02T05:59:54",
+ "comentarios_ts": "2027-01-02T05:39:54",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [
@@ -4274,7 +4276,8 @@
    "03f4db0fb1",
    "69afd7640c",
    "976a53a334",
-   "c8267f4225"
+   "c8267f4225",
+   "444402acdd"
   ]
  },
  "solicitudes_reset_0101": true

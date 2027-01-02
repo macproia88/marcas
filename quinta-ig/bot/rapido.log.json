@@ -151,8 +151,8 @@
    "errores": 0
   },
   "2027-01-01": {
-   "enviados": 172,
-   "nada": 37,
+   "enviados": 177,
+   "nada": 39,
    "errores": 18
   }
  },
@@ -1008,7 +1008,7 @@
   "67aecfefe438": "8533d78456d24a96",
   "46676c116dd1": "df22fc69236af964",
   "383af3c736dc": "8dd1807a3a5b4e29",
-  "e511fe08f59f": "99d86655d25589fb",
+  "e511fe08f59f": "15a7c887b53e76cd",
   "471710dfacf8": "912725a8318c3b5d",
   "85661cd2a7e5": "5106cbbf329fc5a9",
   "7fbc1e4fb3ee": "eeeeeac82e2c9139",
@@ -2219,7 +2219,7 @@
   "1196612f2aec": "e77b601a0b01aa97",
   "95cd992bfcaa": "5600092b348dfb0c",
   "8edfd29bc409": "f5be38991af98a82",
-  "a181025dcfd7": "a503d68605f0ce4a",
+  "a181025dcfd7": "d9ab5301cc94cef6",
   "dff51c398aef": "0ac7fc958cf5b242",
   "716fb4efe0af": "16390b3cdde8737e",
   "717f908c1ea8": "75541782e5c8cf0c",
@@ -2248,7 +2248,7 @@
   "233867a82c33": "33e9d34d58497609",
   "92d95868c58a": "486b35e9567d3a45",
   "11d45de09399": "b42c286cdc810116",
-  "a224abf290a8": "2581dcf0e5011c8c",
+  "a224abf290a8": "168038e74ef90071",
   "c8829814a835": "dd4d5e94ac5409ba",
   "a1b6de62cffb": "5a2a91b0a4f5ff6e",
   "ca4347b57aa5": "ba5597d09fb063ca",
@@ -2261,15 +2261,20 @@
   "5ffd4ab48f36": "5502a6bb4b70e694",
   "1e4354bd8fe8": "e019f1df9f7295de",
   "a3e57b866b78": "e85e301df971e010",
-  "f9409a3bf4ab": "e73cca34f348e986",
-  "ff9878d5fba5": "7ddb917d3d8c559b"
+  "f9409a3bf4ab": "e99b4b0393f3cb57",
+  "ff9878d5fba5": "7ddb917d3d8c559b",
+  "14f50cdc093a": "caca0005cf879fd2",
+  "e7a6dca04500": "36e4b761582b4915",
+  "be277254fdbb": "436bb581c7d77ff8"
  },
- "actualizado": "2027-01-01 21:57",
+ "actualizado": "2027-01-01 22:19",
  "ultimo_error": "privado comentario HTTPError",
  "motivos": {
+  "ya_respondida": 31,
+  "ya_procesada": 12,
   "comentario": 2
  },
- "revisado": "2027-01-01 21:57",
+ "revisado": "2027-01-01 22:19",
  "diag_nada": {
   "stop": "end_turn",
   "tipos": [
@@ -2926,7 +2931,9 @@
   "17973336639226816": "2027-01-01",
   "18492242176114167": "2027-01-01",
   "17981183355190676": "2027-01-01",
-  "18352711966188547": "2027-01-01"
+  "18352711966188547": "2027-01-01",
+  "18407776645160665": "2027-01-01",
+  "18450121036182578": "2027-01-01"
  },
  "crash": "31/12 18:42 HTTPError línea 611: raise HTTPError(req.full_url, code, msg, hdrs, fp)",
  "costo": {
@@ -3809,28 +3816,28 @@
    }
   },
   "2027-01-01": {
-   "in": 211816,
-   "out": 415572,
-   "llamadas": 486,
-   "cache_w": 1158200,
-   "cache_r": 7261925,
-   "usd": 0.4464,
+   "in": 216576,
+   "out": 422545,
+   "llamadas": 496,
+   "cache_w": 1192883,
+   "cache_r": 7400654,
+   "usd": 0.456,
    "por_tipo": {
     "comentario": {
-     "llamadas": 139,
-     "usd": 0.1381
+     "llamadas": 141,
+     "usd": 0.1413
     },
     "recordatorio": {
      "llamadas": 8,
      "usd": 0.0207
     },
     "dm": {
-     "llamadas": 227,
-     "usd": 0.2124
+     "llamadas": 234,
+     "usd": 0.2183
     },
     "comentario_dm": {
-     "llamadas": 109,
-     "usd": 0.0721
+     "llamadas": 110,
+     "usd": 0.0727
     },
     "retomada": {
      "llamadas": 3,
@@ -3840,7 +3847,7 @@
   }
  },
  "costo_mes": {
-  "2027-01": 0.446
+  "2027-01": 0.456
  },
  "fotos_manual_hechos": [
   "1b0dbbed458fa73b",
@@ -4086,7 +4093,7 @@
   "2026-12-29": 8,
   "2026-12-30": 6,
   "2026-12-31": 1,
-  "2027-01-01": 31
+  "2027-01-01": 32
  },
  "solicitudes_ok": {
   "other": "2027-01-01 20",
@@ -4095,9 +4102,9 @@
  "solicitudes_upd": {
   "bmV3X2lnX2RtOjE6SUdNZAXNzYWdlVGhyZAWFkOjE3ODQxNDU0OTYwODM2MjMzOjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTIzMDAzOTM4ODA3MjY2NwZDZD": "2027-01-01T22:39:46+0000"
  },
- "solicitudes_ts": "2027-01-02T00:57:43+0000",
+ "solicitudes_ts": "2027-01-02T01:19:20+0000",
  "pausa_ig_hasta": "2027-01-02T01:18:39",
- "comentarios_ts": "2027-01-02T00:58:39",
+ "comentarios_ts": "2027-01-02T01:20:01",
  "prueba_ntfy_ok": true,
  "personas": {
   "2026-12-30": [
@@ -4285,7 +4292,10 @@
    "e511fe08f5",
    "a3e57b866b",
    "f9409a3bf4",
-   "ff9878d5fb"
+   "ff9878d5fb",
+   "14f50cdc09",
+   "e7a6dca045",
+   "be277254fd"
   ]
  },
  "solicitudes_reset_0101": true
